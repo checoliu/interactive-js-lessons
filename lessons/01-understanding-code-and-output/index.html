@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive JS Lessons · Lesson 1: Understanding Code &amp; Output Commands</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* Pure white rounded cards with delicate breathing shadow */
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    /* Global "Unlit Blue -> Clicked Gray" pill button spec */
+    .pill-state-unclicked {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-state-unclicked:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-state-unclicked:active {
+      transform: scale(0.96);
+    }
+    .pill-state-clicked {
+      background-color: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-state-clicked:hover {
+      background-color: #CBD5E1;
+      color: #475569;
+    }
+    /* Hide horizontal scrollbar for pill toolbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Bottom-right FAB breathing glow */
+    @keyframes fab-pulse {
+      0%, 100% { box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45), 0 0 0 0 rgba(37, 99, 235, 0.28); }
+      50% { box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.55), 0 0 0 6px rgba(37, 99, 235, 0); }
+    }
+    .fab-btn {
+      animation: fab-pulse 3s infinite;
+    }
+  </style>
+</head>
+<body class="pb-24 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top floating dark frosted-glass pill navigation bar: three equal-width segmented buttons -->
+  <header class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="tab-btn-learn" type="button" onclick="switchMainTab('learn')" class="h-full rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-xs flex items-center justify-center">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" onclick="switchMainTab('practice')" class="h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center">
+        2. Practice(<span id="top-practice-count">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" onclick="switchMainTab('quiz')" class="h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center">
+        3. Exam(<span id="top-quiz-count">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main content area: 14px horizontal breathing margins -->
+  <main class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4">
+
+    <!-- ==================== Tab 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Welcome intro card -->
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          👋 <strong class="text-slate-900">Welcome to Software Engineering!</strong> Today we start from zero to thoroughly understand how code is executed by a computer, and master your very first core command
+          <code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">console.log()</code>, laying a rock-solid foundation for reading and building real-world applications.
+        </p>
+      </div>
+
+      <!-- Part I: Four Foundational Pillars of Programming -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Foundational Pillars of Programming</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap card to expand</span>
+        </div>
+
+        <div id="accordion-list" class="space-y-2.5">
+          <!-- 4 uniform white collapsible cards dynamically rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Part II: Line-by-Line + Symbol-by-Symbol Code Microscope -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Symbol Code Microscope</h2>
+          <button id="btn-bug-compare" type="button" onclick="toggleBugCompareMode(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            🔍 Compare Buggy Code
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <!-- macOS-style dark terminal code block -->
+          <div class="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden shadow-inner">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-900/95 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="code-window-title" class="ml-1.5 text-xs font-mono-code text-slate-400">demo.js</span>
+              </div>
+              <span class="text-[11px] text-blue-300">👆 Tap any line to inspect</span>
+            </div>
+
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm">
+              <!-- Code lines rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Deep breakdown of currently selected line -->
+          <div id="line-explanation-panel" class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- 7 Uniform Syntax Building Blocks -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Symbol-by-Symbol Breakdown (Tap a tile to learn)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Parts Total</span>
+            </div>
+            <div id="syntax-chips" class="flex flex-wrap gap-2">
+              <!-- 7 uniform-sized building blocks rendered by JS -->
+            </div>
+            <div id="syntax-chip-detail" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed">
+              Tap any syntax block above (such as <code class="font-mono-code text-blue-600 font-bold">console</code> or <code class="font-mono-code text-amber-600 font-bold">""</code>) to view its full name, exact role, and error warning if omitted.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part III: Core Syntax Rules Quick Reference (Horizontal Scroll Enabled) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Rules Quick Reference</h2>
+          <span class="text-[11px] text-blue-600 font-medium shrink-0">Swipe table →</span>
+        </div>
+
+        <div class="premium-card overflow-hidden">
+          <div class="overflow-x-auto w-full touch-pan-x">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-2.5 px-3 whitespace-nowrap">Syntax Type</th>
+                  <th class="py-2.5 px-3 whitespace-nowrap">Code Example</th>
+                  <th class="py-2.5 px-3 min-w-[230px]">How the Computer Handles It</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-amber-700 whitespace-nowrap">With Quotes ""</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">console.log("12 + 8");</td>
+                  <td class="py-2.5 px-3 min-w-[230px]">Treated as plain text; prints <strong class="text-slate-900">12 + 8</strong> verbatim</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-purple-700 whitespace-nowrap">No Quotes</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">console.log(12 + 8);</td>
+                  <td class="py-2.5 px-3 min-w-[230px]">Treated as math; calculates and prints <strong class="text-slate-900">20</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-700 whitespace-nowrap">// Comment Line</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">// Note description</td>
+                  <td class="py-2.5 px-3 min-w-[230px]">Human-readable note; skipped and not executed</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-rose-600 whitespace-nowrap">Full-Width Punctuation</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-rose-600 whitespace-nowrap">console.log(“err”)；</td>
+                  <td class="py-2.5 px-3 min-w-[230px] text-rose-700 font-medium">Instant error! Must use English half-width symbols</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA button -->
+      <div class="pt-1">
+        <button type="button" onclick="switchMainTab('practice')" class="w-full h-11 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center">
+          Got it! Enter "2. Practice" Sandbox →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: 2. Practice(0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <!-- Top 4-step stage switcher -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Step-by-Step Coding Tasks:</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-2">
+          <!-- Step 1 ~ Step 4 rendered by JS with uniform h-9 single-line layout -->
+        </div>
+      </div>
+
+      <!-- Task instructions card -->
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="practice-step-badge" class="inline-flex items-center h-7 px-2.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold whitespace-nowrap shrink-0">
+            Step 1 of 4 · Warm-up
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillReferenceCode(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug">
+          Modify the Welcome Text Inside Double Quotes
+        </h2>
+
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- Detailed step-by-step instructions rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Dark code editor box (with real-time line numbers & mobile symbol shortcut bar) -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg overflow-hidden">
+        <!-- Top macOS red-yellow-green dots bar -->
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-1.5 text-xs font-mono-code text-slate-300">practice.js</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetStepEditor()" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition-colors flex items-center justify-center whitespace-nowrap">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepEditor()" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition-colors flex items-center justify-center whitespace-nowrap">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile one-tap symbol shortcut bar with uniform button heights -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] text-slate-400 shrink-0">Quick Symbols:</span>
+          <button type="button" onclick="insertCodeToken('console.log()')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">console.log()</button>
+          <button type="button" onclick="insertCodeToken('&quot;&quot;')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-amber-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">""</button>
+          <button type="button" onclick="insertCodeToken('()')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">()</button>
+          <button type="button" onclick="insertCodeToken(';')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">;</button>
+          <button type="button" onclick="insertCodeToken('// ')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">//</button>
+        </div>
+
+        <!-- Code editor input with live line numbers -->
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-line-numbers" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea
+            id="practice-code-input"
+            rows="4"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="updateEditorLineNumbers()"
+            placeholder="// Type your JavaScript code here..."
+            class="flex-1 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"
+          ></textarea>
+        </div>
+
+        <!-- Run & Auto-Grade button -->
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="executeAndGradePractice()" class="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center">
+            ▶ Run Code & Auto-Grade
+          </button>
+        </div>
+
+        <!-- Terminal output box -->
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-run-badge">Ready</span>
+          </div>
+          <pre id="terminal-output-text" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Waiting to run code...</pre>
+        </div>
+      </div>
+
+      <!-- Mentor auto-grading feedback card -->
+      <div id="practice-feedback-box" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== Tab 3: 3. Exam(0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <!-- Score summary header & mistake-only toggle -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 1 Practical Exam (Weighted Selection)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple-Choice + 6 True/False · 20 Questions Total</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="quiz-correct-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="quiz-acc-text" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">12 High-Frequency Core · 8 Foundational</span>
+          <button id="btn-filter-mistakes" type="button" onclick="toggleMistakeFilter(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            📕 Mistakes Only (<span id="mistake-filter-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 20 Exam Questions List -->
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <!-- Auto-Compiled Mistake Notebook -->
+      <div id="mistake-notebook-card" class="hidden premium-card p-3.5 border-rose-200 bg-rose-50/40 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-rose-800">📕 Auto-Compiled Mistake Notebook</h3>
+          <span id="mistake-count-tag" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">0 items</span>
+        </div>
+        <div id="mistake-items-list" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Generate & One-Tap Copy Study Report Card -->
+      <div class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Study Report Card (Share Progress)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">Tap the button below to automatically summarize your coding practice clears, exam accuracy, core/foundational sub-scores, and missed questions.</p>
+        </div>
+        <button id="btn-copy-summary" type="button" onclick="copyReportToClipboard(this)" class="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center">
+          📋 Generate & Copy Study Report Card
+        </button>
+        <pre id="report-text-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono-code text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Bottom-Right Floating "Class Teaching Assistant" Bubble ==================== -->
+  <button
+    id="fab-assistant-btn"
+    type="button"
+    onclick="openAssistantModal()"
+    aria-label="Open Class Teaching Assistant"
+    class="fab-btn fixed bottom-5 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white flex items-center justify-center border-2 border-white shadow-lg transition-transform"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Floating "Class Teaching Assistant" Bottom Slide-Out Drawer ==================== -->
+  <div id="assistant-overlay" onclick="closeAssistantModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside id="assistant-sheet" class="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-2xl bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 transform translate-y-full transition-transform duration-300 ease-out flex flex-col max-h-[78vh]">
+    <!-- Top bar: Left blue "TA" avatar + title, right button shows only "Close" -->
+    <div class="pt-2.5 pb-2.5 px-4 border-b border-slate-100 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-2"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">TA</div>
+          <h3 class="text-sm font-bold text-slate-900 truncate">Class TA · Screenshot & Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistantModal()" class="h-7 px-3.5 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold shrink-0 transition-all flex items-center justify-center whitespace-nowrap">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Pill quick diagnostic buttons (Unlit Blue -> Clicked Gray) -->
+    <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <button type="button" onclick="triggerQuickAssist(this, 'inspect_code')" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-medium shrink-0 flex items-center justify-center whitespace-nowrap">
+        🔍 Check my current sandbox code
+      </button>
+      <button type="button" onclick="triggerQuickAssist(this, 'quotes_diff')" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-medium shrink-0 flex items-center justify-center whitespace-nowrap">
+        ❓ When do I need double quotes?
+      </button>
+    </div>
+
+    <!-- Chat message log -->
+    <div id="assistant-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+        <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%]">
+          Hi there! You can tap the <strong>blue quick-diagnostic buttons</strong> above to let me inspect the code in your sandbox, upload a screenshot using the image icon at the bottom left, or type your question directly.
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending screenshot preview bar -->
+    <div id="assist-img-preview-wrap" class="hidden px-4 py-2 bg-blue-50/70 border-t border-blue-100 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <img id="assist-img-thumb" src="" alt="Screenshot preview" class="w-10 h-10 rounded-lg object-cover border border-blue-200" />
+        <span class="text-xs text-blue-800 font-medium">Screenshot attached; type a question and tap Send</span>
+      </div>
+      <button type="button" onclick="removeAssistImage()" class="text-xs text-rose-600 font-semibold px-2 py-1">Remove</button>
+    </div>
+
+    <!-- Bottom input & screenshot upload bar -->
+    <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+      <label class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0 transition-colors" title="Upload Screenshot">
+        <input type="file" accept="image/*" class="hidden" onchange="onSelectAssistImage(event)" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </label>
+      <input
+        id="assist-user-input"
+        type="text"
+        placeholder="Ask any question..."
+        onkeydown="if(event.key==='Enter') submitAssistMessage()"
+        class="flex-1 h-9 bg-slate-100 rounded-full px-3.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+      />
+      <button type="button" onclick="submitAssistMessage()" class="h-9 px-4 rounded-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold shrink-0 transition-all flex items-center justify-center whitespace-nowrap">
+        Send
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // ==================== General Utility Functions ====================
+    function setButtonClickedState(btnEl, newText) {
+      if (!btnEl) return;
+      btnEl.classList.remove('pill-state-unclicked');
+      btnEl.classList.add('pill-state-clicked');
+      if (newText) btnEl.textContent = newText;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== Top Navigation Switcher ====================
+    function switchMainTab(tabName) {
+      ['learn', 'practice', 'quiz'].forEach(name => {
+        const viewEl = document.getElementById('view-' + name);
+        const btnEl = document.getElementById('tab-btn-' + name);
+        if (name === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = 'h-full rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-xs flex items-center justify-center';
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = 'h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== Part I: Four Foundational Pillars of Programming ====================
+    const foundationConcepts = [
+      {
+        id: 'f1',
+        title: '① What Are Source Code and .js Files?',
+        detail: `
+          <p><strong class="text-slate-900">Plain Analogy:</strong> Think of it as writing a strict "step-by-step checklist" for a robot that obeys everything literally but has zero common sense. Every action must be written down clearly in black and white.</p>
+          <p><strong class="text-slate-900">File Extension:</strong> Files ending in <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700">.js</code> contain source code written in the <strong>JavaScript</strong> programming language.</p>
+          <p><strong class="text-slate-900">Real-World App Analogy:</strong> Modern web applications organize dozens of source files inside a project folder—each file handles a clear job such as rendering UI components, playing audio, or fetching data.</p>
+        `
+      },
+      {
+        id: 'f2',
+        title: '② What Is a Runtime (Node.js)?',
+        detail: `
+          <p><strong class="text-slate-900">Plain Analogy:</strong> At the hardware level, a computer chip (CPU) only understands binary electrical signals made of <code class="px-1 rounded bg-slate-100 font-mono-code">0</code> and <code class="px-1 rounded bg-slate-100 font-mono-code">1</code>—not English letters. A <strong>Runtime</strong> acts as the "simultaneous interpreter" sitting in between, translating our JS code into chip instructions in real time.</p>
+          <p><strong class="text-slate-900">Tool Division:</strong> <strong>VS Code</strong> is merely the editor for writing code; the <strong>Web Browser</strong> and <strong>Node.js</strong> on a computer are the actual runtimes that execute it.</p>
+        `
+      },
+      {
+        id: 'f3',
+        title: '③ What Is a Terminal (CLI Black Box)?',
+        detail: `
+          <p><strong class="text-slate-900">Plain Analogy:</strong> Clicking icons with a mouse is called a graphical interface (GUI); typing short text commands into a black window to control your computer directly is called using the <strong>Terminal</strong> (CLI).</p>
+          <p><strong class="text-slate-900">Three High-Frequency Commands:</strong> <code class="px-1 rounded bg-slate-100 font-mono-code text-slate-800">pwd</code> (check which folder you are currently in), <code class="px-1 rounded bg-slate-100 font-mono-code text-slate-800">cd</code> (navigate into a folder), and <code class="px-1 rounded bg-slate-100 font-mono-code text-slate-800">node demo.js</code> (run a code file).</p>
+        `
+      },
+      {
+        id: 'f4',
+        title: '④ Why Do Developers Need console.log()?',
+        detail: `
+          <p><strong class="text-slate-900">Plain Analogy:</strong> When code runs in the background, we cannot see what results it computed with the naked eye. <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700">console.log()</code> acts like attaching a diagnostic monitor to the program, ordering it to print whatever is inside the parentheses so we can inspect it.</p>
+          <p><strong class="text-slate-900">Debugging Workflow:</strong> Whenever a button click fails to respond or loaded data looks wrong in an app, a developer's very first step is using this command to print out values and trace the root cause.</p>
+        `
+      }
+    ];
+
+    function renderAccordionCards() {
+      const listEl = document.getElementById('accordion-list');
+      listEl.innerHTML = foundationConcepts.map(item => `
+        <div class="premium-card overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordionItem('${item.id}')"
+            class="w-full min-h-[52px] px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50/80 active:bg-slate-100/70 transition-colors"
+          >
+            <span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</span>
+            <span id="arrow-${item.id}" class="text-blue-600 text-xs shrink-0 transition-transform duration-200 inline-block select-none">▼</span>
+          </button>
+          <div id="panel-${item.id}" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+            ${item.detail}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordionItem(id) {
+      const panel = document.getElementById('panel-' + id);
+      const arrow = document.getElementById('arrow-' + id);
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        panel.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // ==================== Part II: Line-by-Line + Symbol-by-Symbol Code Microscope ====================
+    let isBugCompare = false;
+    let activeCodeLineIdx = 0;
+
+    const normalCodeLines = [
+      {
+        num: 1,
+        html: '<span class="text-emerald-400">// This is a human note; the computer skips it when running</span>',
+        explain: '<strong>Line 1 (Single-Line Comment):</strong> Starts with double slashes <code class="font-mono-code text-blue-700 font-bold">//</code> for human-readable notes. <strong>Why write it this way:</strong> Helps you or your team understand code intent later; <strong>Consequence of omitting:</strong> Writing plain notes directly triggers a SyntaxError.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-orange-300">"App data loaded successfully!"</span>);',
+        explain: '<strong>Line 2 (Printing Plain Text):</strong> Outputs a sentence to the console. <strong>Why write it this way:</strong> Text must be wrapped in English double quotes <code class="font-mono-code font-bold">""</code> to tell the computer it is plain text; <strong>Consequence of omitting:</strong> Leaving out quotes makes the computer treat the words as undefined variables and crash.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-purple-300">12 + 8</span>);',
+        explain: '<strong>Line 3 (Arithmetic Output):</strong> Because <code class="font-mono-code text-purple-700 font-bold">12 + 8</code> inside the parentheses has no quotes, the computer calculates the sum <code class="font-mono-code font-bold">20</code> first and then prints it; if wrapped in quotes, it would literally print <code class="font-mono-code">12 + 8</code>.'
+      }
+    ];
+
+    const bugCodeLines = [
+      {
+        num: 1,
+        html: '<span class="text-rose-400">This is a human note, forgetting double slashes causes an error</span>',
+        explain: '<strong>❌ Error Cause 1 (Missing // Comment Marker):</strong> Without <code class="font-mono-code text-rose-700 font-bold">//</code> in front of the note, the computer mistakes it for a code command and immediately throws a <code class="font-mono-code">SyntaxError</code>!'
+      },
+      {
+        num: 2,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-rose-400">“Curly quotes cause an instant error”</span>)<span class="text-rose-400">；</span>',
+        explain: '<strong>❌ Error Cause 2 (Full-Width / Curly Punctuation):</strong> Uses typographic curly quotes <code class="font-mono-code">“”</code> and a full-width semicolon <code class="font-mono-code">；</code>. Programming syntax only recognizes straight English half-width symbols.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-rose-400">flashcard</span>);',
+        explain: '<strong>❌ Error Cause 3 (Missing Quotes Around Text):</strong> Without double quotes around "flashcard", the computer treats it as an undefined variable name and throws <code class="font-mono-code">ReferenceError: flashcard is not defined</code>.'
+      }
+    ];
+
+    // 7 individual syntax parts rendered as uniform-size tiles
+    const syntaxTokens = [
+      { token: 'console', color: 'bg-sky-50 text-sky-700 border-sky-200', name: 'Console Object', desc: 'Refers to the terminal or browser output panel. Must be all lowercase; misspelling or capitalizing it triggers a ReferenceError.' },
+      { token: '.', color: 'bg-slate-100 text-slate-700 border-slate-300', name: 'Dot Operator', desc: 'Acts like "\'s" or "of", accessing a specific tool inside console. Omitting it causes a SyntaxError.' },
+      { token: 'log', color: 'bg-amber-50 text-amber-700 border-amber-200', name: 'Log Method', desc: 'The specific action command instructing the computer to record and print whatever is inside the parentheses. Must be all lowercase.' },
+      { token: '(', color: 'bg-indigo-50 text-indigo-700 border-indigo-200', name: 'Left Parenthesis', desc: 'Marks the start of the argument list passed to the log command. Omitting it causes a SyntaxError.' },
+      { token: '""', color: 'bg-orange-50 text-orange-700 border-orange-200', name: 'Double Quotes', desc: 'Protective wrapper for plain text strings. Omitting it when printing words triggers an "is not defined" error; do not use it for math calculations.' },
+      { token: ')', color: 'bg-indigo-50 text-indigo-700 border-indigo-200', name: 'Right Parenthesis', desc: 'Closes the opening parenthesis in a matching pair. Missing it causes SyntaxError: missing ) after argument list.' },
+      { token: ';', color: 'bg-purple-50 text-purple-700 border-purple-200', name: 'Semicolon', desc: 'Works like a period at the end of a sentence, clearly marking the end of a code statement. Using a full-width ； will throw an error.' }
+    ];
+
+    function renderMicroscopeCode() {
+      const list = isBugCompare ? bugCodeLines : normalCodeLines;
+      const container = document.getElementById('microscope-lines');
+      container.innerHTML = list.map((line, idx) => {
+        const selected = idx === activeCodeLineIdx;
+        return `
+          <div
+            onclick="selectCodeLine(${idx})"
+            class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${selected ? 'bg-blue-500/20 ring-1 ring-blue-400/60' : 'hover:bg-slate-800/80'}"
+          >
+            <span class="text-slate-500 select-none w-4 text-right shrink-0">${line.num}</span>
+            <div class="break-all leading-relaxed">${line.html}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('line-explanation-panel').innerHTML = list[activeCodeLineIdx].explain;
+    }
+
+    function selectCodeLine(idx) {
+      activeCodeLineIdx = idx;
+      renderMicroscopeCode();
+    }
+
+    function toggleBugCompareMode(btnEl) {
+      isBugCompare = !isBugCompare;
+      activeCodeLineIdx = 0;
+      const titleEl = document.getElementById('code-window-title');
+      if (isBugCompare) {
+        titleEl.textContent = 'common_errors.js';
+        setButtonClickedState(btnEl, '✨ Back to Valid Code (Clicked)');
+      } else {
+        titleEl.textContent = 'demo.js';
+        setButtonClickedState(btnEl, '🔍 Compare Buggy Code (Clicked)');
+      }
+      renderMicroscopeCode();
+    }
+
+    function renderSyntaxChips() {
+      const container = document.getElementById('syntax-chips');
+      container.innerHTML = syntaxTokens.map((item, idx) => `
+        <button
+          type="button"
+          onclick="selectSyntaxChip(${idx})"
+          class="h-9 min-w-[46px] px-3 flex items-center justify-center rounded-xl border font-mono-code text-xs font-bold active:scale-95 transition-transform ${item.color}"
+        >
+          ${escapeHtml(item.token)}
+        </button>
+      `).join('');
+    }
+
+    function selectSyntaxChip(idx) {
+      const item = syntaxTokens[idx];
+      document.getElementById('syntax-chip-detail').innerHTML = `
+        <div class="font-bold text-slate-900 mb-0.5">${escapeHtml(item.token)} — ${item.name}</div>
+        <p class="text-slate-600 leading-relaxed">${item.desc}</p>
+      `;
+    }
+
+    // ==================== Tab 2: 2. Practice (4-Step Sandbox) ====================
+    const practiceTasks = [
+      {
+        badge: 'Step 1 of 4 · Warm-up',
+        title: 'Modify the Welcome Text Inside Double Quotes',
+        initialCode: 'console.log("Hello, World!");',
+        referenceCode: 'console.log("Hello, JavaScript!");',
+        stepsHtml: [
+          '<p>1️⃣ A line of code is pre-filled in the black box below: <code class="font-mono-code text-slate-900">console.log("Hello, World!");</code></p>',
+          '<p>2️⃣ Change <strong class="text-slate-900">World</strong> inside the double quotes to <strong class="text-blue-600">JavaScript</strong> (keep the English double quotes on both sides).</p>',
+          '<p>3️⃣ Click the green button <strong class="text-emerald-700">▶ Run Code & Auto-Grade</strong> to see the output!</p>'
+        ],
+        check: (code, logs) => {
+          if (logs.length === 0) return { pass: false, msg: 'The terminal printed nothing—check if you accidentally deleted console.log!' };
+          if (logs.join(' ').includes('JavaScript')) {
+            return { pass: true, msg: 'Awesome! You edited and ran your first line of code. Step 2 is now unlocked!' };
+          }
+          return { pass: false, msg: `Currently printed "${logs.join(' ')}", which doesn't include JavaScript yet. Edit the text inside the quotes and try again!` };
+        }
+      },
+      {
+        badge: 'Step 2 of 4 · Solo Print',
+        title: 'Write a Complete Developer Greeting from Scratch',
+        initialCode: '',
+        referenceCode: 'console.log("I am a future software developer!");',
+        stepsHtml: [
+          '<p>1️⃣ The editor is blank this time—type a complete <code class="font-mono-code text-slate-900">console.log("...");</code> statement from scratch.</p>',
+          '<p>2️⃣ Inside the English double quotes, write a sentence containing the word <strong class="text-blue-600">developer</strong> (or <strong class="text-blue-600">Developer</strong>), and end the line with a semicolon <code class="font-mono-code">;</code>.</p>',
+          '<p>3️⃣ Click the green Run button for automatic grading.</p>'
+        ],
+        check: (code, logs) => {
+          if (logs.length === 0) return { pass: false, msg: 'Nothing printed yet—you can tap console.log() and "" in the Quick Symbols bar above!' };
+          if (logs.join(' ').toLowerCase().includes('developer')) {
+            return { pass: true, msg: 'Clean work! Your punctuation is spot-on, and you have mastered writing text output statements from scratch!' };
+          }
+          return { pass: false, msg: `Output was "${logs.join(' ')}", which doesn't contain the word "developer" yet. Add it and try again!` };
+        }
+      },
+      {
+        badge: 'Step 3 of 4 · Arithmetic',
+        title: 'Have the Computer Calculate 365 * 24',
+        initialCode: '// Calculate how many hours are in a year (365 times 24)\n',
+        referenceCode: '// Calculate how many hours are in a year (365 times 24)\nconsole.log(365 * 24);',
+        stepsHtml: [
+          '<p>1️⃣ On Line 2, type <code class="font-mono-code text-slate-900">console.log(365 * 24);</code> (in code, multiplication uses the asterisk <code class="font-mono-code font-bold">*</code>).</p>',
+          '<p>2️⃣ <strong class="text-rose-600">Key Point:</strong> Do <strong>NOT</strong> put double quotes around the math expression, so the computer calculates it itself!</p>',
+          '<p>3️⃣ Run the code; once the terminal prints <code class="font-mono-code font-bold text-emerald-700">8760</code>, you clear this step.</p>'
+        ],
+        check: (code, logs) => {
+          if (/["']\s*\d+\s*\*\s*\d+\s*["']/.test(code)) {
+            return { pass: false, msg: 'Caught a tiny detail! You wrapped the math expression in quotes, so the computer printed it verbatim as text. Remove the quotes and run again!' };
+          }
+          if (!code.includes('*')) {
+            return { pass: false, msg: 'Don\'t calculate it manually—write the expression with * (like 365 * 24) so the computer computes it for you!' };
+          }
+          if (logs.some(line => /^\d+(\.\d+)?$/.test(line.trim()))) {
+            return { pass: true, msg: 'Spot on! You now clearly understand the difference between "quotes for text" and "no quotes for math"!' };
+          }
+          return { pass: false, msg: 'The terminal hasn\'t printed the multiplication result yet. Double-check that you wrote console.log(365 * 24);.' };
+        }
+      },
+      {
+        badge: 'Step 4 of 4 · Two Lines',
+        title: 'Write Two Clean Lines: Comment + Motivational Motto',
+        initialCode: '',
+        referenceCode: '// My software engineering learning motto\nconsole.log("Progress a little every day and master software engineering!");',
+        stepsHtml: [
+          '<p>1️⃣ <strong>Line 1:</strong> Write a comment starting with <code class="font-mono-code text-emerald-700">//</code> (e.g., <code class="font-mono-code">// My software engineering learning motto</code>).</p>',
+          '<p>2️⃣ <strong>Line 2:</strong> On a new line, use <code class="font-mono-code text-slate-900">console.log("...");</code> to print any encouraging sentence to yourself.</p>',
+          '<p>3️⃣ Click Run to verify the comment is skipped cleanly and Line 2 prints properly!</p>'
+        ],
+        check: (code, logs) => {
+          const hasComment = code.split('\n').some(l => l.trim().startsWith('//') && l.trim().length > 2);
+          if (!hasComment) {
+            return { pass: false, msg: 'Line 1 is still missing a comment starting with // ! Build a good habit of writing comments.' };
+          }
+          if (logs.length === 0 || !logs[0].trim()) {
+            return { pass: false, msg: 'Great comment! Now add a console.log("..."); on Line 2 to print your motto.' };
+          }
+          return { pass: true, msg: '🎉 Congratulations on completing all 4 hands-on steps! Head over to "3. Exam" to test what you learned today!' };
+        }
+      }
+    ];
+
+    let activeStepIdx = 0;
+    const passedSteps = [false, false, false, false];
+    const savedStepDrafts = practiceTasks.map(t => t.initialCode);
+
+    function updateEditorLineNumbers() {
+      const textarea = document.getElementById('practice-code-input');
+      const lineNumEl = document.getElementById('editor-line-numbers');
+      if (!textarea || !lineNumEl) return;
+      const linesCount = Math.max(1, textarea.value.split('\n').length);
+      let nums = [];
+      for (let i = 1; i <= linesCount; i++) nums.push(i);
+      lineNumEl.innerHTML = nums.join('<br>');
+    }
+
+    function renderPracticeStepTabs() {
+      const container = document.getElementById('practice-step-tabs');
+      container.innerHTML = practiceTasks.map((_, idx) => {
+        const isCurrent = idx === activeStepIdx;
+        const isPassed = passedSteps[idx];
+        let cls = 'h-9 w-full px-1 whitespace-nowrap rounded-xl text-[11px] sm:text-xs font-semibold border transition-all flex items-center justify-center gap-1 ';
+        if (isCurrent) {
+          cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20 shadow-xs';
+        } else if (isPassed) {
+          cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else {
+          cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+        return `
+          <button type="button" onclick="switchPracticeStep(${idx})" class="${cls}">
+            <span>Step ${idx + 1}</span>
+            <span>${isPassed ? '✅' : '⏳'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchPracticeStep(idx) {
+      const inputEl = document.getElementById('practice-code-input');
+      if (inputEl) {
+        savedStepDrafts[activeStepIdx] = inputEl.value;
+      }
+      activeStepIdx = idx;
+
+      const task = practiceTasks[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.stepsHtml.join('');
+      inputEl.value = savedStepDrafts[idx];
+      updateEditorLineNumbers();
+
+      // Reset reference answer button to "Unlit Blue"
+      const hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-state-clicked');
+      hintBtn.classList.add('pill-state-unclicked');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output-text').textContent = 'Waiting to run code...';
+      document.getElementById('terminal-output-text').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-run-badge').textContent = 'Ready';
+      document.getElementById('terminal-run-badge').className = 'text-slate-500';
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+
+      renderPracticeStepTabs();
+    }
+
+    function fillReferenceCode(btnEl) {
+      const task = practiceTasks[activeStepIdx];
+      document.getElementById('practice-code-input').value = task.referenceCode;
+      savedStepDrafts[activeStepIdx] = task.referenceCode;
+      updateEditorLineNumbers();
+      setButtonClickedState(btnEl, '✓ Reference Answer Filled');
+    }
+
+    function resetStepEditor() {
+      const task = practiceTasks[activeStepIdx];
+      document.getElementById('practice-code-input').value = task.initialCode;
+      savedStepDrafts[activeStepIdx] = task.initialCode;
+      updateEditorLineNumbers();
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+    }
+
+    function clearStepEditor() {
+      document.getElementById('practice-code-input').value = '';
+      savedStepDrafts[activeStepIdx] = '';
+      updateEditorLineNumbers();
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+    }
+
+    function insertCodeToken(token) {
+      const el = document.getElementById('practice-code-input');
+      const start = el.selectionStart || 0;
+      const end = el.selectionEnd || 0;
+      el.value = el.value.slice(0, start) + token + el.value.slice(end);
+      let offset = token.length;
+      if (token === 'console.log()') offset = 12;
+      else if (token === '""' || token === '()') offset = 1;
+      el.focus();
+      el.setSelectionRange(start + offset, start + offset);
+      savedStepDrafts[activeStepIdx] = el.value;
+      updateEditorLineNumbers();
+    }
+
+    function diagnoseErrorEnglish(err, rawCode) {
+      const msg = String(err.message || err);
+      if (/[“”‘’（）；，]/.test(rawCode)) {
+        return 'Detected [Full-Width / Curly Punctuation] in your code (such as “” or ；). Computers only recognize standard English half-width symbols—delete them and use the quick symbol buttons above the editor!';
+      }
+      if (msg.includes('is not defined')) {
+        const name = msg.split(' ')[0];
+        return `Error "${name} is not defined": The most common cause is forgetting to wrap plain text in English double quotes "", making the computer treat it as an unknown variable!`;
+      }
+      if (msg.includes('missing )')) {
+        return 'Unclosed parenthesis: You opened a left parenthesis ( but missed the matching right parenthesis ). Add ) to close it.';
+      }
+      if (msg.includes('Unexpected token') || msg.includes('Invalid or unexpected token')) {
+        return 'Syntax symbol error: Check that your English double quotes "" are closed in pairs, or that any comment line starts with //.';
+      }
+      return `Encountered a small issue: ${msg}. Check your spelling and symbols against the instructions above.`;
+    }
+
+    function executeAndGradePractice() {
+      const code = document.getElementById('practice-code-input').value;
+      savedStepDrafts[activeStepIdx] = code;
+      const outEl = document.getElementById('terminal-output-text');
+      const badgeEl = document.getElementById('terminal-run-badge');
+      const fbBox = document.getElementById('practice-feedback-box');
+
+      const logs = [];
+      const sandboxConsole = {
+        log: (...args) => logs.push(args.map(v => typeof v === 'object' ? JSON.stringify(v) : String(v)).join(' '))
+      };
+
+      try {
+        const fn = new Function('console', code);
+        fn(sandboxConsole);
+
+        badgeEl.textContent = 'Run Success';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran successfully, but nothing was printed)';
+
+        const res = practiceTasks[activeStepIdx].check(code, logs);
+        fbBox.classList.remove('hidden');
+
+        if (res.pass) {
+          passedSteps[activeStepIdx] = true;
+          document.getElementById('top-practice-count').textContent = passedSteps.filter(Boolean).length;
+          renderPracticeStepTabs();
+
+          const hasNext = activeStepIdx < practiceTasks.length - 1;
+          fbBox.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbBox.innerHTML = `
+            <div class="text-emerald-800 font-bold text-sm">🎉 Mentor Grading Passed!</div>
+            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">${res.msg}</p>
+            ${hasNext
+              ? `<button type="button" onclick="switchPracticeStep(${activeStepIdx + 1})" class="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all inline-flex items-center justify-center">Next Step (Step ${activeStepIdx + 2}) →</button>`
+              : `<button type="button" onclick="switchMainTab('quiz')" class="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all inline-flex items-center justify-center">Go to "3. Exam" →</button>`
+            }
+          `;
+        } else {
+          fbBox.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbBox.innerHTML = `
+            <div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>
+            <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">${res.msg}</p>
+          `;
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = `❌ Error: ${err.message}`;
+
+        fbBox.classList.remove('hidden');
+        fbBox.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbBox.innerHTML = `
+          <div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div>
+          <p class="text-xs sm:text-sm text-rose-900 leading-relaxed">${diagnoseErrorEnglish(err, code)}</p>
+        `;
+      }
+    }
+
+    // ==================== Tab 3: 3. Exam (14 Multiple-Choice + 6 True/False = 20 Questions) ====================
+    const examQuestions = [
+      // --- First 14 Multiple-Choice Questions (11 High-Frequency Core + 3 Foundational Concepts) ---
+      { id: 1, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Math vs. Text', q: 'After running console.log(15 + 25);, what will print in the terminal?', options: ['A. 15 + 25', 'B. 40', 'C. "40"', 'D. Error'], ans: 1, exp: 'Because 15 + 25 has no quotes around it, the computer calculates the sum first and outputs the number 40.' },
+      { id: 2, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Math vs. Text', q: 'After running console.log("15 + 25");, what will print in the terminal?', options: ['A. 40', 'B. 15 + 25', 'C. 1525', 'D. Error'], ans: 1, exp: 'Adding English double quotes turns the content into a plain text string, so the computer prints 15 + 25 verbatim without adding.' },
+      { id: 3, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'String Concatenation', q: 'After running console.log("10" + "20");, what will print in the terminal? (Hint: Both sides are quoted plain text)', options: ['A. 30', 'B. 1020', 'C. 10 + 20', 'D. Error'], ans: 1, exp: 'When + connects two quoted text strings, the computer glues them together into 1020 rather than performing mathematical addition.' },
+      { id: 4, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Missing Quotes Error', q: 'During practice, if you write console.log(flashcard); (forgetting quotes around "flashcard"), what happens when it runs?', options: ['A. Prints: flashcard normally', 'B. Throws a ReferenceError (the computer treats unquoted text as an undefined variable name)', 'C. Automatically adds double quotes', 'D. Blank terminal with no output'], ans: 1, exp: 'Plain text must be wrapped in English quotes. Without quotes, the JS engine looks for a variable named flashcard and throws a ReferenceError.' },
+      { id: 5, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Full-Width Punctuation', q: 'Which line of code will immediately trigger a SyntaxError when executed?', options: ['A. console.log("Hello World");', 'B. console.log(\'Hello World\');', 'C. console.log(“Hello World”)；', 'D. console.log(100);'], ans: 2, exp: 'Option C uses typographic curly double quotes “” and a full-width semicolon ；; programming languages only recognize half-width English punctuation.' },
+      { id: 6, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Case Sensitivity', q: 'If you accidentally write Console.log("Hi"); (with a capital C), what happens?', options: ['A. Prints Hi normally', 'B. Throws an error because JavaScript is strictly case-sensitive', 'C. Automatically converts to lowercase', 'D. Prints a warning and continues'], ans: 1, exp: 'JavaScript is strictly case-sensitive; both console and log must be written in all lowercase.' },
+      { id: 7, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Execution Order', q: 'When running these two lines in sequence, what is the terminal output order?\nLine 1: console.log("Step One");\nLine 2: console.log("Step Two");', options: ['A. Overlaps on the same line', 'B. Prints "Step One" first, then "Step Two" on a new line', 'C. Prints "Step Two" first, then "Step One"', 'D. Only prints the last line'], ans: 1, exp: 'Programs execute top-to-bottom line by line by default, and each console.log() call prints on a new line.' },
+      { id: 8, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Comment Skipping', q: 'How many lines of output will appear in the terminal when running this code?\n// console.log("Load legacy module");\nconsole.log("Load modern module");', options: ['A. 2 lines', 'B. 1 line (only prints: Load modern module)', 'C. 0 lines', 'D. Error'], ans: 1, exp: 'Line 1 begins with the // comment marker, so the computer skips it completely and only prints Line 2.' },
+      { id: 9, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Missing Comment Marker', q: 'If you write a plain note on Line 1 of a code file: My first code file (without // in front), what happens when it runs?', options: ['A. Automatically recognized as a note and skipped', 'B. Immediately throws a SyntaxError because the computer tries to run the words as code', 'C. Prints the sentence to the terminal', 'D. Freezes the computer'], ans: 1, exp: 'Any human-readable note must begin with //; otherwise, the compiler treats it as invalid code instructions and throws an error.' },
+      { id: 10, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Parenthesis Matching', q: 'When the terminal shows SyntaxError: missing ) after argument list, what is the most likely cause?', options: ['A. No internet connection', 'B. Missing the closing right parenthesis ) after console.log("Hello"', 'C. The comment is too long', 'D. Invalid file name'], ans: 1, exp: 'missing ) literally means a closing right parenthesis is missing—check that ( and ) are properly paired.' },
+      { id: 11, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Frontend Debugging', q: 'When a button in a web app does not respond when clicked, what is a developer\'s most common first debugging step?', options: ['A. Reinstall the operating system', 'B. Add console.log("Button clicked") inside the button\'s click handler and watch the console for output', 'C. Delete all code and rewrite from scratch', 'D. Replace the monitor'], ans: 1, exp: 'Using console.log() to print execution flow and variable values is the fastest, most direct way to pinpoint where frontend code stops.' },
+      { id: 12, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Runtime vs. Editor', q: 'Which statement best describes the roles of VS Code and Node.js?', options: ['A. VS Code is an editor for writing code; Node.js is a runtime that translates and executes JS locally', 'B. Their functions are completely identical', 'C. Node.js can only edit text and cannot run code', 'D. VS Code includes built-in runtimes for every programming language'], ans: 0, exp: 'VS Code is used to write and inspect source files, whereas Node.js is the runtime that executes JavaScript locally outside a web browser.' },
+      { id: 13, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Terminal pwd', q: 'Typing pwd and pressing Enter in the terminal does what?', options: ['A. Displays the exact folder path the terminal is currently inside', 'B. Changes your system login password', 'C. Exits the terminal', 'D. Automatically fixes code bugs'], ans: 0, exp: 'pwd stands for Print Working Directory; verifying your current folder before running commands is essential.' },
+      { id: 14, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Application Tech Stacks', q: 'What are the primary tech stacks used by modern Web frontend apps vs. cross-platform mobile apps?', options: ['A. Web frontends use HTML/CSS/JS/TS/React; cross-platform mobile apps often use Dart/Flutter or React Native', 'B. Both platforms use only pure C', 'C. Web frontends use Dart/Flutter; mobile apps use HTML only', 'D. Both platforms are built purely with spreadsheets'], ans: 0, exp: 'Modern web apps rely on HTML, CSS, JavaScript/TypeScript, and frameworks like React, while cross-platform mobile apps commonly use Flutter (Dart) or React Native.' },
+
+      // --- Last 6 True/False Questions (1 High-Frequency Core + 5 Foundational Concepts) ---
+      { id: 15, weight: 'High-Frequency Core', type: 'True/False', tag: 'Matching Quotes Rule', q: 'In JavaScript, you can wrap text in either English single quotes \'Hello\' or double quotes "Hello", as long as the opening and closing quotes match.', options: ['True', 'False'], ans: 0, exp: 'True! Both single and double quotes define strings in JS, provided you close the string with the same quote type you opened it with.' },
+      { id: 16, weight: 'Foundational Concept', type: 'True/False', tag: 'Hardware Binary', q: 'At the hardware level, a CPU only understands binary electrical signals of 0s and 1s, so high-level languages need a runtime environment to translate them.', options: ['True', 'False'], ans: 0, exp: 'True! CPUs operate on high/low voltage states representing binary 0s and 1s.' },
+      { id: 17, weight: 'Foundational Concept', type: 'True/False', tag: 'Directory Navigation cd', q: 'In the terminal black box, the cd command is used to switch into a specific folder on your computer.', options: ['True', 'False'], ans: 0, exp: 'True! cd stands for Change Directory.' },
+      { id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'Comment Performance', q: 'The more comments (// ...) you write in your code, the slower the program runs.', options: ['True', 'False'], ans: 1, exp: 'False! Comments are stripped out before execution, so they add zero runtime overhead while dramatically improving readability.' },
+      { id: 19, weight: 'Foundational Concept', type: 'True/False', tag: 'Statement Semicolon', q: 'The English semicolon ; at the end of a JavaScript statement acts like a period in a sentence, clearly marking where an instruction ends.', options: ['True', 'False'], ans: 0, exp: 'True! Ending statements with a semicolon ; is a clean habit that prevents syntax ambiguity.' },
+      { id: 20, weight: 'Foundational Concept', type: 'True/False', tag: 'Engineering Safety', q: 'Creating a safe backup or separate Git branch before modifying production project code is an essential habit for professional developers.', options: ['True', 'False'], ans: 0, exp: 'True! A safe rollback point ensures you can restore working code anytime without accidentally breaking existing features.' }
+    ];
+
+    const userAnswers = {};
+    let showOnlyMistakes = false;
+
+    function toggleMistakeFilter(btnEl) {
+      showOnlyMistakes = !showOnlyMistakes;
+      setButtonClickedState(btnEl);
+      renderExamList();
+    }
+
+    function renderExamList() {
+      const container = document.getElementById('quiz-list-container');
+      const filteredList = showOnlyMistakes
+        ? examQuestions.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans)
+        : examQuestions;
+
+      if (showOnlyMistakes && filteredList.length === 0) {
+        container.innerHTML = `
+          <div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">
+            No missed questions recorded yet! Tap the button above to switch back to all 20 questions.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredList.map(q => {
+        const chosen = userAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isRight = chosen === q.ans;
+        const isBool = q.type === 'True/False';
+
+        const weightBadgeCls = q.weight === 'High-Frequency Core'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = isBool
+            ? 'h-10 w-full px-3 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 '
+            : 'w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ';
+          let badge = '';
+          if (!answered) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 active:scale-[0.99] border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            badge = '<span class="text-emerald-600 font-bold shrink-0">✓</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            badge = '<span class="text-rose-600 font-bold shrink-0">✕</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+
+          return `
+            <button type="button" onclick="pickExamOption(${q.id}, ${idx})" ${answered ? 'disabled' : ''} class="${cls}">
+              <span>${opt}</span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="premium-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">
+                  Q${q.id} · ${q.type}
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${weightBadgeCls}">
+                  ${q.weight}
+                </span>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0">${q.tag}</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line">${q.q}</h3>
+            <div class="${isBool ? 'grid grid-cols-2 gap-2' : 'space-y-1.5'}">${optsHtml}</div>
+            ${answered ? `
+              <div class="rounded-xl p-3 text-xs leading-relaxed ${isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80'}">
+                <strong>${isRight ? '✅ Explanation: ' : '💡 Mistake Review: '}</strong>${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      refreshQuizMetrics();
+      renderExamList();
+    }
+
+    function refreshQuizMetrics() {
+      const answeredIds = Object.keys(userAnswers);
+      const totalAnswered = answeredIds.length;
+      let correct = 0;
+      const mistakes = [];
+
+      examQuestions.forEach(q => {
+        const u = userAnswers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) correct++;
+          else mistakes.push(q);
+        }
+      });
+
+      document.getElementById('top-quiz-count').textContent = totalAnswered;
+      document.getElementById('quiz-correct-num').textContent = correct;
+      document.getElementById('mistake-filter-count').textContent = mistakes.length;
+      const acc = totalAnswered === 0 ? 0 : Math.round((correct / totalAnswered) * 100);
+      document.getElementById('quiz-acc-text').textContent = acc + '%';
+
+      const nbCard = document.getElementById('mistake-notebook-card');
+      if (mistakes.length > 0) {
+        nbCard.classList.remove('hidden');
+        document.getElementById('mistake-count-tag').textContent = `${mistakes.length} items`;
+        document.getElementById('mistake-items-list').innerHTML = mistakes.map(m => `
+          <div class="rounded-xl bg-white p-2.5 border border-rose-100 space-y-1">
+            <div class="font-bold text-slate-800">Q${m.id} (${m.weight} · ${m.tag}): ${m.q}</div>
+            <div class="text-rose-600">Your Pick: ${m.options[userAnswers[m.id]]} ｜ Correct Answer: ${m.options[m.ans]}</div>
+            <div class="text-slate-600">${m.exp}</div>
+          </div>
+        `).join('');
+      } else {
+        nbCard.classList.add('hidden');
+      }
+    }
+
+    function copyReportToClipboard(btnEl) {
+      const passedCount = passedSteps.filter(Boolean).length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const totalQuestions = examQuestions.length;
+      let coreRight = 0, coreTotal = 0;
+      let basicRight = 0, basicTotal = 0;
+      const wrongList = [];
+
+      examQuestions.forEach(q => {
+        if (q.weight === 'High-Frequency Core') coreTotal++;
+        else basicTotal++;
+
+        const u = userAnswers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) {
+            if (q.weight === 'High-Frequency Core') coreRight++;
+            else basicRight++;
+          } else {
+            wrongList.push(`Q${q.id}(${q.tag})`);
+          }
+        }
+      });
+
+      const totalRight = coreRight + basicRight;
+      const acc = answeredCount === 0 ? 0 : Math.round((totalRight / answeredCount) * 100);
+      const report = [
+        '📊 [Dedicated Software Engineering Mentor · Lesson 1 Study Report Card]',
+        'Course: Lesson 1 — Understanding Code & Output Commands',
+        `💻 Sandbox Practice Cleared: ${passedCount} / 4 Steps`,
+        `📝 Exam Score: ${totalRight} / ${totalQuestions} Questions (Answered ${answeredCount}, Accuracy ${acc}%)`,
+        `   - High-Frequency Core: ${coreRight} / ${coreTotal} ｜ Foundational Concepts: ${basicRight} / ${basicTotal}`,
+        `📕 Missed Questions: ${wrongList.length > 0 ? wrongList.join(', ') : 'None (100% Correct!)'}`,
+        `💻 Step 4 Practice Code:\n${savedStepDrafts[3].trim() || '(Not filled yet)'}`,
+        'Ready for Lesson 2!'
+      ].join('\n');
+
+      const previewEl = document.getElementById('report-text-preview');
+      previewEl.textContent = report;
+      previewEl.classList.remove('hidden');
+
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btnEl.textContent = '✅ Report Card Copied to Clipboard!';
+        btnEl.className = 'w-full h-10 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center';
+      } catch (e) {
+        btnEl.textContent = 'Report generated—long-press the text below to copy';
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== Bottom-Right Floating "Class TA" Bottom Drawer Logic ====================
+    let pendingAssistImgUrl = null;
+
+    function openAssistantModal() {
+      const overlay = document.getElementById('assistant-overlay');
+      const sheet = document.getElementById('assistant-sheet');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeAssistantModal() {
+      const overlay = document.getElementById('assistant-overlay');
+      const sheet = document.getElementById('assistant-sheet');
+      overlay.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => overlay.classList.add('hidden'), 280);
+    }
+
+    function onSelectAssistImage(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pendingAssistImgUrl = ev.target.result;
+        document.getElementById('assist-img-thumb').src = pendingAssistImgUrl;
+        document.getElementById('assist-img-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function removeAssistImage() {
+      pendingAssistImgUrl = null;
+      document.getElementById('assist-img-preview-wrap').classList.add('hidden');
+    }
+
+    function addAssistMessage(role, text, imgUrl = null) {
+      const logEl = document.getElementById('assistant-chat-log');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex items-end justify-end gap-2';
+        div.innerHTML = `
+          <div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] space-y-1.5">
+            ${imgUrl ? `<img src="${imgUrl}" class="max-h-36 rounded-lg border border-blue-400/50" alt="User uploaded screenshot" />` : ''}
+            <div class="whitespace-pre-wrap break-words">${escapeHtml(text)}</div>
+          </div>
+        `;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">${escapeHtml(text)}</div>
+        `;
+      }
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function triggerQuickAssist(btnEl, mode) {
+      setButtonClickedState(btnEl);
+      const currentCode = (document.getElementById('practice-code-input') && document.getElementById('practice-code-input').value) || '';
+      if (mode === 'inspect_code') {
+        addAssistMessage('user', 'Check my current sandbox code');
+        if (!currentCode.trim()) {
+          addAssistMessage('bot', 'Your practice sandbox is still empty! Switch to "2. Practice" to type your code, or tap "💡 Fill Reference Answer" at the top right to see a standard solution.');
+        } else if (/[“”‘’（）；，]/.test(currentCode)) {
+          addAssistMessage('bot', '🔍 Found it: Your code contains [Full-Width / Curly Punctuation] (like “” or ；). Replace them with standard English half-width symbols and click the green Run button to pass!');
+        } else {
+          addAssistMessage('bot', `🔍 The code currently in your sandbox is:\n${currentCode}\n\nYour syntax symbols look clean! Tap the green "▶ Run Code & Auto-Grade" button below the box and I will grade it in the console.`);
+        }
+      } else if (mode === 'quotes_diff') {
+        addAssistMessage('user', 'When do I need double quotes?');
+        addAssistMessage('bot', 'Remember this super simple rule of thumb:\n1. When you want to print "plain text or sentences" verbatim (such as "Hello" or "12 + 8"), you MUST wrap it in English double quotes "";\n2. When you want the computer to perform "math calculations" (such as 12 + 8 evaluating to 20), NEVER use double quotes!');
+      }
+    }
+
+    function submitAssistMessage() {
+      const inputEl = document.getElementById('assist-user-input');
+      const text = inputEl.value.trim();
+      if (!text && !pendingAssistImgUrl) return;
+
+      const userText = text || 'Please check the issue in this screenshot';
+      const img = pendingAssistImgUrl;
+      inputEl.value = '';
+      removeAssistImage();
+
+      addAssistMessage('user', userText, img);
+
+      const currentCode = (document.getElementById('practice-code-input') && document.getElementById('practice-code-input').value) || '';
+      if (img) {
+        addAssistMessage('bot', '📸 Screenshot received! Because this is an offline sandbox preview, I cannot directly read image pixels here. You can paste the screenshot into the main chat window, or tell me the English error keyword and I will explain it line by line!');
+      } else if (userText.toLowerCase().includes('quote')) {
+        addAssistMessage('bot', 'Plain text must be wrapped in English double quotes ""; for numeric arithmetic (like 365 * 24), leave out the quotes so the computer calculates 8760.');
+      } else if (userText.toLowerCase().includes('error') || userText.toLowerCase().includes('bug')) {
+        addAssistMessage('bot', `3-Step Error Checklist:\n1. Check for full-width/curly punctuation (“” ； （）);\n2. Check if you forgot English double quotes "" around printed text;\n3. Check that console.log is all lowercase.\n\nYour current sandbox code is: ${currentCode || '(empty)'}. You can also click Run in "2. Practice" to see my automatic error diagnosis!`);
+      } else {
+        addAssistMessage('bot', `Got your question: "${userText}"! If you'd like me to break it down alongside the full lesson, feel free to send it in the main chat—I'm always here to help.`);
+      }
+    }
+
+    // ==================== Page Initialization ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAccordionCards();
+      renderMicroscopeCode();
+      renderSyntaxChips();
+      switchPracticeStep(0);
+      renderExamList();
+    });
+  </script>
+</body>
+</html>
