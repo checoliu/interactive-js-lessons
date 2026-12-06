@@ -37,6 +37,7 @@ Later lessons can land under `lessons/` the same way.
 
 - **AI disclosure:** this lesson was made with Google Gemini. I shaped the content and am publishing it as a learning experiment, not as a polished curriculum product.
 - **Tailwind CDN:** the page loads Tailwind from `cdn.tailwindcss.com`. Tailwind documents that Play CDN for development / prototyping, not production. Fine for a shareable lesson page; swap to a built CSS bundle if you harden it later.
+- **Ephemeral demo:** practice progress, exam answers, and missed-question lists stay in memory only. A refresh clears everything. Nothing is saved to localStorage, cookies, or a server.
 - **Practice sandbox:** learner code runs with `new Function('console', code)`. That is enough for these beginner exercises. It is **not** a secure sandbox. Do not treat it as isolation for untrusted code.
 
 ## Feedback
