@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive JS Lessons · Lesson 2: Variables &amp; Primitive Data Types</title>
+  <meta name="description" content="Lesson 2: Variables &amp; Primitive Data Types — lecture, 4 practice steps, and a 20-question exam. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/02-variables-and-primitive-data-types/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 2: Variables &amp; Primitive Data Types" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on variables and primitive data types: lecture, 4 practice steps, and a 20-question exam. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/02-variables-and-primitive-data-types/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-2.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 2 — Variables &amp; Primitive Data Types" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 2: Variables &amp; Primitive Data Types" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on variables and primitive data types: lecture, 4 practice steps, and a 20-question exam. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-2.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 2 — Variables &amp; Primitive Data Types" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    /* Pure white rounded cards with delicate breathing shadow */
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    /* Global "Unlit Blue -> Clicked Gray" pill button spec */
+    .pill-state-unclicked {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-state-unclicked:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-state-unclicked:active {
+      transform: scale(0.96);
+    }
+    .pill-state-clicked {
+      background-color: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-state-clicked:hover {
+      background-color: #CBD5E1;
+      color: #475569;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fab-pulse {
+      0%, 100% { box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45), 0 0 0 0 rgba(37, 99, 235, 0.28); }
+      50% { box-shadow: 0 8px 22px -4px rgba(37, 99, 235, 0.55), 0 0 0 6px rgba(37, 99, 235, 0); }
+    }
+    .fab-btn {
+      animation: fab-pulse 3s infinite;
+    }
+  </style>
+</head>
+<body class="pb-24 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky top dark frosted-glass pill navigation bar -->
+  <header class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="tab-btn-learn" type="button" onclick="switchMainTab('learn')" class="h-full rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-xs flex items-center justify-center">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" onclick="switchMainTab('practice')" class="h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center">
+        2. Practice(<span id="top-practice-count">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" onclick="switchMainTab('quiz')" class="h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center">
+        3. Exam(<span id="top-quiz-count">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main content area: 14px horizontal breathing margins -->
+  <main class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4">
+
+    <!-- ==================== Tab 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Welcome intro card -->
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          🎯 <strong class="text-slate-900">Welcome to Lesson 2!</strong> In any modern software application—such as a vocabulary tracker or productivity app—user text, review counts, and toggle states must be stored in dedicated memory "lockers" called <code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">Variables</code>. Today we master variables and the three primitive data types!
+        </p>
+      </div>
+
+      <!-- Section I: Four Foundational Pillars of Variables & Types -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Foundational Pillars of Variables &amp; Types</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap card to expand</span>
+        </div>
+
+        <div id="accordion-list" class="space-y-2.5">
+          <!-- 4 collapsible cards dynamically rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Section II: Line-by-Line + Symbol Code Microscope -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Symbol Code Microscope</h2>
+          <button id="btn-bug-compare" type="button" onclick="toggleBugCompareMode(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            🔍 Compare Buggy Code
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <!-- macOS-style dark terminal code block -->
+          <div class="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden shadow-inner">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-900/95 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="code-window-title" class="ml-1.5 text-xs font-mono-code text-slate-400">word_card.js</span>
+              </div>
+              <span class="text-[11px] text-blue-300">👆 Tap any line to inspect</span>
+            </div>
+
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm">
+              <!-- Code lines rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Deep breakdown of currently selected line -->
+          <div id="line-explanation-panel" class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- 7 Syntax Building Blocks -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Symbol-by-Symbol Breakdown (Tap a tile to learn)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Parts Total</span>
+            </div>
+            <div id="syntax-chips" class="flex flex-wrap gap-2">
+              <!-- 7 uniform building blocks rendered by JS -->
+            </div>
+            <div id="syntax-chip-detail" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed">
+              Tap any syntax tile above (such as <code class="font-mono-code text-blue-600 font-bold">const</code>, <code class="font-mono-code text-sky-600 font-bold">let</code>, or <code class="font-mono-code text-emerald-600 font-bold">true</code>) to view its full name, exact role, and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section III: Golden Rules of Variables & Data Types (Horizontally Scrollable Table) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Golden Rules of Variables &amp; Data Types</h2>
+          <span class="text-[11px] text-blue-600 font-medium shrink-0">Swipe table →</span>
+        </div>
+
+        <div class="premium-card overflow-hidden">
+          <div class="overflow-x-auto w-full touch-pan-x">
+            <table class="w-full min-w-[540px] text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-2.5 px-3 whitespace-nowrap">Type / Keyword</th>
+                  <th class="py-2.5 px-3 whitespace-nowrap">Standard Syntax</th>
+                  <th class="py-2.5 px-3 min-w-[240px]">Real-World App Use Case</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-blue-700 whitespace-nowrap">const Constant</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">const app = "Tracker";</td>
+                  <td class="py-2.5 px-3 min-w-[240px]"><strong class="text-slate-900">Immutable</strong> once assigned; stores fixed config or original word</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-sky-700 whitespace-nowrap">let Variable</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">let count = 0;</td>
+                  <td class="py-2.5 px-3 min-w-[240px]">Can be reassigned anytime; stores <strong class="text-slate-900">study progress or counters</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-amber-700 whitespace-nowrap">String</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">"ephemeral"</td>
+                  <td class="py-2.5 px-3 min-w-[240px]">Quoted plain text; stores <strong class="text-slate-900">words, titles, or user notes</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-purple-700 whitespace-nowrap">Number</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">12 or 3.5</td>
+                  <td class="py-2.5 px-3 min-w-[240px]">Unquoted numbers for arithmetic; stores <strong class="text-slate-900">streaks or scores</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 font-semibold text-emerald-700 whitespace-nowrap">Boolean</td>
+                  <td class="py-2.5 px-3 font-mono-code text-[11px] text-slate-800 whitespace-nowrap">true / false</td>
+                  <td class="py-2.5 px-3 min-w-[240px]">Only two logical states (unquoted); stores <strong class="text-slate-900">bookmark or toggle status</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom CTA button -->
+      <div class="pt-1">
+        <button type="button" onclick="switchMainTab('practice')" class="w-full h-11 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center">
+          Got it! Practice Variables in "2. Practice" →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: 2. Practice(0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <!-- Top 4-step stage switcher -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Step-by-Step Coding Tasks:</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-2">
+          <!-- Step 1 ~ Step 4 rendered by JS with uniform single-line layout -->
+        </div>
+      </div>
+
+      <!-- Task instructions card -->
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="practice-step-badge" class="inline-flex items-center h-7 px-2.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold whitespace-nowrap shrink-0">
+            Step 1/4 · Const
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillReferenceCode(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug">
+          Declare a Target Word Variable and Print It
+        </h2>
+
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <!-- Detailed step-by-step instructions rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Dark code editor box -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg overflow-hidden">
+        <!-- Top macOS red-yellow-green dots bar -->
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-1.5 text-xs font-mono-code text-slate-300">variables.js</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="resetStepEditor()" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition-colors flex items-center justify-center whitespace-nowrap">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepEditor()" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 transition-colors flex items-center justify-center whitespace-nowrap">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile one-tap symbol shortcut bar -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] text-slate-400 shrink-0">Quick Symbols:</span>
+          <button type="button" onclick="insertCodeToken('const ')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-blue-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">const</button>
+          <button type="button" onclick="insertCodeToken('let ')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-sky-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">let</button>
+          <button type="button" onclick="insertCodeToken(' = ')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">=</button>
+          <button type="button" onclick="insertCodeToken('console.log()')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-amber-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">console.log()</button>
+          <button type="button" onclick="insertCodeToken('&quot;&quot;')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-orange-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">""</button>
+          <button type="button" onclick="insertCodeToken('true')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-emerald-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">true</button>
+          <button type="button" onclick="insertCodeToken('false')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-rose-300 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">false</button>
+          <button type="button" onclick="insertCodeToken(';')" class="h-7 px-2.5 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-mono-code text-xs border border-slate-700 shrink-0 inline-flex items-center justify-center whitespace-nowrap">;</button>
+        </div>
+
+        <!-- Code editor input with live line numbers -->
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-line-numbers" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea
+            id="practice-code-input"
+            rows="5"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="updateEditorLineNumbers()"
+            placeholder="// Type your JavaScript variable code here..."
+            class="flex-1 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"
+          ></textarea>
+        </div>
+
+        <!-- Run & Auto-Grade button -->
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="executeAndGradePractice()" class="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <!-- Terminal output box -->
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-run-badge">Ready</span>
+          </div>
+          <pre id="terminal-output-text" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Waiting to run code...</pre>
+        </div>
+      </div>
+
+      <!-- Mentor auto-grading feedback card -->
+      <div id="practice-feedback-box" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== Tab 3: 3. Exam(0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <!-- Score summary header & mistake-only toggle -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 2 Practical Exam (Shuffled Answers)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple-Choice + 6 True/False · 20 Questions Total</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="quiz-correct-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="quiz-acc-text" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">12 High-Frequency Core · 8 Foundational Concepts</span>
+          <button id="btn-filter-mistakes" type="button" onclick="toggleMistakeFilter(this)" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-semibold shrink-0 flex items-center justify-center whitespace-nowrap">
+            📕 Mistakes Only (<span id="mistake-filter-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 20 Exam Questions List -->
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <!-- Auto-Compiled Mistake Notebook -->
+      <div id="mistake-notebook-card" class="hidden premium-card p-3.5 border-rose-200 bg-rose-50/40 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-rose-800">📕 Auto-Compiled Mistake Notebook</h3>
+          <span id="mistake-count-tag" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">0 items</span>
+        </div>
+        <div id="mistake-items-list" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Generate & One-Tap Copy Study Report Card -->
+      <div class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Lesson 2 Study Report Card (Share Progress)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">Tap the button below to automatically summarize your coding practice clears, exam accuracy, core/foundational sub-scores, and missed questions.</p>
+        </div>
+        <button id="btn-copy-summary" type="button" onclick="copyReportToClipboard(this)" class="w-full h-10 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center">
+          📋 Generate &amp; Copy Study Report Card
+        </button>
+        <pre id="report-text-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono-code text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Bottom-Right Floating "Class TA" Bubble ==================== -->
+  <button
+    id="fab-assistant-btn"
+    type="button"
+    onclick="openAssistantModal()"
+    aria-label="Open Class Teaching Assistant"
+    class="fab-btn fixed bottom-5 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 active:scale-95 text-white flex items-center justify-center border-2 border-white shadow-lg transition-transform"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Floating "Class TA" Bottom Slide-Out Drawer ==================== -->
+  <div id="assistant-overlay" onclick="closeAssistantModal()" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside id="assistant-sheet" class="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-2xl bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 transform translate-y-full transition-transform duration-300 ease-out flex flex-col max-h-[78vh]">
+    <!-- Top bar: Left blue "TA" avatar + title, right button shows only "Close" -->
+    <div class="pt-2.5 pb-2.5 px-4 border-b border-slate-100 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-2"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">TA</div>
+          <h3 class="text-sm font-bold text-slate-900 truncate">Class TA · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistantModal()" class="h-7 px-3.5 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold shrink-0 transition-all flex items-center justify-center whitespace-nowrap">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Pill quick diagnostic buttons -->
+    <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <button type="button" onclick="triggerQuickAssist(this, 'inspect_code')" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-medium shrink-0 flex items-center justify-center whitespace-nowrap">
+        🔍 Check my current sandbox code
+      </button>
+      <button type="button" onclick="triggerQuickAssist(this, 'let_const')" class="pill-state-unclicked rounded-full px-3 h-7 text-xs font-medium shrink-0 flex items-center justify-center whitespace-nowrap">
+        ❓ How to choose between let &amp; const?
+      </button>
+    </div>
+
+    <!-- Chat message log -->
+    <div id="assistant-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+        <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%]">
+          Hi there! If you run into variable naming rules, <code>let/const</code> errors, or Boolean questions during Lesson 2, tap a quick diagnostic button above or ask directly below.
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending screenshot preview bar -->
+    <div id="assist-img-preview-wrap" class="hidden px-4 py-2 bg-blue-50/70 border-t border-blue-100 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <img id="assist-img-thumb" src="" alt="Screenshot preview" class="w-10 h-10 rounded-lg object-cover border border-blue-200" />
+        <span class="text-xs text-blue-800 font-medium">Screenshot attached; type a question and tap Send</span>
+      </div>
+      <button type="button" onclick="removeAssistImage()" class="text-xs text-rose-600 font-semibold px-2 py-1">Remove</button>
+    </div>
+
+    <!-- Bottom input & screenshot upload bar -->
+    <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+      <label class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0 transition-colors" title="Upload Screenshot">
+        <input type="file" accept="image/*" class="hidden" onchange="onSelectAssistImage(event)" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </label>
+      <input
+        id="assist-user-input"
+        type="text"
+        placeholder="Ask any question..."
+        onkeydown="if(event.key==='Enter') submitAssistMessage()"
+        class="flex-1 h-9 bg-slate-100 rounded-full px-3.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+      />
+      <button type="button" onclick="submitAssistMessage()" class="h-9 px-4 rounded-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold shrink-0 transition-all flex items-center justify-center whitespace-nowrap">
+        Send
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // ==================== General Utility Functions ====================
+    function setButtonClickedState(btnEl, newText) {
+      if (!btnEl) return;
+      btnEl.classList.remove('pill-state-unclicked');
+      btnEl.classList.add('pill-state-clicked');
+      if (newText) btnEl.textContent = newText;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== Top Navigation Switcher ====================
+    function switchMainTab(tabName) {
+      ['learn', 'practice', 'quiz'].forEach(name => {
+        const viewEl = document.getElementById('view-' + name);
+        const btnEl = document.getElementById('tab-btn-' + name);
+        if (name === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = 'h-full rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-blue-600 text-white shadow-xs flex items-center justify-center';
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = 'h-full rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all text-slate-300 hover:text-white flex items-center justify-center';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== Section I: Four Foundational Pillars of Variables & Types ====================
+    const foundationConcepts = [
+      {
+        id: 'f1',
+        title: '① What Are Variables & the Assignment Operator (=)?',
+        detail: `
+          <p><strong class="text-slate-900">Plain Analogy:</strong> Picture computer memory as rows of <strong>labeled storage lockers</strong>. A <strong>Variable</strong> is the label name on a locker (such as <code class="px-1 rounded bg-slate-100 font-mono-code text-blue-700">wordName</code>), and inside that locker sits your actual data.</p>
+          <p><strong class="text-slate-900">Crucial Distinction (Meaning of =):</strong> In programming, a single equals sign <code class="px-1 rounded bg-slate-100 font-mono-code font-bold">=</code> does NOT mean mathematical equality—it means <strong>Assignment</strong> (evaluating the right side and storing it into the left-side locker).</p>
+          <p><strong class="text-slate-900">Never Quote Variable Names:</strong> When writing <code class="font-mono-code text-slate-800">console.log(wordName)</code>, <strong>do NOT put quotes around the variable name</strong>! Without quotes, the computer opens the locker and reads the value inside; with quotes, it literally prints the letters "wordName".</p>
+        `
+      },
+      {
+        id: 'f2',
+        title: '② Two Declaration Keywords: const vs. let',
+        detail: `
+          <p><strong class="text-slate-900">const (Constant · Locked Locker):</strong> Once data is placed inside and locked, it <strong>can never be reassigned</strong>. Trying to overwrite it immediately throws <code class="font-mono-code text-rose-600">TypeError: Assignment to constant variable</code>. Ideal for app titles, fixed constants, or original vocabulary words.</p>
+          <p><strong class="text-slate-900">let (Mutable Variable · Reusable Locker):</strong> Data stored with <code class="font-mono-code text-sky-700">let</code> <strong>can be updated anytime</strong>. Ideal for study streaks, correct answer counts, or live progress.</p>
+          <p><strong class="text-slate-900">Engineering Golden Rule:</strong> In modern JavaScript and TypeScript, <strong>always default to const</strong>, and only use <code class="font-mono-code text-sky-700">let</code> when you know a value must change later (avoid legacy <code class="font-mono-code">var</code>).</p>
+        `
+      },
+      {
+        id: 'f3',
+        title: '③ Three Primitive Data Types: String, Number, and Boolean',
+        detail: `
+          <p><strong class="text-amber-700">1. String:</strong> Plain text wrapped in English single or double quotes, such as <code class="font-mono-code">"ephemeral"</code> or <code class="font-mono-code">"US Pronunciation"</code>.</p>
+          <p><strong class="text-purple-700">2. Number:</strong> Unquoted integers or decimals, such as <code class="font-mono-code">7</code> or <code class="font-mono-code">98.5</code>, which can be used in mathematical calculations.</p>
+          <p><strong class="text-emerald-700">3. Boolean:</strong> Represents logical on/off or true/false states with only two possible values: <code class="font-mono-code font-bold text-emerald-700">true</code> and <code class="font-mono-code font-bold text-rose-600">false</code>. <strong>Never put quotes around Booleans!</strong> For example, <code class="font-mono-code">isCollected = true</code> means an item is bookmarked.</p>
+        `
+      },
+      {
+        id: 'f4',
+        title: '④ Variable Naming Rules & camelCase',
+        detail: `
+          <p><strong class="text-slate-900">Three Strict Rules (Breaking them causes an error):</strong> ① Cannot start with a digit (<code class="font-mono-code text-rose-600">1word</code> is invalid, <code class="font-mono-code text-emerald-700">word1</code> is valid); ② No spaces or hyphens (<code class="font-mono-code text-rose-600">my-word</code> is invalid); ③ Cannot use reserved keywords like <code class="font-mono-code">let</code> or <code class="font-mono-code">const</code>.</p>
+          <p><strong class="text-slate-900">Industry Standard (camelCase):</strong> Start the first word in lowercase and capitalize the first letter of every subsequent word—like humps on a camel. Examples: <code class="font-mono-code text-blue-700">dailyGoalCount</code>, <code class="font-mono-code text-blue-700">isAudioPlaying</code>.</p>
+        `
+      }
+    ];
+
+    function renderAccordionCards() {
+      const listEl = document.getElementById('accordion-list');
+      listEl.innerHTML = foundationConcepts.map(item => `
+        <div class="premium-card overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleAccordionItem('${item.id}')"
+            class="w-full min-h-[52px] px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50/80 active:bg-slate-100/70 transition-colors"
+          >
+            <span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">${item.title}</span>
+            <span id="arrow-${item.id}" class="text-blue-600 text-xs shrink-0 transition-transform duration-200 inline-block select-none">▼</span>
+          </button>
+          <div id="panel-${item.id}" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+            ${item.detail}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordionItem(id) {
+      const panel = document.getElementById('panel-' + id);
+      const arrow = document.getElementById('arrow-' + id);
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        panel.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // ==================== Section II: Line-by-Line + Symbol Code Microscope ====================
+    let isBugCompare = false;
+    let activeCodeLineIdx = 0;
+
+    const normalCodeLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-400">const</span> <span class="text-slate-100">wordText</span> = <span class="text-orange-300">"ephemeral"</span>;',
+        explain: '<strong>Line 1 (Create a String Constant):</strong> Uses <code class="font-mono-code text-blue-700 font-bold">const</code> to declare an immutable constant named <code class="font-mono-code font-bold">wordText</code> and stores the text <code class="font-mono-code text-orange-700">"ephemeral"</code> inside it.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-sky-400">let</span> <span class="text-slate-100">reviewTimes</span> = <span class="text-purple-300">1</span>;',
+        explain: '<strong>Line 2 (Create a Number Variable):</strong> Because the review count will increase later, we declare it with <code class="font-mono-code text-sky-700 font-bold">let</code> and initialize it to the unquoted number <code class="font-mono-code font-bold">1</code>.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-slate-100">reviewTimes</span> = <span class="text-slate-100">reviewTimes</span> + <span class="text-purple-300">1</span>;',
+        explain: '<strong>Line 3 (Update a Variable):</strong> When reassigning an existing variable, <strong>do NOT write let again</strong>! The computer calculates the right side first (1 + 1 = 2) and stores 2 back into <code class="font-mono-code font-bold">reviewTimes</code>.'
+      },
+      {
+        num: 4,
+        html: '<span class="text-sky-400">let</span> <span class="text-slate-100">isStarred</span> = <span class="text-emerald-400">true</span>;',
+        explain: '<strong>Line 4 (Create a Boolean Toggle):</strong> Uses unquoted <code class="font-mono-code text-emerald-700 font-bold">true</code> to mark that this flashcard has been starred/bookmarked by the user.'
+      },
+      {
+        num: 5,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-slate-100">wordText</span>, <span class="text-slate-100">reviewTimes</span>, <span class="text-slate-100">isStarred</span>);',
+        explain: '<strong>Line 5 (Read &amp; Print Variables):</strong> Lists all three variable names without quotes, separated by commas. The terminal reads their stored values and prints: <code class="font-mono-code font-bold">ephemeral 2 true</code>.'
+      }
+    ];
+
+    const bugCodeLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-400">const</span> <span class="text-slate-100">score</span> = <span class="text-purple-300">80</span>;',
+        explain: '<strong>Line 1:</strong> Locks <code class="font-mono-code font-bold">score</code> to 80 using <code class="font-mono-code font-bold">const</code>.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-rose-400">score = 95;</span>',
+        explain: '<strong>❌ Error Cause 1 (Reassigning a const):</strong> Attempting to overwrite a const variable immediately throws <code class="font-mono-code text-rose-700 font-bold">TypeError: Assignment to constant variable</code>! Values that change must use <code class="font-mono-code">let</code>.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-sky-400">let</span> <span class="text-rose-400">2ndWord</span> = <span class="text-orange-300">"apple"</span>;',
+        explain: '<strong>❌ Error Cause 2 (Identifier Starts with a Digit):</strong> The variable name <code class="font-mono-code">2ndWord</code> starts with the digit 2, violating naming rules and throwing <code class="font-mono-code text-rose-700">SyntaxError: Invalid or unexpected token</code>.'
+      },
+      {
+        num: 4,
+        html: '<span class="text-sky-300">console</span>.<span class="text-amber-300">log</span>(<span class="text-rose-400">"wordText"</span>);',
+        explain: '<strong>⚠️ Logic Trap 3 (Quotes Around a Variable Name):</strong> Although this runs without crashing, wrapping <code class="font-mono-code">wordText</code> in quotes tells the computer to print the literal word <code class="font-mono-code font-bold">wordText</code> instead of opening the locker!'
+      }
+    ];
+
+    // 7 core Lesson 2 syntax parts rendered as uniform tiles
+    const syntaxTokens = [
+      { token: 'const', color: 'bg-blue-50 text-blue-700 border-blue-200', name: 'Constant Declaration Keyword', desc: 'Creates a read-only variable locker that cannot be reassigned. Recommended for ~80% of variables in everyday development.' },
+      { token: 'let', color: 'bg-sky-50 text-sky-700 border-sky-200', name: 'Mutable Variable Keyword', desc: 'Creates a variable whose value can change over time (such as counters or toggles). Declare once with let; update later with variableName = newValue.' },
+      { token: 'wordText', color: 'bg-slate-100 text-slate-800 border-slate-300', name: 'Identifier (Variable Name)', desc: 'The label on the memory locker, formatted in camelCase. Never wrap a variable name in quotes when reading its stored value.' },
+      { token: '=', color: 'bg-indigo-50 text-indigo-700 border-indigo-200', name: 'Assignment Operator', desc: 'Action command: evaluates the expression on the right and stores the result into the variable on the left. Distinct from equality checks.' },
+      { token: '"ephemeral"', color: 'bg-orange-50 text-orange-700 border-orange-200', name: 'String Literal', desc: 'Plain text wrapped in matching English quotes. Even "123" or "true" becomes a plain text String if wrapped in quotes.' },
+      { token: 'true', color: 'bg-emerald-50 text-emerald-700 border-emerald-200', name: 'Boolean Literal', desc: 'Represents logical truth/enabled state. Must be all lowercase and unquoted; its opposite is false.' },
+      { token: 'typeof', color: 'bg-purple-50 text-purple-700 border-purple-200', name: 'Typeof Operator', desc: 'Handy debugging tool! Running console.log(typeof value) reveals whether a variable holds a "string", "number", or "boolean".' }
+    ];
+
+    function renderMicroscopeCode() {
+      const list = isBugCompare ? bugCodeLines : normalCodeLines;
+      const container = document.getElementById('microscope-lines');
+      container.innerHTML = list.map((line, idx) => {
+        const selected = idx === activeCodeLineIdx;
+        return `
+          <div
+            onclick="selectCodeLine(${idx})"
+            class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${selected ? 'bg-blue-500/20 ring-1 ring-blue-400/60' : 'hover:bg-slate-800/80'}"
+          >
+            <span class="text-slate-500 select-none w-4 text-right shrink-0">${line.num}</span>
+            <div class="break-all leading-relaxed">${line.html}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('line-explanation-panel').innerHTML = list[activeCodeLineIdx].explain;
+    }
+
+    function selectCodeLine(idx) {
+      activeCodeLineIdx = idx;
+      renderMicroscopeCode();
+    }
+
+    function toggleBugCompareMode(btnEl) {
+      isBugCompare = !isBugCompare;
+      activeCodeLineIdx = 0;
+      const titleEl = document.getElementById('code-window-title');
+      if (isBugCompare) {
+        titleEl.textContent = 'variable_bugs.js';
+        setButtonClickedState(btnEl, '✨ Back to Valid Code (Clicked)');
+      } else {
+        titleEl.textContent = 'word_card.js';
+        setButtonClickedState(btnEl, '🔍 Compare Buggy Code (Clicked)');
+      }
+      renderMicroscopeCode();
+    }
+
+    function renderSyntaxChips() {
+      const container = document.getElementById('syntax-chips');
+      container.innerHTML = syntaxTokens.map((item, idx) => `
+        <button
+          type="button"
+          onclick="selectSyntaxChip(${idx})"
+          class="h-9 min-w-[48px] px-3 py-1.5 flex items-center justify-center rounded-xl border font-mono-code text-xs font-bold active:scale-95 transition-transform ${item.color}"
+        >
+          ${escapeHtml(item.token)}
+        </button>
+      `).join('');
+    }
+
+    function selectSyntaxChip(idx) {
+      const item = syntaxTokens[idx];
+      document.getElementById('syntax-chip-detail').innerHTML = `
+        <div class="font-bold text-slate-900 mb-0.5">${escapeHtml(item.token)} — ${item.name}</div>
+        <p class="text-slate-600 leading-relaxed">${item.desc}</p>
+      `;
+    }
+
+    // ==================== Tab 2: 2. Practice (4-Step Sandbox) ====================
+    const practiceTasks = [
+      {
+        badge: 'Step 1/4 · Const',
+        title: 'Declare a Target Word Variable and Print It',
+        initialCode: 'const targetWord = "ambitious";\n// Print targetWord on the line below using console.log() without quotes\n',
+        referenceCode: 'const targetWord = "ambitious";\n// Print targetWord on the line below using console.log() without quotes\nconsole.log(targetWord);',
+        stepsHtml: [
+          '<p>1️⃣ Line 1 declares a String constant named <code class="font-mono-code text-blue-700 font-bold">targetWord</code> holding <code class="font-mono-code">"ambitious"</code>.</p>',
+          '<p>2️⃣ On Line 3, type <code class="font-mono-code text-slate-900">console.log(targetWord);</code> (<strong>Key Rule:</strong> do NOT wrap <code class="font-mono-code">targetWord</code> in quotes).</p>',
+          '<p>3️⃣ Click the green Run button; once the terminal outputs <code class="font-mono-code font-bold text-emerald-700">ambitious</code>, you clear Step 1!</p>'
+        ],
+        check: (code, logs) => {
+          if (/console\.log\s*\(\s*["']targetWord["']\s*\)/.test(code)) {
+            return { pass: false, msg: 'Caught a classic trap! You wrapped targetWord in quotes, so it printed the variable name instead of its value. Remove the quotes and run again!' };
+          }
+          if (!/const\s+targetWord/.test(code)) {
+            return { pass: false, msg: 'Please keep the const targetWord = "ambitious"; declaration on Line 1!' };
+          }
+          if (logs.some(l => l.trim() === 'ambitious')) {
+            return { pass: true, msg: 'Awesome! You retrieved "ambitious" from the variable locker and printed it. Step 2 is unlocked!' };
+          }
+          return { pass: false, msg: 'The terminal has not printed ambitious yet—check that you wrote console.log(targetWord);.' };
+        }
+      },
+      {
+        badge: 'Step 2/4 · let',
+        title: 'Update a Review Counter Using let',
+        initialCode: 'let reviewCount = 1;\n// Update reviewCount to 2 (or reviewCount + 1) below, then print it\n',
+        referenceCode: 'let reviewCount = 1;\n// Update reviewCount to 2 (or reviewCount + 1) below, then print it\nreviewCount = reviewCount + 1;\nconsole.log(reviewCount);',
+        stepsHtml: [
+          '<p>1️⃣ Line 1 uses <code class="font-mono-code text-sky-700 font-bold">let</code> to initialize <code class="font-mono-code">reviewCount = 1;</code>.</p>',
+          '<p>2️⃣ On Line 3, reassign it: <code class="font-mono-code text-slate-900">reviewCount = reviewCount + 1;</code> (do <strong>NOT</strong> write <code class="font-mono-code">let</code> again when updating an existing variable).</p>',
+          '<p>3️⃣ On Line 4, print the updated number <code class="font-mono-code font-bold text-emerald-700">2</code> using <code class="font-mono-code text-slate-900">console.log(reviewCount);</code>.</p>'
+        ],
+        check: (code, logs) => {
+          if (!/let\s+reviewCount/.test(code)) {
+            return { pass: false, msg: 'Line 1 must declare reviewCount using let!' };
+          }
+          if (!/reviewCount\s*=/.test(code.replace(/let\s+reviewCount\s*=\s*1/, ''))) {
+            return { pass: false, msg: 'No reassignment detected yet—add reviewCount = 2; or reviewCount = reviewCount + 1; before printing.' };
+          }
+          if (logs.some(l => l.trim() === '2')) {
+            return { pass: true, msg: 'Clean work! You mastered reassigning let variables using right-to-left evaluation!' };
+          }
+          return { pass: false, msg: `Terminal output was "${logs.join(' ')}". Make sure it prints 2 after updating reviewCount!` };
+        }
+      },
+      {
+        badge: 'Step 3/4 · Boolean',
+        title: 'Control Bookmark Status with a Boolean (true / false)',
+        initialCode: 'let isFavorite = false;\n// Simulate clicking favorite: set isFavorite to true and print it\n',
+        referenceCode: 'let isFavorite = false;\n// Simulate clicking favorite: set isFavorite to true and print it\nisFavorite = true;\nconsole.log(isFavorite);',
+        stepsHtml: [
+          '<p>1️⃣ Initially, <code class="font-mono-code">isFavorite = false;</code> indicates the item is not bookmarked.</p>',
+          '<p>2️⃣ On Line 3, write <code class="font-mono-code text-slate-900">isFavorite = true;</code> (<strong>Important:</strong> <code class="font-mono-code font-bold text-emerald-700">true</code> is a Boolean, so never put quotes around it).</p>',
+          '<p>3️⃣ Print it with <code class="font-mono-code text-slate-900">console.log(isFavorite);</code> so the terminal outputs <code class="font-mono-code font-bold">true</code>.</p>'
+        ],
+        check: (code, logs) => {
+          if (/["']true["']/.test(code)) {
+            return { pass: false, msg: 'Quick catch: You put quotes around "true", turning it into a plain text String instead of a Boolean! Remove the quotes and try again.' };
+          }
+          if (!/isFavorite\s*=\s*true/.test(code)) {
+            return { pass: false, msg: 'Write isFavorite = true; to switch the favorite flag to true.' };
+          }
+          if (logs.some(l => l.trim() === 'true')) {
+            return { pass: true, msg: 'Spot on! Boolean true/false flags power toggles, checkboxes, and feature states across every app!' };
+          }
+          return { pass: false, msg: 'Please use console.log(isFavorite); to print the updated Boolean state.' };
+        }
+      },
+      {
+        badge: 'Step 4/4 · Challenge',
+        title: 'Build a Complete Study Flashcard State Record',
+        initialCode: '// Challenge: declare a word (const), a score (let), and a mastered flag (Boolean)\n',
+        referenceCode: '// Challenge: declare a word (const), a score (let), and a mastered flag (Boolean)\nconst word = "resilient";\nlet score = 95;\nlet isMastered = true;\nconsole.log(word, score, isMastered);',
+        stepsHtml: [
+          '<p>1️⃣ Use <code class="font-mono-code text-blue-700 font-bold">const</code> to declare a String word variable (e.g., <code class="font-mono-code">const word = "resilient";</code>).</p>',
+          '<p>2️⃣ Use <code class="font-mono-code text-sky-700 font-bold">let</code> to declare a Number score variable (e.g., <code class="font-mono-code">let score = 95;</code>).</p>',
+          '<p>3️⃣ Declare a Boolean variable (<code class="font-mono-code">true</code> or <code class="font-mono-code">false</code>) and print all values using <code class="font-mono-code">console.log()</code>!</p>'
+        ],
+        check: (code, logs) => {
+          const hasConst = /\bconst\s+[a-zA-Z_$][\w$]*\s*=/.test(code);
+          const hasLet = /\blet\s+[a-zA-Z_$][\w$]*\s*=/.test(code);
+          const hasStr = /["'][^"']+["']/.test(code);
+          const hasNum = /=\s*\d+(\.\d+)?\s*;?/.test(code);
+          const hasBool = /=\s*(true|false)\s*;?/.test(code);
+          if (!hasConst || !hasLet) {
+            return { pass: false, msg: 'Your code needs both a const declaration and a let declaration!' };
+          }
+          if (!hasStr || !hasNum || !hasBool) {
+            return { pass: false, msg: 'Make sure you include all three primitive types: a String (quoted), a Number (unquoted), and a Boolean (true or false).' };
+          }
+          if (logs.length === 0 || !logs.join(' ').trim()) {
+            return { pass: false, msg: 'Your variables are declared—now print them to the terminal with console.log(...)!' };
+          }
+          return { pass: true, msg: '🎉 Fantastic! You combined const, let, and all three primitive data types to model real application data. Head to "3. Exam" next!' };
+        }
+      }
+    ];
+
+    let activeStepIdx = 0;
+    const passedSteps = [false, false, false, false];
+    const savedStepDrafts = practiceTasks.map(t => t.initialCode);
+
+    function updateEditorLineNumbers() {
+      const textarea = document.getElementById('practice-code-input');
+      const lineNumEl = document.getElementById('editor-line-numbers');
+      if (!textarea || !lineNumEl) return;
+      const linesCount = Math.max(1, textarea.value.split('\n').length);
+      let nums = [];
+      for (let i = 1; i <= linesCount; i++) nums.push(i);
+      lineNumEl.innerHTML = nums.join('<br>');
+    }
+
+    function renderPracticeStepTabs() {
+      const container = document.getElementById('practice-step-tabs');
+      container.innerHTML = practiceTasks.map((_, idx) => {
+        const isCurrent = idx === activeStepIdx;
+        const isPassed = passedSteps[idx];
+        let cls = 'h-9 w-full px-1 whitespace-nowrap rounded-xl text-[11px] sm:text-xs font-semibold border transition-all flex items-center justify-center gap-1 ';
+        if (isCurrent) {
+          cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20 shadow-xs';
+        } else if (isPassed) {
+          cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else {
+          cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        }
+        return `
+          <button type="button" onclick="switchPracticeStep(${idx})" class="${cls}">
+            <span>Step ${idx + 1}</span>
+            <span>${isPassed ? '✅' : '⏳'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchPracticeStep(idx) {
+      const inputEl = document.getElementById('practice-code-input');
+      if (inputEl) {
+        savedStepDrafts[activeStepIdx] = inputEl.value;
+      }
+      activeStepIdx = idx;
+
+      const task = practiceTasks[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.stepsHtml.join('');
+      inputEl.value = savedStepDrafts[idx];
+      updateEditorLineNumbers();
+
+      const hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-state-clicked');
+      hintBtn.classList.add('pill-state-unclicked');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output-text').textContent = 'Waiting to run code...';
+      document.getElementById('terminal-output-text').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-run-badge').textContent = 'Ready';
+      document.getElementById('terminal-run-badge').className = 'text-slate-500';
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+
+      renderPracticeStepTabs();
+    }
+
+    function fillReferenceCode(btnEl) {
+      const task = practiceTasks[activeStepIdx];
+      document.getElementById('practice-code-input').value = task.referenceCode;
+      savedStepDrafts[activeStepIdx] = task.referenceCode;
+      updateEditorLineNumbers();
+      setButtonClickedState(btnEl, '✓ Reference Answer Filled');
+    }
+
+    function resetStepEditor() {
+      const task = practiceTasks[activeStepIdx];
+      document.getElementById('practice-code-input').value = task.initialCode;
+      savedStepDrafts[activeStepIdx] = task.initialCode;
+      updateEditorLineNumbers();
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+    }
+
+    function clearStepEditor() {
+      document.getElementById('practice-code-input').value = '';
+      savedStepDrafts[activeStepIdx] = '';
+      updateEditorLineNumbers();
+      document.getElementById('practice-feedback-box').classList.add('hidden');
+    }
+
+    function insertCodeToken(token) {
+      const el = document.getElementById('practice-code-input');
+      const start = el.selectionStart || 0;
+      const end = el.selectionEnd || 0;
+      el.value = el.value.slice(0, start) + token + el.value.slice(end);
+      let offset = token.length;
+      if (token === 'console.log()') offset = 12;
+      else if (token === '""') offset = 1;
+      el.focus();
+      el.setSelectionRange(start + offset, start + offset);
+      savedStepDrafts[activeStepIdx] = el.value;
+      updateEditorLineNumbers();
+    }
+
+    function diagnoseErrorEnglish(err, rawCode) {
+      const msg = String(err.message || err);
+      if (/[“”‘’（）；，]/.test(rawCode)) {
+        return 'Detected [Full-Width / Curly Punctuation] in your code (such as “” or ；). Replace them with standard English half-width symbols and run again!';
+      }
+      if (msg.includes('Assignment to constant variable')) {
+        return 'You tried to reassign a constant declared with const! Because const locks the variable, change the declaration keyword to let if the value needs to update.';
+      }
+      if (msg.includes('has already been declared')) {
+        return 'Duplicate declaration error: Each variable name can only be declared once with let or const! To update its value later, write "variableName = newValue;" without repeating let.';
+      }
+      if (msg.includes('is not defined')) {
+        const name = msg.split(' ')[0];
+        return `Error "${name} is not defined": Either you haven't declared this variable with let/const yet, or you forgot to wrap plain text in English double quotes ""!`;
+      }
+      if (msg.includes('Invalid or unexpected token')) {
+        return 'Invalid identifier name: Check whether a variable name starts with a number (like 1word) or contains illegal characters.';
+      }
+      return `Encountered an issue: ${msg}. Double-check your spelling and symbols against the instructions above.`;
+    }
+
+    function executeAndGradePractice() {
+      const code = document.getElementById('practice-code-input').value;
+      savedStepDrafts[activeStepIdx] = code;
+      const outEl = document.getElementById('terminal-output-text');
+      const badgeEl = document.getElementById('terminal-run-badge');
+      const fbBox = document.getElementById('practice-feedback-box');
+
+      const logs = [];
+      const sandboxConsole = {
+        log: (...args) => logs.push(args.map(v => typeof v === 'object' ? JSON.stringify(v) : String(v)).join(' '))
+      };
+
+      try {
+        const fn = new Function('console', code);
+        fn(sandboxConsole);
+
+        badgeEl.textContent = 'Run Success';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran successfully, but nothing was printed)';
+
+        const res = practiceTasks[activeStepIdx].check(code, logs);
+        fbBox.classList.remove('hidden');
+
+        if (res.pass) {
+          passedSteps[activeStepIdx] = true;
+          document.getElementById('top-practice-count').textContent = passedSteps.filter(Boolean).length;
+          renderPracticeStepTabs();
+
+          const hasNext = activeStepIdx < practiceTasks.length - 1;
+          fbBox.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbBox.innerHTML = `
+            <div class="text-emerald-800 font-bold text-sm">🎉 Mentor Grading Passed!</div>
+            <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">${res.msg}</p>
+            ${hasNext
+              ? `<button type="button" onclick="switchPracticeStep(${activeStepIdx + 1})" class="h-9 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all inline-flex items-center justify-center">Next Step (Step ${activeStepIdx + 2}) →</button>`
+              : `<button type="button" onclick="switchMainTab('quiz')" class="h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-all inline-flex items-center justify-center">Go to "3. Exam" →</button>`
+            }
+          `;
+        } else {
+          fbBox.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbBox.innerHTML = `
+            <div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>
+            <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">${res.msg}</p>
+          `;
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = `❌ Error: ${err.message}`;
+
+        fbBox.classList.remove('hidden');
+        fbBox.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbBox.innerHTML = `
+          <div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div>
+          <p class="text-xs sm:text-sm text-rose-900 leading-relaxed">${diagnoseErrorEnglish(err, code)}</p>
+        `;
+      }
+    }
+
+    // ==================== Tab 3: 3. Exam (20 Questions, Thoroughly Shuffled Answers) ====================
+    // MC Answer Sequence: C(2), A(0), D(3), B(1), D(3), A(0), C(2), B(1), A(0), D(3), C(2), B(1), D(3), A(0)
+    // T/F Answer Sequence: False(1), True(0), False(1), True(0), True(0), False(1)
+    const examQuestions = [
+      // --- First 14 Multiple-Choice Questions ---
+      {
+        id: 1, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Reassigning const',
+        q: 'What happens in the console when you run these two lines of code?\nconst appName = "VocabTracker";\nappName = "VocabTracker Pro";',
+        options: [
+          'A. appName updates cleanly to "VocabTracker Pro"',
+          'B. The console silently ignores the second line',
+          'C. Throws a TypeError (constants declared with const cannot be reassigned)',
+          'D. appName becomes a concatenation of both strings'
+        ],
+        ans: 2,
+        exp: 'Correct answer is C. const creates a locked constant that cannot be reassigned once initialized; attempting to overwrite it immediately throws TypeError: Assignment to constant variable.'
+      },
+      {
+        id: 2, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Unquoted Variable Names',
+        q: 'Given const word = "apple";, how should you print the stored word apple to the terminal?',
+        options: [
+          'A. console.log(word);',
+          'B. console.log("word");',
+          'C. console.log(\'word\');',
+          'D. console.log(const word);'
+        ],
+        ans: 0,
+        exp: 'Correct answer is A. Never wrap a variable name in quotes when reading its stored value! Options B and C would literally print the string "word".'
+      },
+      {
+        id: 3, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Updating let Variables',
+        q: 'When running these three lines in order, what number prints in the terminal?\nlet streakDays = 5;\nstreakDays = streakDays + 3;\nconsole.log(streakDays);',
+        options: [
+          'A. 5',
+          'B. 3',
+          'C. 53',
+          'D. 8'
+        ],
+        ans: 3,
+        exp: 'Correct answer is D. Line 2 evaluates the right side first (5 + 3 = 8) and stores 8 back into streakDays, so 8 is printed.'
+      },
+      {
+        id: 4, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Duplicate Declaration',
+        q: 'A developer tries to update let count = 1; to 2 by writing:\nlet count = 1;\nlet count = 2;\nWhat happens when this runs?',
+        options: [
+          'A. count updates smoothly to 2',
+          'B. Throws a SyntaxError (the same variable name cannot be re-declared with let)',
+          'C. Both count variables exist simultaneously',
+          'D. count becomes 3'
+        ],
+        ans: 1,
+        exp: 'Correct answer is B. let creates a new locker, so a variable name can only be declared once; to update its value later, write count = 2; without let.'
+      },
+      {
+        id: 5, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Boolean vs. String',
+        q: 'Which statement accurately describes the difference between let a = true; and let b = "true";?',
+        options: [
+          'A. There is no difference; the computer treats them identically',
+          'B. a is a String, while b is a Boolean',
+          'C. Both lines cause a syntax error',
+          'D. a is a Boolean, whereas b is a plain-text String wrapped in quotes'
+        ],
+        ans: 3,
+        exp: 'Correct answer is D. Wrapping anything in English quotes—even "true" or "123"—turns it into a plain-text String.'
+      },
+      {
+        id: 6, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Valid Identifier Naming',
+        q: 'Which of the following variable names is valid in JavaScript and follows standard camelCase conventions?',
+        options: [
+          'A. dailyWordCount',
+          'B. 1stWord',
+          'C. word-count',
+          'D. let'
+        ],
+        ans: 0,
+        exp: 'Correct answer is A (camelCase). B starts with a digit; C contains a hyphen (parsed as subtraction); D is a reserved language keyword.'
+      },
+      {
+        id: 7, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'typeof Inspection',
+        q: 'What will print in the terminal when running this snippet?\nconst price = 19.9;\nconsole.log(typeof price);',
+        options: [
+          'A. "string"',
+          'B. "boolean"',
+          'C. "number"',
+          'D. 19.9'
+        ],
+        ans: 2,
+        exp: 'Correct answer is C. typeof inspects the data type stored inside a variable; both integers and decimals have the type "number" in JavaScript.'
+      },
+      {
+        id: 8, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'const vs. let Selection',
+        q: 'When building a fitness or habit tracking app, you need to store a user\'s "account creation date (fixed)" and "current daily step count (updates all day)". What is the cleanest declaration choice?',
+        options: [
+          'A. Declare both with let',
+          'B. Use const for the creation date and let for the daily step count',
+          'C. Declare both with const',
+          'D. Use let for the creation date and const for the daily step count'
+        ],
+        ans: 1,
+        exp: 'Correct answer is B. Golden rule: default to const to protect unchanging values, and use let only for values that will change over time.'
+      },
+      {
+        id: 9, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Variable-to-Variable Copy',
+        q: 'After running these two lines, what are the values of x and y?\nlet x = 10;\nlet y = x;',
+        options: [
+          'A. x is 10, and y is also 10',
+          'B. x is undefined, and y is 10',
+          'C. Error: you cannot assign one variable to another',
+          'D. x becomes 0, and y becomes 10'
+        ],
+        ans: 0,
+        exp: 'Correct answer is A. let y = x; copies the current value of x (10) into the new variable y while leaving x unchanged at 10.'
+      },
+      {
+        id: 10, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'String + Number Concatenation',
+        q: 'What will print in the terminal after running console.log("Review streak: " + 7);?',
+        options: [
+          'A. Error (text and numbers cannot be combined with +)',
+          'B. 7',
+          'C. "Review streak: + 7"',
+          'D. Review streak: 7'
+        ],
+        ans: 3,
+        exp: 'Correct answer is D. When + joins a String and a Number, JavaScript converts the number into text and concatenates them together.'
+      },
+      {
+        id: 11, weight: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Boolean Toggle Naming',
+        q: 'In a learning app, what is the cleanest way to declare a variable tracking whether today\'s lesson is completed?',
+        options: [
+          'A. const completed = "no";',
+          'B. let 1completed = 0;',
+          'C. let isCompletedToday = false;',
+          'D. const isCompletedToday = "false";'
+        ],
+        ans: 2,
+        exp: 'Correct answer is C. Boolean flags conventionally start with is/has, start as unquoted false, and use let so they can flip to true later.'
+      },
+      {
+        id: 12, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Uninitialized Variables',
+        q: 'If you declare a variable without assigning a value—let userNote;—what is its default value?',
+        options: [
+          'A. 0',
+          'B. undefined',
+          'C. false',
+          'D. "null"'
+        ],
+        ans: 1,
+        exp: 'Correct answer is B. An uninitialized let variable automatically holds undefined, meaning the locker exists but has no value inside yet.'
+      },
+      {
+        id: 13, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Case-Sensitive Identifiers',
+        q: 'If a script contains both let word = "cat"; and let Word = "dog";, how does JavaScript treat them?',
+        options: [
+          'A. Throws a duplicate variable name error',
+          'B. The second line overwrites the first so both equal "dog"',
+          'C. SyntaxError because variable names cannot contain capital letters',
+          'D. They are two completely separate variables storing "cat" and "dog"'
+        ],
+        ans: 3,
+        exp: 'Correct answer is D. JavaScript is strictly case-sensitive, so word and Word are distinct lockers (though avoiding look-alike names is best practice).'
+      },
+      {
+        id: 14, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Assignment Operator Role',
+        q: 'In the statement score = score + 10;, what is the exact role of the single equals sign (=)?',
+        options: [
+          'A. Assignment operator: computes the right-hand side and stores the result into the left-hand variable',
+          'B. Mathematical equality check testing whether both sides are equal',
+          'C. Comment marker telling the runtime to skip the line',
+          'D. Comparison operator checking which value is larger'
+        ],
+        ans: 0,
+        exp: 'Correct answer is A. A single = always performs assignment from right to left; equality comparisons use ===.'
+      },
+
+      // --- Last 6 True/False Questions (Answer Pattern: False, True, False, True, True, False) ---
+      {
+        id: 15, weight: 'High-Frequency Core', type: 'True/False', tag: 'const Best Practices',
+        q: 'Because const variables cannot be reassigned, developers should avoid const and declare almost every variable with let instead.',
+        options: ['True', 'False'],
+        ans: 1,
+        exp: 'False! Professional engineers default to const to prevent accidental mutations and only use let when reassignment is genuinely required.'
+      },
+      {
+        id: 16, weight: 'Foundational Concept', type: 'True/False', tag: 'Variable Overwriting',
+        q: 'A variable declared with let acts like a single-slot locker: assigning a new value replaces the previous value stored inside.',
+        options: ['True', 'False'],
+        ans: 0,
+        exp: 'True! Reassigning variableName = newValue overwrites the old stored value with the new one.'
+      },
+      {
+        id: 17, weight: 'Foundational Concept', type: 'True/False', tag: 'Quoted Digits as Strings',
+        q: 'In const age = "25";, because 25 consists of digits, JavaScript still treats age as a Number data type.',
+        options: ['True', 'False'],
+        ans: 1,
+        exp: 'False! Anything enclosed in quotes is treated strictly as a plain-text String, regardless of whether the characters inside are digits.'
+      },
+      {
+        id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'Multi-Argument console.log',
+        q: 'In console.log(a, b, c);, separating multiple variables with commas prints all of their values in a single statement.',
+        options: ['True', 'False'],
+        ans: 0,
+        exp: 'True! console.log() accepts multiple comma-separated arguments, making it easy to inspect several variables at once.'
+      },
+      {
+        id: 19, weight: 'Foundational Concept', type: 'True/False', tag: 'Boolean Lowercase Rule',
+        q: 'In JavaScript, Boolean literals true and false must be written in all lowercase; writing True or FALSE causes an error.',
+        options: ['True', 'False'],
+        ans: 0,
+        exp: 'True! JavaScript Boolean keywords are strictly lowercase (true and false).'
+      },
+      {
+        id: 20, weight: 'Foundational Concept', type: 'True/False', tag: 'Spaces in Variable Names',
+        q: 'To make variable names easier to read, JavaScript allows spaces inside them, such as let my favorite word = "hello";.',
+        options: ['True', 'False'],
+        ans: 1,
+        exp: 'False! Spaces are never allowed inside variable names; multi-word identifiers should use camelCase such as myFavoriteWord.'
+      }
+    ];
+
+    const userAnswers = {};
+    let showOnlyMistakes = false;
+
+    function toggleMistakeFilter(btnEl) {
+      showOnlyMistakes = !showOnlyMistakes;
+      setButtonClickedState(btnEl);
+      renderExamList();
+    }
+
+    function renderExamList() {
+      const container = document.getElementById('quiz-list-container');
+      const filteredList = showOnlyMistakes
+        ? examQuestions.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.ans)
+        : examQuestions;
+
+      if (showOnlyMistakes && filteredList.length === 0) {
+        container.innerHTML = `
+          <div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">
+            No missed questions recorded yet! Tap the button above to switch back to all 20 questions.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredList.map(q => {
+        const chosen = userAnswers[q.id];
+        const answered = chosen !== undefined;
+        const isRight = chosen === q.ans;
+        const isBool = q.type === 'True/False';
+
+        const weightBadgeCls = q.weight === 'High-Frequency Core'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = isBool
+            ? 'h-10 w-full px-3 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5 '
+            : 'w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ';
+          let badge = '';
+          if (!answered) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 active:scale-[0.99] border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            badge = '<span class="text-emerald-600 font-bold shrink-0">✓</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            badge = '<span class="text-rose-600 font-bold shrink-0">✕</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+
+          return `
+            <button type="button" onclick="pickExamOption(${q.id}, ${idx})" ${answered ? 'disabled' : ''} class="${cls}">
+              <span>${opt}</span>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="premium-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">
+                  Q${q.id} · ${q.type}
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${weightBadgeCls}">
+                  ${q.weight}
+                </span>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0">${q.tag}</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line">${q.q}</h3>
+            <div class="${isBool ? 'grid grid-cols-2 gap-2' : 'space-y-1.5'}">${optsHtml}</div>
+            ${answered ? `
+              <div class="rounded-xl p-3 text-xs leading-relaxed ${isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80'}">
+                <strong>${isRight ? '✅ Explanation: ' : '💡 Mistake Review: '}</strong>${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      refreshQuizMetrics();
+      renderExamList();
+    }
+
+    function refreshQuizMetrics() {
+      const answeredIds = Object.keys(userAnswers);
+      const totalAnswered = answeredIds.length;
+      let correct = 0;
+      const mistakes = [];
+
+      examQuestions.forEach(q => {
+        const u = userAnswers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) correct++;
+          else mistakes.push(q);
+        }
+      });
+
+      document.getElementById('top-quiz-count').textContent = totalAnswered;
+      document.getElementById('quiz-correct-num').textContent = correct;
+      document.getElementById('mistake-filter-count').textContent = mistakes.length;
+      const acc = totalAnswered === 0 ? 0 : Math.round((correct / totalAnswered) * 100);
+      document.getElementById('quiz-acc-text').textContent = acc + '%';
+
+      const nbCard = document.getElementById('mistake-notebook-card');
+      if (mistakes.length > 0) {
+        nbCard.classList.remove('hidden');
+        document.getElementById('mistake-count-tag').textContent = `${mistakes.length} items`;
+        document.getElementById('mistake-items-list').innerHTML = mistakes.map(m => `
+          <div class="rounded-xl bg-white p-2.5 border border-rose-100 space-y-1">
+            <div class="font-bold text-slate-800">Q${m.id} (${m.weight} · ${m.tag}): ${m.q}</div>
+            <div class="text-rose-600">Your Pick: ${m.options[userAnswers[m.id]]} ｜ Correct Answer: ${m.options[m.ans]}</div>
+            <div class="text-slate-600">${m.exp}</div>
+          </div>
+        `).join('');
+      } else {
+        nbCard.classList.add('hidden');
+      }
+    }
+
+    function copyReportToClipboard(btnEl) {
+      const passedCount = passedSteps.filter(Boolean).length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const totalQuestions = examQuestions.length;
+      let coreRight = 0, coreTotal = 0;
+      let basicRight = 0, basicTotal = 0;
+      const wrongList = [];
+
+      examQuestions.forEach(q => {
+        if (q.weight === 'High-Frequency Core') coreTotal++;
+        else basicTotal++;
+
+        const u = userAnswers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) {
+            if (q.weight === 'High-Frequency Core') coreRight++;
+            else basicRight++;
+          } else {
+            wrongList.push(`Q${q.id}(${q.tag})`);
+          }
+        }
+      });
+
+      const totalRight = coreRight + basicRight;
+      const acc = answeredCount === 0 ? 0 : Math.round((totalRight / answeredCount) * 100);
+      const report = [
+        '📊 [Dedicated Software Engineering Mentor · Lesson 2 Study Report Card]',
+        'Course: Lesson 2 — Variables & Primitive Data Types',
+        `💻 Sandbox Practice Cleared: ${passedCount} / 4 Steps`,
+        `📝 Exam Score: ${totalRight} / ${totalQuestions} Questions (Answered ${answeredCount}, Accuracy ${acc}%)`,
+        `   - High-Frequency Core: ${coreRight} / ${coreTotal} ｜ Foundational Concepts: ${basicRight} / ${basicTotal}`,
+        `📕 Missed Questions: ${wrongList.length > 0 ? wrongList.join(', ') : 'None (100% Correct!)'}`,
+        `💻 Step 4 Practice Code:\n${savedStepDrafts[3].trim() || '(Not filled yet)'}`,
+        'Ready for Lesson 3!'
+      ].join('\n');
+
+      const previewEl = document.getElementById('report-text-preview');
+      previewEl.textContent = report;
+      previewEl.classList.remove('hidden');
+
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btnEl.textContent = '✅ Lesson 2 Report Card Copied to Clipboard!';
+        btnEl.className = 'w-full h-10 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center';
+      } catch (e) {
+        btnEl.textContent = 'Report generated—long-press the text below to copy';
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== Bottom-Right Floating "Class TA" Bottom Drawer Logic ====================
+    let pendingAssistImgUrl = null;
+
+    function openAssistantModal() {
+      const overlay = document.getElementById('assistant-overlay');
+      const sheet = document.getElementById('assistant-sheet');
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        overlay.classList.remove('opacity-0');
+        sheet.classList.remove('translate-y-full');
+      });
+    }
+
+    function closeAssistantModal() {
+      const overlay = document.getElementById('assistant-overlay');
+      const sheet = document.getElementById('assistant-sheet');
+      overlay.classList.add('opacity-0');
+      sheet.classList.add('translate-y-full');
+      setTimeout(() => overlay.classList.add('hidden'), 280);
+    }
+
+    function onSelectAssistImage(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pendingAssistImgUrl = ev.target.result;
+        document.getElementById('assist-img-thumb').src = pendingAssistImgUrl;
+        document.getElementById('assist-img-preview-wrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function removeAssistImage() {
+      pendingAssistImgUrl = null;
+      document.getElementById('assist-img-preview-wrap').classList.add('hidden');
+    }
+
+    function addAssistMessage(role, text, imgUrl = null) {
+      const logEl = document.getElementById('assistant-chat-log');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex items-end justify-end gap-2';
+        div.innerHTML = `
+          <div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] space-y-1.5">
+            ${imgUrl ? `<img src="${imgUrl}" class="max-h-36 rounded-lg border border-blue-400/50" alt="User uploaded screenshot" />` : ''}
+            <div class="whitespace-pre-wrap break-words">${escapeHtml(text)}</div>
+          </div>
+        `;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">${escapeHtml(text)}</div>
+        `;
+      }
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function triggerQuickAssist(btnEl, mode) {
+      setButtonClickedState(btnEl);
+      const currentCode = (document.getElementById('practice-code-input') && document.getElementById('practice-code-input').value) || '';
+      if (mode === 'inspect_code') {
+        addAssistMessage('user', 'Check my current sandbox code');
+        if (!currentCode.trim()) {
+          addAssistMessage('bot', 'Your practice sandbox is currently empty! Switch to "2. Practice" to type your code, or tap "💡 Fill Reference Answer" to view a working example.');
+        } else if (/[“”‘’（）；，]/.test(currentCode)) {
+          addAssistMessage('bot', '🔍 Found it: Your code contains [Full-Width / Curly Punctuation] (such as “” or ；). Replace them with standard English half-width symbols and click the green Run button!');
+        } else {
+          addAssistMessage('bot', `🔍 Here is the code currently in your sandbox:\n${currentCode}\n\nYour syntax looks clean! Tap the green "▶ Run Code & Auto-Grade" button below the editor to run and verify it.`);
+        }
+      } else if (mode === 'let_const') {
+        addAssistMessage('user', 'How to choose between let & const?');
+        addAssistMessage('bot', 'Follow this engineering rule of thumb:\n1. Default to const for everything (locks the variable so data like IDs or fixed words cannot be overwritten by accident);\n2. Use let only when you know the value will change over time (such as counters, scores, or true/false toggles)!');
+      }
+    }
+
+    function submitAssistMessage() {
+      const inputEl = document.getElementById('assist-user-input');
+      const text = inputEl.value.trim();
+      if (!text && !pendingAssistImgUrl) return;
+
+      const userText = text || 'Please check the issue in this screenshot';
+      const img = pendingAssistImgUrl;
+      inputEl.value = '';
+      removeAssistImage();
+
+      addAssistMessage('user', userText, img);
+
+      const currentCode = (document.getElementById('practice-code-input') && document.getElementById('practice-code-input').value) || '';
+      if (img) {
+        addAssistMessage('bot', '📸 Screenshot received! Since this is an offline sandbox preview, I cannot directly inspect image pixels here. You can paste the screenshot into the main chat or share the error message text for a line-by-line explanation!');
+      } else if (userText.toLowerCase().includes('const') || userText.toLowerCase().includes('let')) {
+        addAssistMessage('bot', 'const creates a read-only constant that cannot be reassigned, while let allows updating the value later (do not repeat let when reassigning). Default to const in everyday coding.');
+      } else if (userText.toLowerCase().includes('boolean') || userText.toLowerCase().includes('true') || userText.toLowerCase().includes('false')) {
+        addAssistMessage('bot', 'Booleans only have two values: true and false. Always write them in all lowercase and never wrap them in quotes!');
+      } else {
+        addAssistMessage('bot', `Got your question: "${userText}"! Feel free to send it in the main chat if you want a deeper walkthrough.\n(Current sandbox code: ${currentCode.trim() || 'empty'})`);
+      }
+    }
+
+    // ==================== Page Initialization ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAccordionCards();
+      renderMicroscopeCode();
+      renderSyntaxChips();
+      switchPracticeStep(0);
+      renderExamList();
+    });
+  </script>
+</body>
+</html>
