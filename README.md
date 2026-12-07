@@ -37,7 +37,8 @@ Later lessons can land under `lessons/` the same way.
 ## Honest notes
 
 - **AI disclosure:** these lessons were made with Google Gemini. I shaped the content and am publishing them as a learning experiment, not as a polished curriculum product.
-- **Ephemeral demo:** practice progress, exam answers, and missed-question lists stay in memory only. A refresh clears everything. Nothing is saved to localStorage, cookies, or a server. Lesson 2's optional Study Report Card copies a score summary to the clipboard only if you click the button — nothing is stored.
+- **Ephemeral demo:** practice progress, exam answers, and missed-question lists stay in memory only. A refresh clears them. Lessons do not use localStorage, sessionStorage, cookies, or IndexedDB, and they do not save practice or exam progress on a server. Lesson 2's optional Study Report Card copies a score summary to the clipboard only if you click the button — nothing is stored.
+- **Page views:** anonymous event counts may be recorded for the author. Visitors do not see a counter or any entry point. Practice and exam progress is still not saved in the browser.
 - **Tailwind CDN:** each page loads Tailwind from `cdn.tailwindcss.com`. Tailwind documents that Play CDN for development / prototyping, not production. Fine for a shareable lesson page; swap to a built CSS bundle if you harden it later.
 - **Practice sandbox:** learner code runs with `new Function('console', code)`. That is enough for these beginner exercises. It is **not** a secure sandbox. Do not treat it as isolation for untrusted code.
 
