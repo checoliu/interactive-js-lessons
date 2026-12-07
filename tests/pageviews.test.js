@@ -616,6 +616,7 @@ describe("public pages", () => {
       ["index.html", "assets/pageview.js"],
       ["lessons/01-understanding-code-and-output/index.html", "../../assets/pageview.js"],
       ["lessons/02-variables-and-primitive-data-types/index.html", "../../assets/pageview.js"],
+      ["lessons/03-conditional-statements-and-logical-decisions/index.html", "../../assets/pageview.js"],
     ];
     for (const [file, src] of pages) {
       const html = await readFile(join(root, file), "utf8");
@@ -627,6 +628,7 @@ describe("public pages", () => {
       assert.equal(html.includes("localStorage"), false, file);
       assert.equal(html.includes("sessionStorage"), false, file);
       assert.equal(html.includes("indexedDB"), false, file);
+      assert.equal(/document\.cookie|openDatabase|cookieStore/i.test(html), false, file);
     }
     const script = await readFile(join(root, "assets/pageview.js"), "utf8");
     assert.ok(script.length < 6000);
@@ -644,6 +646,13 @@ describe("public pages", () => {
     assert.match(lessonTwo, /exam_complete/);
     assert.equal(lessonOne.includes("localStorage"), false);
     assert.equal(lessonTwo.includes("sessionStorage"), false);
+    const lessonThree = await readFile(
+      join(root, "lessons/03-conditional-statements-and-logical-decisions/index.html"),
+      "utf8",
+    );
+    assert.match(lessonThree, /exam_complete/);
+    assert.match(lessonThree, /practice_step_pass/);
+    assert.match(lessonThree, /practice_complete/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     const config = await readFile(join(root, "vercel.json"), "utf8");
     const example = await readFile(join(root, ".env.example"), "utf8");
@@ -652,6 +661,58 @@ describe("public pages", () => {
       assert.equal(text.includes("vercel.app/dashboard"), false);
       assert.equal(text.includes("127.0.0.1:4173/dashboard"), false);
     }
+  });
+
+  it("keeps lesson 3 in memory, with practice starters on first entry", async () => {
+    const html = await readFile(
+      join(root, "lessons/03-conditional-statements-and-logical-decisions/index.html"),
+      "utf8",
+    );
+    assert.equal(
+      /localStorage|sessionStorage|indexedDB|document\.cookie|openDatabase|cookieStore|safeStorage|mentor_lesson3|getItem\s*\(|setItem\s*\(/i.test(
+        html,
+      ),
+      false,
+    );
+    assert.match(html, /let practiceEditorReady = false/);
+    assert.match(html, /if \(ed && practiceEditorReady\) state\.drafts\[state\.stepIdx\] = ed\.value/);
+    assert.match(html, /drafts: practiceSteps\.map\(s => s\.init\)/);
+    assert.match(html, /selectStep\(0\)/);
+    assert.match(html, /let score = 65;/);
+    assert.match(html, /const isReviewed = true;/);
+    assert.match(html, /const score = 85;/);
+    assert.match(html, /let score = 74;/);
+    assert.equal(html.match(/uid: 'L2_/g).length, 10);
+    assert.match(html, /id="view-mistakes"/);
+    assert.match(html, /id="fab-book"/);
+    assert.match(html, /Mark as Mastered/);
+    assert.match(html, /og-lesson-3\.png/);
+    assert.match(html, /Lesson 3/);
+    assert.doesNotMatch(html, /mailto:|bit\.ly|tinyurl|is\.gd|t\.co\//i);
+
+    const drafts = ["let score = 65;\nif (score >= 80) {\n  console.log(\"Mastery Reached\");\n}"];
+    let stepIdx = 0;
+    let practiceEditorReady = false;
+    const editor = { value: "" };
+    if (editor && practiceEditorReady) drafts[stepIdx] = editor.value;
+    stepIdx = 0;
+    editor.value = drafts[stepIdx];
+    practiceEditorReady = true;
+    assert.match(editor.value, /let score = 65;/);
+    assert.match(drafts[0], /let score = 65;/);
+    editor.value = "let score = 88;";
+    if (editor && practiceEditorReady) drafts[stepIdx] = editor.value;
+    assert.match(drafts[0], /let score = 88;/);
+
+    const home = await readFile(join(root, "index.html"), "utf8");
+    assert.match(home, /lessons\/03-conditional-statements-and-logical-decisions\//);
+    assert.match(home, /assets\/og-lesson-3\.png/);
+    const readme = await readFile(join(root, "README.md"), "utf8");
+    assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/03-conditional-statements-and-logical-decisions\//);
+    assert.match(readme, /https:\/\/github\.com\/checoliu\/interactive-js-lessons\/issues/);
+    const png = await readFile(join(root, "assets/og-lesson-3.png"));
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
   });
 
   it("does not mention the retired counter host anywhere in the source", async () => {
@@ -677,6 +738,13 @@ describe("dev server", () => {
       const lesson = await fetch(`${server.url}/lessons/02-variables-and-primitive-data-types/`);
       assert.equal(lesson.status, 200);
       assert.match(await lesson.text(), /\.\.\/\.\.\/assets\/pageview\.js/);
+
+      const lessonThree = await fetch(`${server.url}/lessons/03-conditional-statements-and-logical-decisions/`);
+      assert.equal(lessonThree.status, 200);
+      const lessonThreeHtml = await lessonThree.text();
+      assert.match(lessonThreeHtml, /\.\.\/\.\.\/assets\/pageview\.js/);
+      assert.match(lessonThreeHtml, /let score = 65;/);
+      assert.equal(lessonThreeHtml.includes("localStorage"), false);
 
       const hidden = await fetch(`${server.url}/lib/handlers.js`);
       assert.equal(hidden.status, 404);
