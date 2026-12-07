@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions</title>
+  <meta name="description" content="Lesson 3: Conditional Statements &amp; Logical Decisions — lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/03-conditional-statements-and-logical-decisions/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/03-conditional-statements-and-logical-decisions/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-3.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 3 — Conditional Statements &amp; Logical Decisions" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-3.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 3 — Conditional Statements &amp; Logical Decisions" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    /* Global "Unlit Blue -> Clicked Gray" pill button convention */
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.32);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-blue:active {
+      transform: scale(0.96);
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #475569;
+      box-shadow: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .no-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-bar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-28 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top 3-Segment Pill Navigation Bar -->
+  <header class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="nav-learn" type="button" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white flex items-center justify-center transition-all">
+        1. Lecture
+      </button>
+      <button id="nav-practice" type="button" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all">
+        2. Practice(<span id="top-p-cnt">0</span>/4)
+      </button>
+      <button id="nav-quiz" type="button" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all">
+        3. Exam(<span id="top-q-cnt">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Classroom View ==================== -->
+  <main id="main-classroom" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4">
+
+    <!-- ==================== TAB 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Welcome Intro Card -->
+      <div class="card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          👋 <strong class="text-slate-900">Welcome to Lesson 3!</strong> Today we teach code how to "think and make decisions" — mastering <code class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100 mono text-xs font-semibold">if / else if / else</code> conditional statements and logical operators. In real-world web apps, systems rely on these rules to automatically classify progress as "Mastered", "Needs Review", or "Added to Study List".
+        </p>
+      </div>
+
+      <!-- I. Four Pillars of Conditional Decision-Making (Must-Know) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Pillars of Conditional Decision-Making (Must-Know)</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap card to expand</span>
+        </div>
+        <div id="accordion-box" class="space-y-2.5"></div>
+      </div>
+
+      <!-- II. Line-by-Line + Symbol Code Microscope (High-Contrast White Card) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Symbol Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugView(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">
+            🔍 Compare Buggy Code
+          </button>
+        </div>
+
+        <div class="card p-3.5 space-y-3">
+          <!-- High-Contrast White Code Card -->
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="code-fname" class="ml-1.5 text-xs mono font-semibold text-slate-700">scoreJudge.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium">👆 Tap any line for details</span>
+            </div>
+            <div id="code-lines-box" class="p-2.5 space-y-1 mono text-xs sm:text-sm bg-white"></div>
+          </div>
+
+          <!-- Plain-English Line-by-Line Explanation -->
+          <div id="line-detail-box" class="rounded-xl bg-sky-50/80 border border-sky-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+          <!-- Symbol-by-Symbol Breakdown Chips -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Symbol-by-Symbol Breakdown (Tap to view role &amp; pitfalls)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">6 Parts Total</span>
+            </div>
+            <div id="token-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="token-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed">
+              Tap any syntax part above (such as <code class="mono text-indigo-600 font-bold">===</code>, <code class="mono text-amber-600 font-bold">&amp;&amp;</code>, or <code class="mono text-rose-600 font-bold">{ }</code>) to view a detailed explanation.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- III. Core Syntax Rules Quick Reference -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Rules Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">3 Practical Golden Rules</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="card p-3.5 border-l-4 border-l-blue-600 space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">Rule 1: Use Triple Equals (===) to Compare, Single Equals (=) to Assign</div>
+            <p class="text-xs text-slate-600 leading-relaxed">Inside <code class="mono bg-slate-100 px-1 rounded text-blue-700 font-semibold">if (...)</code> parentheses, never write a single <code class="mono">=</code>, or you will overwrite the left variable with the right value and create a subtle bug where the condition is always truthy.</p>
+          </div>
+          <div class="card p-3.5 border-l-4 border-l-amber-500 space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">Rule 2: Ladder Branches Run Top-to-Bottom and Stop at First Match</div>
+            <p class="text-xs text-slate-600 leading-relaxed">When writing <code class="mono bg-slate-100 px-1 rounded text-slate-800">if ... else if ... else</code>, place the strictest high-threshold condition (such as <code class="mono">score &gt;= 80</code>) at the very top; once any branch matches, all remaining branches are skipped.</p>
+          </div>
+          <div class="card p-3.5 border-l-4 border-l-emerald-500 space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-slate-900">Rule 3: else Takes No Parentheses; Extra Conditions Require else if</div>
+            <p class="text-xs text-slate-600 leading-relaxed"><code class="mono bg-slate-100 px-1 rounded text-slate-800">else</code> represents the default fallback when none of the above conditions match, so it goes straight into curly braces <code class="mono">{</code>; to test an additional condition, write <code class="mono text-emerald-700 font-semibold">else if (condition)</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition-all">
+        Got it! Enter "2. Practice" Sandbox →
+      </button>
+    </section>
+
+    <!-- ==================== TAB 2: 2. Practice(0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Step-by-Step Coding Challenges (4 Steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="step-tabs-box" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="step-badge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold whitespace-nowrap">Step 1 of 4</span>
+          <button id="btn-fill-ref" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">💡 Fill Reference Answer</button>
+        </div>
+        <h2 id="step-title" class="text-base font-bold text-slate-900"></h2>
+        <div id="step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+      </div>
+
+      <!-- Dark Terminal Code Editor -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-1.5 text-xs mono text-slate-300">practice.js</span>
+          </div>
+          <button type="button" onclick="resetCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 whitespace-nowrap">Reset Step</button>
+        </div>
+
+        <!-- Mobile One-Tap Quick Symbol Toolbar -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-bar">
+          <span class="text-[11px] text-slate-400 shrink-0">Quick Symbols:</span>
+          <button type="button" onclick="insertToken('if () {\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-sky-300 mono text-xs border border-slate-700 shrink-0">if</button>
+          <button type="button" onclick="insertToken(' else {\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-300 mono text-xs border border-slate-700 shrink-0">else</button>
+          <button type="button" onclick="insertToken(' === ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-purple-300 mono text-xs border border-slate-700 shrink-0">===</button>
+          <button type="button" onclick="insertToken(' && ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-rose-300 mono text-xs border border-slate-700 shrink-0">&amp;&amp;</button>
+          <button type="button" onclick="insertToken(' || ')" class="px-2.5 py-1 rounded-full bg-slate-800 text-cyan-300 mono text-xs border border-slate-700 shrink-0">||</button>
+          <button type="button" onclick="insertToken('{\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 mono text-xs border border-slate-700 shrink-0">{ }</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 text-emerald-300 mono text-xs border border-slate-700 shrink-0">console.log()</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="line-nums" class="mono text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea id="code-editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" oninput="onEditorInput()" placeholder="// Type your JavaScript conditional logic here..." class="flex-1 bg-transparent text-slate-100 mono text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGradeCode()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-md transition-all">▶ Run Code &amp; Auto-Grade</button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="mono">TERMINAL OUTPUT</span>
+            <span id="term-status">Ready</span>
+          </div>
+          <pre id="term-out" class="mono text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed">Waiting to run code...</pre>
+        </div>
+      </div>
+
+      <div id="grade-feedback" class="hidden card p-3.5 space-y-2"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 3. Exam(0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 3 Practical Exam (Shuffled Options)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">12 High-Frequency Core + 8 Foundational Concepts (Mistakes auto-sync to Notebook)</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="q-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="q-acc-num" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">Completed <span id="q-done-cnt">0</span> / 20</span>
+          <button id="btn-only-wrong" type="button" onclick="toggleWrongOnly(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">📕 Lesson Mistakes Only (<span id="q-wrong-cnt">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="quiz-cards-box" class="space-y-3"></div>
+
+      <!-- Study Report Card -->
+      <div class="card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Lesson 3 Study Report Card (Send to Mentor)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">Automatically summarizes your practice completions, exam total and category breakdown, missed questions, Mistake Notebook status, and Step 4 practice code for easy sharing.</p>
+        </div>
+        <button id="btn-copy-report" type="button" onclick="copyLessonReport(this)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all">📋 Generate &amp; Copy Study Report Card</button>
+        <pre id="report-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 mono text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Standalone Full-Screen Mistake Notebook View ==================== -->
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-28 space-y-3.5">
+    <!-- Single-line sticky top header with strict whitespace-nowrap -->
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-sm border border-slate-100 sticky top-2.5 z-30">
+      <button type="button" onclick="closeMistakes()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">📕 Mistakes</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 text-xs font-bold whitespace-nowrap shrink-0">
+        To Master <span id="nb-remain-cnt">10</span>
+      </span>
+    </div>
+
+    <div id="notebook-list-box" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== Symmetric Bottom Circular Floating Action Buttons (48px x 48px) ==================== -->
+  <!-- Bottom-left: 48px x 48px Pure White Book FAB + Red Notification Badge -->
+  <button id="fab-book" type="button" onclick="openMistakes()" aria-label="Open Mistake Notebook" class="fixed left-4 bottom-5 z-40 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+    <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-badge" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold border-2 border-white flex items-center justify-center">10</span>
+  </button>
+
+  <!-- Bottom-right: 48px x 48px Blue Chat Bubble FAB -->
+  <button id="fab-chat" type="button" onclick="openAssist()" aria-label="Open Class TA" class="fixed right-4 bottom-5 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Class TA Slide-Out Drawer ==================== -->
+  <div id="assist-mask" onclick="closeAssist()" class="fixed inset-0 z-50 bg-slate-900/45 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="assistant-modal" class="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-2xl bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 transform translate-y-full transition-transform duration-300 flex flex-col max-h-[76vh]">
+    <!-- Top Header -->
+    <div class="pt-2.5 pb-2.5 px-4 border-b border-slate-100 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-2"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">TA</div>
+          <h3 class="text-sm font-bold text-slate-900">Class TA · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssist()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap">Close</button>
+      </div>
+    </div>
+
+    <!-- Quick Diagnostic Pills -->
+    <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-bar shrink-0">
+      <button type="button" onclick="quickAssist(this, 'check')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap">🔍 Check my current sandbox code</button>
+      <button type="button" onclick="quickAssist(this, 'eq')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap">❓ What's the difference between === and ==?</button>
+    </div>
+
+    <!-- Message Stream -->
+    <div id="assist-msgs" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+        <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[85%]">
+          Hi there! If you run into syntax errors or logic questions while writing <code class="mono text-blue-700 font-bold">if / else</code> branches, tap a blue quick-check pill above or upload a screenshot below.
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot Preview Bar -->
+    <div id="img-preview-bar" class="hidden px-4 py-2 bg-blue-50 border-t border-blue-100 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <img id="img-thumb" src="" alt="Preview" class="w-9 h-9 rounded-lg object-cover border border-blue-200" />
+        <span class="text-xs text-blue-800 font-medium">Screenshot attached — tap Send to ask</span>
+      </div>
+      <button type="button" onclick="clearAssistImg()" class="text-xs text-rose-600 font-semibold px-2">Remove</button>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+      <label class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0" title="Upload Screenshot">
+        <input type="file" accept="image/*" class="hidden" onchange="pickAssistImg(event)" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </label>
+      <input id="assist-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendAssist()" class="flex-1 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+      <button type="button" onclick="sendAssist()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 whitespace-nowrap">Send</button>
+    </div>
+  </aside>
+
+  <script>
+    // Session memory only. A refresh starts clean: starter practice code and the
+    // preloaded review items come back; drafts, answers, and marked-done state do not.
+    function markBtnGray(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    // ==================== 2. Lecture Content & High-Contrast White Code Microscope ====================
+    const theoryCards = [
+      {
+        id: 'c1',
+        title: '① Why Use Triple Equals (===) to Check Equality?',
+        html: '<p><strong>Critical Distinction:</strong> <strong>A single equals sign <code class="mono">=</code> is "assignment"</strong> (putting the right value into the left variable box); <strong>triple equals <code class="mono text-indigo-600 font-bold">===</code> is "strict equality comparison"</strong> (checking that both the value and the data type match identically).</p><p><strong>Why avoid double equals ==:</strong> Double equals performs implicit type coercion behind your back (e.g., treating <code class="mono">0 == ""</code> as equal), which introduces subtle bugs. Modern software engineering always uses <code class="mono text-indigo-600 font-bold">===</code>.</p>'
+      },
+      {
+        id: 'c2',
+        title: '② Curly Braces { } Scope Rules for if / else',
+        html: '<p><strong>Real-World Analogy:</strong> Curly braces <code class="mono font-bold">{ ... }</code> act like a fenced yard, enclosing the exact block of code that runs only when a condition evaluates to true.</p><p><strong>Matching Pairs Rule:</strong> Every opening brace <code class="mono">{</code> must have a matching closing brace <code class="mono">}</code>; the fallback <code class="mono">else</code> branch goes directly into <code class="mono">{</code> and never accepts condition parentheses.</p>'
+      },
+      {
+        id: 'c3',
+        title: '③ Logical Operators: AND (&&), OR (||), and NOT (!)',
+        html: '<p>• <code class="mono font-bold text-amber-700">&amp;&amp;</code> <strong>(Logical AND):</strong> Both left and right sides must be <strong>true</strong> for the entire expression to be true. Example: <code class="mono">score &gt;= 80 &amp;&amp; isReviewed === true</code>.</p><p>• <code class="mono font-bold text-sky-700">||</code> <strong>(Logical OR):</strong> As long as <strong>at least one side is true</strong>, the entire expression evaluates to true. Example: <code class="mono">isStarred || score &lt; 60</code>.</p><p>• <code class="mono font-bold text-emerald-700">!</code> <strong>(Logical NOT):</strong> Flips true to false and false to true. <code class="mono">!isMastered</code> means "not yet mastered".</p>'
+      },
+      {
+        id: 'c4',
+        title: '④ Execution Order of Multi-Branch Ladders (else if)',
+        html: '<p>When classifying outcomes into three or more tiers, use <code class="mono text-indigo-600 font-semibold">if ... else if ... else</code>.</p><p><strong>Top-to-Bottom, Stop on First Match:</strong> JavaScript evaluates conditions sequentially from top to bottom. <strong>As soon as it hits the first true branch, it executes that branch\'s curly-brace block and skips all remaining branches!</strong></p>'
+      }
+    ];
+
+    // High-contrast white syntax-highlighted code (9 lines of item mastery evaluation)
+    const goodCode = [
+      { n: 1, code: '<span class="text-indigo-600 font-semibold">const</span> <span class="text-slate-800 font-medium">score</span> <span class="text-slate-800">=</span> <span class="text-amber-600 font-semibold">85</span><span class="text-slate-800">;</span>', tip: '<strong>Line 1:</strong> Declares a constant <code class="mono text-slate-900 font-bold">score</code> set to the number <code class="mono text-amber-700 font-bold">85</code>.' },
+      { n: 2, code: '<span class="text-indigo-600 font-semibold">const</span> <span class="text-slate-800 font-medium">isReviewed</span> <span class="text-slate-800">=</span> <span class="text-amber-600 font-semibold">true</span><span class="text-slate-800">;</span>', tip: '<strong>Line 2:</strong> Declares a boolean constant <code class="mono text-slate-900 font-bold">isReviewed</code> set to <code class="mono text-amber-700 font-bold">true</code> (completed today\'s review).' },
+      { n: 3, code: '<span class="text-indigo-600 font-semibold">if</span> <span class="text-slate-800">(score &gt;=</span> <span class="text-amber-600 font-semibold">80</span> <span class="text-slate-800">&amp;&amp; isReviewed ===</span> <span class="text-amber-600 font-semibold">true</span><span class="text-slate-800">) {</span>', tip: '<strong>Line 3:</strong> Main condition check. Requires <code class="mono">score &gt;= 80</code> AND (<code class="mono font-bold">&amp;&amp;</code>) <code class="mono">isReviewed</code> strictly equal to <code class="mono">true</code> before entering <code class="mono font-bold">{</code>.' },
+      { n: 4, code: '  <span class="text-slate-800">console.log(</span><span class="text-emerald-600 font-medium">"Mastered"</span><span class="text-slate-800">);</span>', tip: '<strong>Line 4:</strong> Main branch action — prints <code class="mono font-bold">"Mastered"</code> and immediately exits the conditional block.' },
+      { n: 5, code: '<span class="text-slate-800">}</span> <span class="text-indigo-600 font-semibold">else if</span> <span class="text-slate-800">(score &gt;=</span> <span class="text-amber-600 font-semibold">60</span><span class="text-slate-800">) {</span>', tip: '<strong>Line 5:</strong> If the main condition is false, checks the second tier: whether <code class="mono">score</code> is at least <code class="mono">60</code>.' },
+      { n: 6, code: '  <span class="text-slate-800">console.log(</span><span class="text-emerald-600 font-medium">"Needs Review"</span><span class="text-slate-800">);</span>', tip: '<strong>Line 6:</strong> Second-tier branch action — prints <code class="mono font-bold">"Needs Review"</code>.' },
+      { n: 7, code: '<span class="text-slate-800">}</span> <span class="text-indigo-600 font-semibold">else</span> <span class="text-slate-800">{</span>', tip: '<strong>Line 7:</strong> Default fallback branch. Notice <code class="mono font-bold text-slate-900">else</code> is followed directly by <code class="mono">{</code> with no condition parentheses.' },
+      { n: 8, code: '  <span class="text-slate-800">console.log(</span><span class="text-emerald-600 font-medium">"Add to Study List"</span><span class="text-slate-800">);</span>', tip: '<strong>Line 8:</strong> Default action executed when all previous conditions evaluate to false.' },
+      { n: 9, code: '<span class="text-slate-800">}</span>', tip: '<strong>Line 9:</strong> Closing curly brace <code class="mono font-bold">}</code> ending the conditional block.' }
+    ];
+
+    const bugCode = [
+      { n: 1, code: '<span class="text-indigo-600 font-semibold">let</span> <span class="text-slate-800 font-medium">score</span> <span class="text-slate-800">=</span> <span class="text-amber-600 font-semibold">40</span><span class="text-slate-800">;</span>', tip: '<strong>Line 1:</strong> Initial score is only 40 (should fail).' },
+      { n: 2, code: '<span class="text-indigo-600 font-semibold">if</span> <span class="text-slate-800">(</span><span class="text-rose-600 font-bold bg-rose-50 px-1 rounded">score = 95</span><span class="text-slate-800">) {</span>', tip: '<strong>❌ Fatal Bug 1 (Using single = instead of ===):</strong> Overwrites <code class="mono">score</code> with <code class="mono">95</code>, making the condition always truthy!' },
+      { n: 3, code: '  <span class="text-slate-800">console.log(</span><span class="text-emerald-600 font-medium">"Mastered"</span><span class="text-slate-800">);</span>', tip: '<strong>Line 3:</strong> Because the assignment above is truthy, even a 40-point item gets misclassified as <code class="mono font-bold">"Mastered"</code>.' },
+      { n: 4, code: '<span class="text-slate-800">}</span> <span class="text-indigo-600 font-semibold">else</span> <span class="text-rose-600 font-bold bg-rose-50 px-1 rounded">(score &lt; 60)</span> <span class="text-slate-800">{ console.log(</span><span class="text-emerald-600 font-medium">"Retake"</span><span class="text-slate-800">); }</span>', tip: '<strong>❌ Syntax Error 2 (Condition parentheses directly after else):</strong> <code class="mono">else</code> cannot take parentheses; a new condition must be written <code class="mono text-emerald-700 font-bold">else if (score &lt; 60)</code>.' }
+    ];
+
+    const syntaxParts = [
+      { sym: '===', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '=== (Strict Equality)', desc: 'Checks that both value and data type match. Writing a single = performs assignment instead!' },
+      { sym: '>=', cls: 'bg-blue-50 text-blue-700 border-blue-200', title: '>= (Greater Than or Equal To)', desc: 'Checks if the left number is greater than or equal to the right number. > always comes before =.' },
+      { sym: '&&', cls: 'bg-amber-50 text-amber-700 border-amber-200', title: '&& (Logical AND)', desc: 'Requires both left and right conditions to be true for the whole expression to be true.' },
+      { sym: '{ }', cls: 'bg-rose-50 text-rose-700 border-rose-200', title: '{ } (Code Block Braces)', desc: 'Wraps all statements inside a branch in matching pairs; missing } causes Unexpected end of input.' },
+      { sym: 'else if', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: 'else if (Alternative Branch)', desc: 'Checks a new condition when the preceding if is false. Keep a space between else and if.' },
+      { sym: '!', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: '! (Logical NOT)', desc: 'Placed before a boolean (e.g., !isMastered) to flip false to true and true to false.' }
+    ];
+
+    let bugMode = false;
+    let selectedLine = 0;
+
+    function renderTheory() {
+      document.getElementById('accordion-box').innerHTML = theoryCards.map(c => {
+        const isOpen = !!state.openCards[c.id];
+        return `
+          <div class="card overflow-hidden">
+            <button type="button" onclick="toggleCard('${c.id}')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+              <span class="text-xs sm:text-sm font-bold text-slate-900">${c.title}</span>
+              <span id="tri-${c.id}" style="transform:${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'}" class="text-blue-600 text-xs shrink-0 transition-transform duration-200 inline-block">▼</span>
+            </button>
+            <div id="body-${c.id}" class="${isOpen ? '' : 'hidden'} px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">${c.html}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('token-chips-box').innerHTML = syntaxParts.map((p, i) => `
+        <button type="button" onclick="showTokenDetail(${i})" class="mono text-xs font-bold px-3 py-1.5 rounded-xl border active:scale-95 transition-transform ${p.cls}">${esc(p.sym)}</button>
+      `).join('');
+
+      renderCodeLines();
+    }
+
+    function toggleCard(id) {
+      const b = document.getElementById('body-' + id);
+      const t = document.getElementById('tri-' + id);
+      const open = b.classList.contains('hidden');
+      b.classList.toggle('hidden', !open);
+      t.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+      state.openCards[id] = open;
+    }
+
+    function renderCodeLines() {
+      const arr = bugMode ? bugCode : goodCode;
+      document.getElementById('code-lines-box').innerHTML = arr.map((item, idx) => `
+        <div onclick="pickCodeLine(${idx})" class="flex items-start gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${idx === selectedLine ? 'bg-sky-50 ring-1 ring-sky-400' : 'hover:bg-slate-50'}">
+          <span class="text-slate-400 select-none w-4 text-right shrink-0">${item.n}</span>
+          <div class="break-all leading-relaxed">${item.code}</div>
+        </div>
+      `).join('');
+      document.getElementById('line-detail-box').innerHTML = arr[selectedLine].tip;
+    }
+
+    function pickCodeLine(idx) { selectedLine = idx; renderCodeLines(); }
+
+    function toggleBugView(btn) {
+      bugMode = !bugMode;
+      selectedLine = 0;
+      document.getElementById('code-fname').textContent = bugMode ? 'commonBugs.js' : 'scoreJudge.js';
+      markBtnGray(btn, bugMode ? '✨ Switch Back to Valid Code' : '🔍 Compare Buggy Code');
+      renderCodeLines();
+    }
+
+    function showTokenDetail(i) {
+      const p = syntaxParts[i];
+      document.getElementById('token-detail-box').innerHTML = `<div class="font-bold text-slate-900 mb-0.5">${esc(p.title)}</div><p>${p.desc}</p>`;
+    }
+
+    // ==================== 3. 4-Step Practice Sandbox & Auto-Grading ====================
+    const practiceSteps = [
+      {
+        title: 'Step 1: Basic if Check (score >= 80)',
+        init: 'let score = 65;\nif (score >= 80) {\n  console.log("Mastery Reached");\n}',
+        ref: 'let score = 88;\nif (score >= 80) {\n  console.log("Mastery Reached");\n}',
+        guide: '<p>1️⃣ Line 1 currently sets <code class="mono font-bold">let score = 65;</code>, so <code class="mono">score >= 80</code> is false and nothing prints in the terminal.</p><p>2️⃣ Change <code class="mono font-bold">65</code> to any number greater than or equal to 80 (for example <code class="mono text-blue-700 font-bold">88</code>) and run the code to print <code class="mono text-emerald-700 font-bold">Mastery Reached</code>!</p>',
+        verify: (code, logs) => logs.some(l => l.trim() === 'Mastery Reached')
+          ? { ok: true, msg: 'Awesome! Updating the score made the condition true and printed "Mastery Reached". Step 2 is unlocked!' }
+          : { ok: false, msg: 'No output yet — change 65 on Line 1 to a number >= 80 and run again!' }
+      },
+      {
+        title: 'Step 2: if / else Checking isReviewed === true',
+        init: 'const isReviewed = true;\n// Use if (isReviewed === true) to print "Reviewed Today", else print "Pending Review"\n',
+        ref: 'const isReviewed = true;\nif (isReviewed === true) {\n  console.log("Reviewed Today");\n} else {\n  console.log("Pending Review");\n}',
+        guide: '<p>1️⃣ Use <code class="mono text-blue-700 font-bold">if (isReviewed === true) { ... }</code> to check the review status (make sure to use triple equals <code class="mono">===</code>).</p><p>2️⃣ Print <code class="mono">"Reviewed Today"</code> when true, and use <code class="mono">else</code> to print <code class="mono">"Pending Review"</code> otherwise.</p>',
+        verify: (code, logs) => {
+          if (/if\s*\(\s*isReviewed\s*=\s*true\s*\)/.test(code)) return { ok: false, msg: 'Catch: Use triple equals === inside if (...) parentheses rather than a single = assignment!' };
+          if (!/\bif\s*\(/.test(code) || !/\belse\b/.test(code)) return { ok: false, msg: 'Make sure you include both if (...) { ... } and else { ... } branches!' };
+          return logs.some(l => l.trim() === 'Reviewed Today')
+            ? { ok: true, msg: 'Clean work! You wrote a two-branch decision using strict equality ===!' }
+            : { ok: false, msg: `Current output is "${logs.join(' ')}". Make sure it prints "Reviewed Today".` };
+        }
+      },
+      {
+        title: 'Step 3: Combine Conditions with && or ||',
+        init: 'const score = 85;\nconst isReviewed = true;\n// Combine conditions with && or || and print "Level Unlocked"\n',
+        ref: 'const score = 85;\nconst isReviewed = true;\nif (score >= 80 && isReviewed === true) {\n  console.log("Level Unlocked");\n}',
+        guide: '<p>1️⃣ Write <code class="mono text-blue-700 font-bold">if (score >= 80 && isReviewed === true) { ... }</code> (or combine two conditions with <code class="mono">||</code>).</p><p>2️⃣ Inside the curly braces, print <code class="mono text-emerald-700 font-bold">"Level Unlocked"</code>.</p>',
+        verify: (code, logs) => {
+          if (!code.includes('&&') && !code.includes('||')) return { ok: false, msg: 'Combine two conditions using either && or ||!' };
+          return logs.some(l => l.trim() === 'Level Unlocked')
+            ? { ok: true, msg: 'Spot on! You combined multiple conditions using logical operators!' }
+            : { ok: false, msg: `Current output is "${logs.join(' ')}". Make sure it prints "Level Unlocked" when true.` };
+        }
+      },
+      {
+        title: 'Step 4: Capstone: 3-Tier Score Classifier',
+        init: 'let score = 74;\n// Use if (score >= 80), else if (score >= 60), and else\n// to print "Mastered", "Needs Review", or "Add to Study List"\n',
+        ref: 'let score = 74;\nif (score >= 80) {\n  console.log("Mastered");\n} else if (score >= 60) {\n  console.log("Needs Review");\n} else {\n  console.log("Add to Study List");\n}',
+        guide: '<p>1️⃣ Tier 1 <code class="mono">if (score >= 80)</code> prints <code class="mono">"Mastered"</code>;</p><p>2️⃣ Tier 2 <code class="mono text-blue-700 font-bold">else if (score >= 60)</code> prints <code class="mono">"Needs Review"</code>;</p><p>3️⃣ Tier 3 <code class="mono">else</code> prints <code class="mono">"Add to Study List"</code>. With <code class="mono">score = 74</code>, it matches Tier 2 and prints <code class="mono text-emerald-700 font-bold">Needs Review</code>!</p>',
+        verify: (code, logs) => {
+          if (!/else\s+if\s*\(/.test(code) || !/\belse\s*\{/.test(code)) return { ok: false, msg: 'Write the complete three-tier ladder using if (...), else if (...), and else!' };
+          return logs.some(l => l.trim() === 'Needs Review')
+            ? { ok: true, msg: '🎉 All 4 practice challenges cleared! Head over to "3. Exam" to test your knowledge!' }
+            : { ok: false, msg: `Current output is "${logs.join(' ')}". When score is 74, the else if branch should print "Needs Review".` };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Exam Questions (Shuffled Answers: 12 Core + 8 Foundational) ====================
+    // Shuffled Answer Indices: [2, 0, 3, 1, 0, 2, 1, 3, 0, 1, 2, 3, 1, 0, 1, 0, 1, 0, 0, 1]
+    const quizData = [
+      { id: 1, w: 'High-Frequency Core', type: 'Multiple Choice', tag: '= vs ===', q: 'Inside if (...) parentheses, what is the proper way to check if score strictly equals 100?', opts: ['A. if (score = 100)', 'B. if (score := 100)', 'C. if (score === 100)', 'D. if (score ==! 100)'], ans: 2, exp: 'C is correct. A single = performs assignment; checking strict equality requires triple equals ===.' },
+      { id: 2, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Logical AND &&', q: 'Given isOnline = true and hasAudio = false, what does isOnline && hasAudio evaluate to?', opts: ['A. false (&& requires both sides to be true)', 'B. true', 'C. "false"', 'D. SyntaxError'], ans: 0, exp: 'A is correct. && (AND) evaluates to true only when both left and right conditions are true.' },
+      { id: 3, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Ladder Branch Order', q: 'What prints when running: let s = 92; if (s >= 90) { console.log("A"); } else if (s >= 60) { console.log("B"); }?', opts: ['A. Prints both "A" and "B"', 'B. Prints only "B"', 'C. Prints nothing', 'D. Prints only "A" (stops at the first matching branch)'], ans: 3, exp: 'D is correct. if / else if ladders evaluate top-to-bottom and stop as soon as the first branch matches.' },
+      { id: 4, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'else Syntax Rules', q: 'Why does else (score < 60) { console.log("Retry"); } throw a syntax error?', opts: ['A. score cannot be less than 60', 'B. else cannot take condition parentheses directly; extra conditions require else if', 'C. console.log cannot run inside else', 'D. Missing semicolon at the end'], ans: 1, exp: 'B is correct. else is the catch-all fallback and never takes parentheses; use else if (...) for additional conditions.' },
+      { id: 5, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Logical OR ||', q: 'Given isPro = false and points = 600, what does isPro || points > 500 evaluate to?', opts: ['A. true (|| is true if at least one side is true)', 'B. false', 'C. 600', 'D. SyntaxError'], ans: 0, exp: 'A is correct. || (OR) evaluates to true whenever either the left or right expression is true.' },
+      { id: 6, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Logical NOT !', q: 'Given let isMuted = false;, what is the value of !isMuted?', opts: ['A. false', 'B. "!false"', 'C. true (! flips a boolean value)', 'D. undefined'], ans: 2, exp: 'C is correct. The exclamation mark ! is the logical NOT operator, flipping false to true.' },
+      { id: 7, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Single = Trap in if', q: 'What bug happens if you accidentally write if (score = 100) with a single equals sign?', opts: ['A. It throws a SyntaxError immediately', 'B. It overwrites score with 100 and makes the condition always truthy', 'C. It behaves identically to ===', 'D. JavaScript skips the line'], ans: 1, exp: 'B is correct. A single = mutates the variable and evaluates to the assigned value, causing faulty logic.' },
+      { id: 8, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Comparison Operators', q: 'Which syntax properly checks if streak days is greater than or equal to 7?', opts: ['A. days => 7', 'B. days =< 7', 'C. days === 7', 'D. days >= 7'], ans: 3, exp: 'D is correct. Greater-than-or-equal-to is written with > first followed by = (>=).' },
+      { id: 9, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Lesson 2 Review · Updating let', q: '[Lesson 2 Review] Given let count = 1;, how do you increment count to 2?', opts: ['A. count = count + 1; (do not repeat let when reassigning)', 'B. let count = count + 1;', 'C. const count = 2;', 'D. let count = 2;'], ans: 0, exp: 'A is correct. A variable can only be declared once with let; update it afterward with variableName = newValue.' },
+      { id: 10, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Lesson 2 Review · typeof', q: '[Lesson 2 Review] What prints when running: const x = "88"; console.log(typeof x);?', opts: ['A. "number"', 'B. "string" (anything in quotes is a string)', 'C. "boolean"', 'D. 88'], ans: 1, exp: 'B is correct. Wrapping digits in quotes makes the value a plain-text "string".' },
+      { id: 11, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Lesson 2 Review · const vs let', q: '[Lesson 2 Review] What is the best-practice rule for choosing between const and let?', opts: ['A. Use let for everything', 'B. const can be reassigned anytime', 'C. Default to const to protect unchanging values, and use let only when reassignment is needed', 'D. const only works for numbers'], ans: 2, exp: 'C is correct. Defaulting to const prevents accidental mutations and is a standard JS/TS best practice.' },
+      { id: 12, w: 'High-Frequency Core', type: 'Multiple Choice', tag: 'Lesson 2 Review · String + Number', q: '[Lesson 2 Review] What does console.log("60" + 5); output?', opts: ['A. 65', 'B. Error', 'C. "60 + 5"', 'D. 605 (adding a string and a number concatenates them)'], ans: 3, exp: 'D is correct. When + combines a string and a number, JavaScript converts the number to text and concatenates them into "605".' },
+      { id: 13, w: 'Foundational Concept', type: 'Multiple Choice', tag: 'Curly Braces for Blocks', q: 'When an if condition is true and needs to run 3 statements in sequence, what must you do?', opts: ['A. Just write them on separate lines without braces', 'B. Wrap all 3 statements inside a pair of curly braces { ... }', 'C. Repeat if before every line', 'D. Wrap them in square brackets [ ... ]'], ans: 1, exp: 'B is correct. Curly braces { } group multiple statements into a single executable branch block.' },
+      { id: 14, w: 'Foundational Concept', type: 'Multiple Choice', tag: 'Strict Inequality !==', q: 'What does the expression "App" !== "Web" evaluate to?', opts: ['A. true (because the two strings are strictly not equal)', 'B. false', 'C. "AppWeb"', 'D. SyntaxError'], ans: 0, exp: 'A is correct. !== checks strict inequality; since "App" and "Web" differ, it returns true.' },
+      { id: 15, w: 'Foundational Concept', type: 'True/False', tag: 'Strict Type Checking', q: 'The strict equality operator === only compares values and ignores data types, so 10 === "10" evaluates to true.', opts: ['True', 'False'], ans: 1, exp: 'False! === checks both value and data type; number 10 and string "10" have different types, so 10 === "10" is false.' },
+      { id: 16, w: 'Foundational Concept', type: 'True/False', tag: 'Optional else Branch', q: 'If you only need to take action when a condition is true and do nothing otherwise, you can write if (...) { ... } without an else block.', opts: ['True', 'False'], ans: 0, exp: 'True! The else block is completely optional whenever no fallback action is needed.' },
+      { id: 17, w: 'Foundational Concept', type: 'True/False', tag: 'Logical OR || Rule', q: 'The logical OR operator || evaluates to true only when both left and right conditions are true at the same time.', opts: ['True', 'False'], ans: 1, exp: 'False! Requiring both sides to be true describes && (AND); || (OR) is true when at least one side is true.' },
+      { id: 18, w: 'Foundational Concept', type: 'True/False', tag: 'Boolean Shorthand in if', q: 'Given let isReady = true;, writing if (isReady) has the exact same effect as if (isReady === true) and is cleaner.', opts: ['True', 'False'], ans: 0, exp: 'True! Boolean variables can be passed directly into if (...) conditions.' },
+      { id: 19, w: 'Foundational Concept', type: 'True/False', tag: 'Grouping with Parentheses', q: 'When combining && and || in a single condition, wrapping sub-expressions in parentheses () prevents precedence ambiguity.', opts: ['True', 'False'], ans: 0, exp: 'True! Explicit parentheses make complex boolean expressions clear and bug-free.' },
+      { id: 20, w: 'Foundational Concept', type: 'True/False', tag: 'Single = Inside if', q: 'In if (a = 5), the single equals sign = checks whether variable a is equal to 5.', opts: ['True', 'False'], ans: 1, exp: 'False! A single = performs assignment; equality checks must use triple equals ===.' }
+    ];
+
+    // ==================== 5. Preloaded 10 Lesson 2 Review Items in Mistake Notebook ====================
+    const defaultMistakes = [
+      { uid: 'L2_3', lesson: 'Lesson 2 · Q3', tag: 'Updating let Variables', q: 'Given let count = 1;, why does writing let count = count + 1; on the next line throw an error?', opts: ['A. Variables cannot be named count', 'B. A variable name can only be declared once with let; update it using count = count + 1;', 'C. You should write const count = 2;'], ans: 1, exp: 'let creates the variable locker once; when updating its value later, omit let and write count = count + 1;.', done: false },
+      { uid: 'L2_7', lesson: 'Lesson 2 · Q7', tag: 'typeof Inspection', q: 'What prints when running: const val = "100"; console.log(typeof val);?', opts: ['A. "number"', 'B. "boolean"', 'C. "string"'], ans: 2, exp: 'Anything enclosed in quotes is treated as a plain-text "string", even if it contains digits.', done: false },
+      { uid: 'L2_9', lesson: 'Lesson 2 · Q9', tag: 'Assignment Direction', q: 'In the statement let y = x;, what does the single equals sign = do?', opts: ['A. Copies the value from right-hand variable x into the new left-hand variable y', 'B. Tests if x and y are mathematically equal', 'C. Copies left-hand y into right-hand x'], ans: 0, exp: 'In programming, a single = always assigns from right to left.', done: false },
+      { uid: 'L2_10', lesson: 'Lesson 2 · Q10', tag: 'String + Number Concatenation', q: 'What prints in the terminal when running console.log("90" + 5);?', opts: ['A. 95', 'B. Error', 'C. 905'], ans: 2, exp: 'When a quoted string is added to a number with +, the number is converted to text and concatenated into 905.', done: false },
+      { uid: 'L2_11', lesson: 'Lesson 2 · Q11', tag: 'Boolean Toggle Design', q: 'When tracking whether an item is bookmarked in an app, what is the cleanest data type and initial declaration?', opts: ['A. String "no"', 'B. Unquoted boolean false declared with let', 'C. String "false"'], ans: 1, exp: 'Toggle states use unquoted booleans (true/false) and let so they can flip when the user clicks.', done: false },
+      { uid: 'L2_13', lesson: 'Lesson 2 · Q13', tag: 'Case-Sensitive Identifiers', q: 'If you declare let word = "apple"; and then run console.log(Word);, what happens?', opts: ['A. Prints apple', 'B. Throws a ReferenceError (JavaScript is strictly case-sensitive)', 'C. Prints undefined'], ans: 1, exp: 'JavaScript is case-sensitive, so word and Word are treated as two completely separate identifiers.', done: false },
+      { uid: 'L2_15', lesson: 'Lesson 2 · Q15', tag: 'const vs let Best Practice', q: 'Which guideline best describes how modern developers choose between const and let?', opts: ['A. Default to const to protect fixed values, and use let only when a variable must change', 'B. Always use let everywhere', 'C. const variables can still be reassigned'], ans: 0, exp: 'Defaulting to const prevents accidental overwrites in larger codebases.', done: false },
+      { uid: 'L2_17', lesson: 'Lesson 2 · Q17', tag: 'Quoted Numbers as Strings', q: 'In const year = "2026";, what data type is "2026"?', opts: ['A. Number', 'B. Boolean', 'C. String'], ans: 2, exp: 'Any value wrapped in quotes is always a String.', done: false },
+      { uid: 'L2_19', lesson: 'Lesson 2 · Q19', tag: 'Boolean Casing Rules', q: 'Which of the following is valid JavaScript Boolean syntax?', opts: ['A. true or false (all lowercase, no quotes)', 'B. True or False', 'C. "true" or "false"'], ans: 0, exp: 'Boolean literals in JavaScript must be all lowercase and unquoted.', done: false },
+      { uid: 'L2_20', lesson: 'Lesson 2 · Q20', tag: 'No Spaces in Identifiers', q: 'Why does let user score = 95; cause a syntax error?', opts: ['A. let cannot store numbers', 'B. Spaces are not allowed inside variable names; use camelCase like userScore', 'C. Semicolons are not allowed'], ans: 1, exp: 'Identifiers cannot contain spaces; combine words using camelCase (e.g., userScore).', done: false }
+    ];
+
+    // ==================== 6. In-Memory Session State ====================
+    let state = {
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(s => s.init),
+      answers: {},
+      onlyWrong: false,
+      openCards: {},
+      mistakes: defaultMistakes.map(item => ({ ...item, opts: item.opts.slice(), done: false }))
+    };
+    const retryMap = {};
+    // The editor textarea starts empty. Copying it into the draft on the first
+    // call would replace Step 1's starter with a blank before the student sees it.
+    let practiceEditorReady = false;
+
+    // ==================== 7. Navigation & Practice Sandbox Interactions ====================
+    function switchTab(t) {
+      // Automatically return to main classroom if currently viewing standalone Mistake Notebook
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== t);
+        const btn = document.getElementById('nav-' + k);
+        btn.className = k === t
+          ? 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white flex items-center justify-center transition-all'
+          : 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const section = t === 'learn' ? 'lecture' : t === 'practice' ? 'practice' : t === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (t === 'quiz') reportLesson({ event: 'exam_start' });
+      if (t === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+    }
+
+    function renderStepTabs() {
+      document.getElementById('step-tabs-box').innerHTML = practiceSteps.map((_, i) => {
+        const cur = i === state.stepIdx;
+        const ok = state.passed[i];
+        const cls = cur
+          ? 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20'
+          : ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200';
+        return `<button type="button" onclick="selectStep(${i})" class="py-2 px-1 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap flex items-center justify-center gap-1 ${cls}"><span>Step ${i+1}</span><span>${ok ? '✅' : '⏳'}</span></button>`;
+      }).join('');
+      document.getElementById('top-p-cnt').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectStep(i) {
+      const ed = document.getElementById('code-editor');
+      if (ed && practiceEditorReady) state.drafts[state.stepIdx] = ed.value;
+      state.stepIdx = i;
+
+      const st = practiceSteps[i];
+      document.getElementById('step-badge').textContent = `Step ${i + 1} of 4`;
+      document.getElementById('step-title').textContent = st.title;
+      document.getElementById('step-guide').innerHTML = st.guide;
+      ed.value = state.drafts[i] ?? st.init;
+      practiceEditorReady = true;
+      syncLineNums();
+
+      const refBtn = document.getElementById('btn-fill-ref');
+      refBtn.className = 'pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap';
+      refBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('term-status').textContent = 'Ready';
+      document.getElementById('term-status').className = 'text-slate-500';
+      document.getElementById('term-out').textContent = 'Waiting to run code...';
+      document.getElementById('term-out').className = 'mono text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+      document.getElementById('grade-feedback').classList.add('hidden');
+      renderStepTabs();
+      const practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: i + 1 });
+      }
+    }
+
+    function syncLineNums() {
+      const ed = document.getElementById('code-editor');
+      const cnt = Math.max(1, ed.value.split('\n').length);
+      document.getElementById('line-nums').innerHTML = Array.from({ length: cnt }, (_, k) => k + 1).join('<br>');
+    }
+
+    function onEditorInput() {
+      if (!practiceEditorReady) return;
+      state.drafts[state.stepIdx] = document.getElementById('code-editor').value;
+      syncLineNums();
+    }
+
+    function fillRefCode(btn) {
+      const ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('code-editor').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      syncLineNums();
+      markBtnGray(btn, '✓ Reference Answer Filled');
+    }
+
+    function resetCurrentStep() {
+      const init = practiceSteps[state.stepIdx].init;
+      document.getElementById('code-editor').value = init;
+      state.drafts[state.stepIdx] = init;
+      syncLineNums();
+      document.getElementById('grade-feedback').classList.add('hidden');
+    }
+
+    function insertToken(tok) {
+      const ed = document.getElementById('code-editor');
+      const s = ed.selectionStart || 0, e = ed.selectionEnd || 0;
+      ed.value = ed.value.slice(0, s) + tok + ed.value.slice(e);
+      const pos = tok === 'if () {\n  \n}' ? s + 4 : tok === ' else {\n  \n}' ? s + 10 : tok === '{\n  \n}' ? s + 4 : tok === 'console.log()' ? s + 12 : s + tok.length;
+      ed.focus();
+      ed.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function runAndGradeCode() {
+      const idx = state.stepIdx;
+      const code = document.getElementById('code-editor').value;
+      state.drafts[idx] = code;
+
+      const outEl = document.getElementById('term-out');
+      const stEl = document.getElementById('term-status');
+      const fbEl = document.getElementById('grade-feedback');
+      const logs = [];
+
+      try {
+        const runner = new Function('console', code);
+        runner({ log: (...a) => logs.push(a.map(v => typeof v === 'object' ? JSON.stringify(v) : String(v)).join(' ')) });
+
+        stEl.textContent = 'Success';
+        stEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'mono text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+        outEl.textContent = logs.length ? logs.join('\n') : '(Ran successfully with no printed output)';
+
+        const res = practiceSteps[idx].verify(code, logs);
+        fbEl.classList.remove('hidden');
+        if (res.ok) {
+          state.passed[idx] = true;
+          renderStepTabs();
+          reportLesson({ event: 'practice_step_pass', step: idx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+          fbEl.className = 'card p-3.5 border-emerald-200 bg-emerald-50/70 space-y-2';
+          fbEl.innerHTML = `<div class="text-emerald-800 font-bold text-sm">🎉 Mentor Grade: Passed!</div><p class="text-xs sm:text-sm text-emerald-900">${res.msg}</p>` +
+            (idx < 3 ? `<button type="button" onclick="selectStep(${idx+1})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Go to Step ${idx+2} →</button>`
+                     : `<button type="button" onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Go to "3. Exam" →</button>`);
+        } else {
+          fbEl.className = 'card p-3.5 border-amber-200 bg-amber-50/70 space-y-1';
+          fbEl.innerHTML = `<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div><p class="text-xs sm:text-sm text-amber-900">${res.msg}</p>`;
+        }
+      } catch (err) {
+        stEl.textContent = 'Syntax Error';
+        stEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'mono text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+        outEl.textContent = '❌ Error: ' + err.message;
+
+        let tip = `Error message: ${err.message}. Check that all parentheses () and curly braces {} are properly paired.`;
+        if (/[“”‘’（）；，]/.test(code)) tip = 'Detected [Full-Width / Curly Punctuation] (such as “” or ；). Replace them with standard English half-width symbols and run again!';
+        else if (String(err.message).includes('else')) tip = 'Misplaced else: check if you forgot a closing curly brace } before else, or wrote else (condition) instead of else if (condition).';
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'card p-3.5 border-rose-200 bg-rose-50/70 space-y-1';
+        fbEl.innerHTML = `<div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div><p class="text-xs sm:text-sm text-rose-900">${tip}</p>`;
+      }
+    }
+
+    // ==================== 8. 20-Question Exam & Mistake Notebook Sync ====================
+    function toggleWrongOnly(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      markBtnGray(btn);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const list = state.onlyWrong ? quizData.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans) : quizData;
+      const box = document.getElementById('quiz-cards-box');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500">No missed questions in this lesson so far — tap the filter button above to view all 20 questions.</div>';
+        return;
+      }
+      box.innerHTML = list.map(q => {
+        const picked = state.answers[q.id];
+        const done = picked !== undefined;
+        const right = picked === q.ans;
+        const wCls = q.w === 'High-Frequency Core' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+        const optsHtml = q.opts.map((o, i) => {
+          let c = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ';
+          let tag = '';
+          if (!done) c += 'bg-slate-50 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700';
+          else if (i === q.ans) { c += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (i === picked) { c += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Selected</span>'; }
+          else c += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return `<button type="button" onclick="answerQuiz(${q.id}, ${i})" ${done ? 'disabled' : ''} class="${c}"><span>${esc(o)}</span>${tag}</button>`;
+        }).join('');
+
+        return `
+          <div class="card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q${q.id} · ${q.type}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${wCls}">${q.w}</span>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0">${q.tag}</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line">${esc(q.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            ${done ? `<div class="rounded-xl p-3 text-xs leading-relaxed ${right ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200' : 'bg-rose-50/80 text-rose-900 border border-rose-200'}"><strong>${right ? '✅ Explanation: ' : '💡 Mistake Review (Synced to Bottom-Left Notebook): '}</strong>${q.exp}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(id, idx) {
+      if (state.answers[id] !== undefined) return;
+      state.answers[id] = idx;
+      const q = quizData.find(item => item.id === id);
+      if (q && idx !== q.ans) {
+        const uid = 'L3_' + id;
+        const exist = state.mistakes.findIndex(m => m.uid === uid);
+        const rec = { uid, lesson: `Lesson 3 · Q${id}`, tag: q.tag, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, done: false };
+        if (exist === -1) state.mistakes.unshift(rec);
+        else state.mistakes[exist] = rec;
+      }
+      updateQuizStats();
+      renderQuiz();
+      renderNotebook();
+    }
+
+    function updateQuizStats() {
+      const keys = Object.keys(state.answers);
+      let right = 0, wrong = 0;
+      quizData.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-q-cnt').textContent = keys.length;
+      document.getElementById('q-done-cnt').textContent = keys.length;
+      document.getElementById('q-score-num').textContent = right;
+      document.getElementById('q-wrong-cnt').textContent = wrong;
+      document.getElementById('q-acc-num').textContent = (keys.length ? Math.round((right / keys.length) * 100) : 0) + '%';
+      if (keys.length === quizData.length && quizData.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: quizData.length });
+      }
+    }
+
+    // ==================== 9. Standalone Mistake Notebook Logic ====================
+    function openMistakes() {
+      document.getElementById('main-classroom').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      document.getElementById('fab-book').classList.add('hidden');
+      renderNotebook();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMistakes() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMistakeDone(uid) {
+      const m = state.mistakes.find(x => x.uid === uid);
+      if (m) { m.done = !m.done; renderNotebook(); }
+    }
+
+    function pickRetry(uid, idx) {
+      retryMap[uid] = idx;
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      const remain = state.mistakes.filter(m => !m.done).length;
+      document.getElementById('nb-remain-cnt').textContent = remain;
+      const badge = document.getElementById('fab-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      document.getElementById('notebook-list-box').innerHTML = state.mistakes.map(m => {
+        const rPick = retryMap[m.uid];
+        const rDone = rPick !== undefined;
+        const optsHtml = m.opts.map((o, i) => {
+          let c = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          let t = '';
+          if (!rDone) c += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700';
+          else if (i === m.ans) { c += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'; t = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (i === rPick) { c += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold'; t = '<span class="text-rose-600 font-bold shrink-0">✕ Selected</span>'; }
+          else c += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return `<button type="button" onclick="pickRetry('${m.uid}', ${i})" ${rDone ? 'disabled' : ''} class="${c}"><span>${esc(o)}</span>${t}</button>`;
+        }).join('');
+
+        return `
+          <div class="card p-3.5 space-y-2.5 ${m.done ? 'border-emerald-200 opacity-85' : 'border-rose-200'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">${m.lesson}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">${m.tag}</span>
+              </div>
+              <button type="button" onclick="toggleMistakeDone('${m.uid}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ${m.done ? 'pill-gray' : 'pill-blue'}">${m.done ? 'Mastered' : 'Mark as Mastered'}</button>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line">${esc(m.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            <div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200/80 text-xs text-slate-700"><strong>💡 Explanation: </strong>${m.exp}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyLessonReport(btn) {
+      const pCnt = state.passed.filter(Boolean).length;
+      const ansKeys = Object.keys(state.answers);
+      let coreRight = 0, coreTotal = 0;
+      let basicRight = 0, basicTotal = 0;
+      const wrongs = [];
+
+      quizData.forEach(q => {
+        if (q.w === 'High-Frequency Core') coreTotal++;
+        else basicTotal++;
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.w === 'High-Frequency Core') coreRight++;
+            else basicRight++;
+          } else {
+            wrongs.push(`Q${q.id}(${q.tag})`);
+          }
+        }
+      });
+
+      const right = coreRight + basicRight;
+      const acc = ansKeys.length ? Math.round((right / ansKeys.length) * 100) : 0;
+      const remain = state.mistakes.filter(m => !m.done).length;
+      const txt = [
+        '📊 [Dedicated Software Engineering Mentor · Lesson 3 Study Report Card]',
+        'Course: Lesson 3 — Conditional Statements & Logical Decisions',
+        `💻 Sandbox Practice Cleared: ${pCnt} / 4 Steps`,
+        `📝 Exam Score: ${right} / 20 Questions (Answered ${ansKeys.length}, Accuracy ${acc}%)`,
+        `   - High-Frequency Core: ${coreRight} / ${coreTotal} ｜ Foundational Concepts: ${basicRight} / ${basicTotal}`,
+        `📕 Lesson Missed Questions: ${wrongs.length ? wrongs.join(', ') : 'None (100% Correct!)'}`,
+        `📚 Mistake Notebook Status: To Master ${remain} / Total ${state.mistakes.length}`,
+        `💻 Step 4 Practice Code:\n${(state.drafts[3] || '').trim() || '(Not filled yet)'}`,
+        'Ready for Lesson 4!'
+      ].join('\n');
+
+      const pre = document.getElementById('report-preview');
+      pre.textContent = txt;
+      pre.classList.remove('hidden');
+
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✅ Lesson 3 Report Card Copied to Clipboard!';
+        btn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md';
+      } catch (e) { btn.textContent = 'Report generated — long-press the text below to copy'; }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 10. Class TA Slide-Out Drawer Interactions ====================
+    let assistImg = null;
+    function openAssist() {
+      const m = document.getElementById('assist-mask'), d = document.getElementById('assistant-modal');
+      m.classList.remove('hidden');
+      requestAnimationFrame(() => { m.classList.remove('opacity-0'); d.classList.remove('translate-y-full'); });
+    }
+    function closeAssist() {
+      const m = document.getElementById('assist-mask'), d = document.getElementById('assistant-modal');
+      m.classList.add('opacity-0'); d.classList.add('translate-y-full');
+      setTimeout(() => m.classList.add('hidden'), 260);
+    }
+    function pickAssistImg(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { assistImg = ev.target.result; document.getElementById('img-thumb').src = assistImg; document.getElementById('img-preview-bar').classList.remove('hidden'); };
+      r.readAsDataURL(f); e.target.value = '';
+    }
+    function clearAssistImg() { assistImg = null; document.getElementById('img-preview-bar').classList.add('hidden'); }
+    function appendMsg(role, text, img) {
+      const box = document.getElementById('assist-msgs');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 max-w-[85%] space-y-1.5">${img ? `<img src="${img}" class="max-h-32 rounded-lg" />` : ''}<div class="whitespace-pre-wrap break-words">${esc(text)}</div></div>`;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 max-w-[86%] whitespace-pre-wrap break-words">${esc(text)}</div>`;
+      }
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+    function quickAssist(btn, type) {
+      markBtnGray(btn);
+      const code = (document.getElementById('code-editor').value || '').trim();
+      if (type === 'check') {
+        appendMsg('user', 'Check my current sandbox code');
+        if (!code) appendMsg('bot', 'Your sandbox editor is currently empty! Switch to "2. Practice" to type your code or tap "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，]/.test(code)) appendMsg('bot', '🔍 Found it: Your code contains [Full-Width / Curly Punctuation] (such as “” or ；). Replace them with standard English half-width symbols and run again!');
+        else if (/if\s*\([^=]*[^=!<>]=[^=][^)]*\)/.test(code)) appendMsg('bot', '⚠️ Hidden Bug Spotted: You wrote a single equals sign = inside if (...)! Checking equality requires triple equals ===.');
+        else appendMsg('bot', `🔍 Your sandbox syntax looks clean:\n${code}\n\nTap the green "▶ Run Code & Auto-Grade" button to run and verify it!`);
+      } else {
+        appendMsg('user', "What's the difference between === and ==?");
+        appendMsg('bot', '• === (Strict Equality): Checks that both the value and the data type match identically (e.g., 10 === "10" is false). Always recommended;\n• == (Loose Equality): Performs implicit type coercion behind the scenes (e.g., 10 == "10" is true), which causes subtle bugs. Stick to === in modern code!');
+      }
+    }
+    function sendAssist() {
+      const inp = document.getElementById('assist-input');
+      const txt = inp.value.trim();
+      if (!txt && !assistImg) return;
+      const q = txt || 'Please help me check this screenshot';
+      const img = assistImg;
+      inp.value = ''; clearAssistImg();
+      appendMsg('user', q, img);
+      if (img) appendMsg('bot', '📸 Screenshot received! In this offline sandbox preview, paste the screenshot directly into the main chat or share the error message text for a line-by-line walkthrough!');
+      else appendMsg('bot', `Got your question: "${q}"! Feel free to paste your code or question into the main chat anytime if you want a deeper architectural walkthrough.`);
+    }
+
+    // ==================== 11. Page Startup ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTheory();
+      selectStep(0);
+      updateQuizStats();
+      renderQuiz();
+      renderNotebook();
+      switchTab('learn');
+    });
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
