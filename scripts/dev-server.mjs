@@ -3,7 +3,8 @@ import { readFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { handleCollect, handleCollectOptions, handleDashboard } from "../lib/handlers.js";
+import { handleCollect, handleCollectOptions, handleDashboard, plainNotFound } from "../lib/handlers.js";
+import { resolveDashboardPath } from "../lib/owner-path.js";
 import { redisCredentials } from "../lib/store.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -149,7 +150,12 @@ async function readBody(req) {
 async function onRequest(req, res, fallbackHost) {
   const url = new URL(req.url || "/", "http://127.0.0.1");
   const path = url.pathname;
-  if (path === "/api/collect" || path === "/dashboard" || path === "/dashboard/" || path === "/api/dashboard") {
+  const ownerPath = resolveDashboardPath();
+  const bare = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  if (bare === "/dashboard" || bare === "/api/dashboard" || bare === "/api/gate") {
+    return sendResponse(res, plainNotFound());
+  }
+  if (path === "/api/collect" || bare === ownerPath) {
     const body = await readBody(req);
     if (body == null) {
       res.statusCode = 413;
@@ -201,8 +207,9 @@ export function start({ port = 0, quiet = false, memory = false } = {}) {
       const actual = server.address().port;
       const url = `http://${host}:${actual}`;
       if (!quiet) {
+        const ownerPath = resolveDashboardPath();
         console.log(`Lessons    ${url}/`);
-        console.log(`Dashboard  ${url}/dashboard`);
+        if (ownerPath) console.log(`Owner      ${url}${ownerPath}`);
         console.log(`Store      ${envInfo.store}${envInfo.store === "memory" ? " (resets when this process stops)" : ""}`);
         console.log(envInfo.devPassword ? "Password   dev" : "Password   from DASHBOARD_PASSWORD");
       }

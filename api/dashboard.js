@@ -1,9 +1,9 @@
-import { handleDashboard } from "../lib/handlers.js";
+import { plainNotFound } from "../lib/handlers.js";
 
-export async function GET(request) {
-  return handleDashboard(request);
+export function GET() {
+  return plainNotFound();
 }
 
-export async function POST(request) {
-  return handleDashboard(request);
+export function POST() {
+  return plainNotFound();
 }

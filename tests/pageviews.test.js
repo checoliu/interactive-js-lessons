@@ -5,7 +5,8 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { clearSessionCookie, createSession, passwordsMatch, sessionCookie, verifySession } from "../lib/auth.js";
 import { renderDashboard, renderLogin } from "../lib/dashboard-page.js";
-import { handleCollect, handleCollectOptions, handleDashboard } from "../lib/handlers.js";
+import { handleCollect, handleCollectOptions, handleDashboard, plainNotFound } from "../lib/handlers.js";
+import { DEV_DASHBOARD_PATH } from "../lib/owner-path.js";
 import {
   buildStats,
   clientHash,
@@ -25,6 +26,8 @@ const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
 
 process.env.DASHBOARD_PASSWORD = PASSWORD;
+delete process.env.VERCEL;
+delete process.env.DASHBOARD_PATH;
 
 function browserHeaders(extra = {}) {
   return {
@@ -296,14 +299,15 @@ describe("dashboard auth", () => {
     assert.equal(verifySession(token, "other-password", now + 1000), false);
     assert.equal(verifySession(`${token}x`, PASSWORD, now + 1000), false);
     assert.equal(verifySession(token, PASSWORD, now + 31 * 24 * 60 * 60 * 1000), false);
-    const secure = sessionCookie(token, new Request("https://lessons.example/dashboard"));
+    const secure = sessionCookie(token, new Request("https://lessons.example/dev-owner"), "/dev-owner");
     assert.match(secure, /HttpOnly/);
     assert.match(secure, /SameSite=Lax/);
     assert.match(secure, /Secure/);
+    assert.match(secure, /Path=\/dev-owner/);
     assert.equal(secure.includes(PASSWORD), false);
-    const local = sessionCookie(token, new Request("http://127.0.0.1/dashboard"));
+    const local = sessionCookie(token, new Request("http://127.0.0.1/dev-owner"), "/dev-owner");
     assert.equal(local.includes("Secure"), false);
-    assert.match(clearSessionCookie(new Request("http://127.0.0.1/dashboard")), /Max-Age=0/);
+    assert.match(clearSessionCookie(new Request("http://127.0.0.1/dev-owner"), "/dev-owner"), /Max-Age=0/);
   });
 });
 
@@ -388,7 +392,7 @@ describe("collect and dashboard handlers", () => {
     const store = createMemoryStore();
     await store.record("/", "2026-12-07");
     await store.record("/lessons/01-understanding-code-and-output/", "2026-12-07");
-    const locked = await handleDashboard(new Request("http://127.0.0.1/dashboard"), { store, password: PASSWORD });
+    const locked = await handleDashboard(new Request("http://127.0.0.1/dev-owner"), { store, password: PASSWORD });
     assert.equal(locked.status, 200);
     const loginHtml = await locked.text();
     assert.match(loginHtml, /密码/);
@@ -396,7 +400,7 @@ describe("collect and dashboard handlers", () => {
     assert.doesNotMatch(loginHtml, /总访问/);
 
     const wrong = await handleDashboard(
-      new Request("http://127.0.0.1/dashboard", {
+      new Request("http://127.0.0.1/dev-owner", {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
         body: "password=super-secret-attempt",
@@ -409,7 +413,7 @@ describe("collect and dashboard handlers", () => {
     assert.equal(wrongHtml.includes("super-secret-attempt"), false);
 
     const signed = await handleDashboard(
-      new Request("https://lessons.example/dashboard", {
+      new Request("https://lessons.example/dev-owner", {
         method: "POST",
         headers: {
           "content-type": "application/x-www-form-urlencoded",
@@ -421,13 +425,14 @@ describe("collect and dashboard handlers", () => {
       { store, password: PASSWORD, now: () => new Date("2026-12-07T12:00:00.000Z") },
     );
     assert.equal(signed.status, 303);
-    assert.equal(signed.headers.get("location"), "/dashboard");
+    assert.equal(signed.headers.get("location"), "/dev-owner");
+    assert.match(signed.headers.get("x-robots-tag"), /noindex/);
     const cookie = signed.headers.get("set-cookie");
     assert.match(cookie, /HttpOnly/);
     assert.equal(cookie.includes(PASSWORD), false);
 
     const open = await handleDashboard(
-      new Request("https://lessons.example/dashboard", { headers: { cookie: cookie.split(";")[0] } }),
+      new Request("https://lessons.example/dev-owner", { headers: { cookie: cookie.split(";")[0] } }),
       { store, password: PASSWORD, now: () => new Date("2026-12-07T12:00:00.000Z") },
     );
     const html = await open.text();
@@ -447,7 +452,7 @@ describe("collect and dashboard handlers", () => {
     const store = createMemoryStore();
     const send = (password) =>
       handleDashboard(
-        new Request("http://127.0.0.1/dashboard", {
+        new Request("http://127.0.0.1/dev-owner", {
           method: "POST",
           headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
           body: `password=${encodeURIComponent(password)}`,
@@ -467,12 +472,55 @@ describe("collect and dashboard handlers", () => {
       pages: [{ path: "/", label: "<script>", detail: "a&b", visits: 1284 }],
       last7: [{ date: "2026-12-07", visits: 4 }],
       last30: [{ date: "2026-11-08", visits: 0 }, { date: "2026-12-07", visits: 4 }],
-    });
+    }, "/dev-owner");
     assert.equal((html.match(/<script>/g) || []).length, 1);
     assert.match(html, /&lt;script&gt;/);
     assert.match(html, /a&amp;b/);
     assert.match(html, /1,284/);
-    assert.match(renderLogin(), /仅供站主查看/);
+    assert.match(renderLogin(null, "/dev-owner"), /仅供站主查看/);
+  });
+
+  it("hides the owner window behind a secret path", async () => {
+    const store = createMemoryStore();
+    const secret = "/r/test-secret-path";
+    const production = { VERCEL: "1", DASHBOARD_PASSWORD: PASSWORD };
+    const missing = await handleDashboard(new Request("https://lessons.example/dashboard"), {
+      store,
+      env: production,
+    });
+    const missingHtml = await missing.text();
+    assert.equal(missing.status, 404);
+    assert.equal(missingHtml.includes("<form"), false);
+    assert.equal(missingHtml.includes("password"), false);
+    assert.equal(missingHtml.includes("密码"), false);
+    assert.match(missing.headers.get("x-robots-tag"), /noindex, nofollow/);
+
+    const slash = await handleDashboard(new Request("https://lessons.example/dashboard/"), {
+      store,
+      env: production,
+    });
+    assert.equal(slash.status, 404);
+
+    const gated = await handleDashboard(new Request(`https://lessons.example/api/gate?p=${secret.slice(1)}`), {
+      store,
+      env: { ...production, DASHBOARD_PATH: secret },
+    });
+    assert.equal(gated.status, 200);
+    const gatedHtml = await gated.text();
+    assert.match(gatedHtml, /type="password"/);
+    assert.match(gatedHtml, new RegExp(`action="${secret}"`));
+    assert.match(gated.headers.get("x-robots-tag"), /noindex, nofollow/);
+
+    const decoy = await handleDashboard(new Request("https://lessons.example/dashboard"), {
+      store,
+      env: { ...production, DASHBOARD_PATH: secret },
+    });
+    assert.equal(decoy.status, 404);
+    assert.equal((await decoy.text()).includes("<form"), false);
+
+    const direct = await plainNotFound();
+    assert.equal(direct.status, 404);
+    assert.equal(DEV_DASHBOARD_PATH.startsWith("/"), true);
   });
 
   it("answers the collect preflight for the public origin", async () => {
@@ -526,7 +574,7 @@ describe("collect and dashboard handlers", () => {
     assert.equal(lesson.steps[0].pass, 1);
     assert.equal(lesson.steps[1].pass, 1);
     assert.equal(stats.total, 3);
-    const html = renderDashboard(stats);
+    const html = renderDashboard(stats, "/dev-owner");
     assert.match(html, /打开课程/);
     assert.match(html, /进入练习/);
     assert.match(html, /完成练习/);
@@ -594,6 +642,14 @@ describe("public pages", () => {
     assert.match(lessonTwo, /exam_complete/);
     assert.equal(lessonOne.includes("localStorage"), false);
     assert.equal(lessonTwo.includes("sessionStorage"), false);
+    const readme = await readFile(join(root, "README.md"), "utf8");
+    const config = await readFile(join(root, "vercel.json"), "utf8");
+    const example = await readFile(join(root, ".env.example"), "utf8");
+    for (const text of [readme, config, example, script]) {
+      assert.equal(text.includes("/dashboard"), false);
+      assert.equal(text.includes("vercel.app/dashboard"), false);
+      assert.equal(text.includes("127.0.0.1:4173/dashboard"), false);
+    }
   });
 
   it("does not mention the retired counter host anywhere in the source", async () => {
@@ -630,10 +686,18 @@ describe("dev server", () => {
       });
       assert.equal(recorded.status, 204);
 
-      const login = await fetch(`${server.url}/dashboard`, { redirect: "manual" });
-      assert.match(await login.text(), /仅供站主查看/);
+      const hiddenWindow = await fetch(`${server.url}/dashboard`, { redirect: "manual" });
+      const hiddenHtml = await hiddenWindow.text();
+      assert.equal(hiddenWindow.status, 404);
+      assert.equal(hiddenHtml.includes("password"), false);
+      assert.equal(hiddenHtml.includes("<form"), false);
+      assert.match(hiddenWindow.headers.get("x-robots-tag"), /noindex/);
 
-      const failed = await fetch(`${server.url}/dashboard`, {
+      const login = await fetch(`${server.url}/dev-owner`, { redirect: "manual" });
+      assert.match(await login.text(), /仅供站主查看/);
+      assert.match(login.headers.get("x-robots-tag"), /noindex/);
+
+      const failed = await fetch(`${server.url}/dev-owner`, {
         method: "POST",
         redirect: "manual",
         headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
@@ -641,7 +705,7 @@ describe("dev server", () => {
       });
       assert.equal(failed.status, 401);
 
-      const signed = await fetch(`${server.url}/dashboard`, {
+      const signed = await fetch(`${server.url}/dev-owner`, {
         method: "POST",
         redirect: "manual",
         headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": UA },
@@ -650,7 +714,7 @@ describe("dev server", () => {
       assert.equal(signed.status, 303);
       const cookie = signed.headers.get("set-cookie") || "";
       assert.equal(cookie.includes("Secure"), false);
-      const open = await fetch(`${server.url}/dashboard`, {
+      const open = await fetch(`${server.url}/dev-owner`, {
         headers: { cookie: cookie.split(";")[0] },
       });
       const dashboard = await open.text();

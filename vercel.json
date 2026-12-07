@@ -1,6 +1,5 @@
 {
   "rewrites": [
-    { "source": "/dashboard", "destination": "/api/dashboard" },
-    { "source": "/dashboard/", "destination": "/api/dashboard" }
+    { "source": "/:path*", "destination": "/api/gate?p=:path*" }
   ]
 }
