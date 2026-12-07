@@ -38,7 +38,7 @@ Later lessons can land under `lessons/` the same way.
 
 - **AI disclosure:** these lessons were made with Google Gemini. I shaped the content and am publishing them as a learning experiment, not as a polished curriculum product.
 - **Ephemeral demo:** practice progress, exam answers, and missed-question lists stay in memory only. A refresh clears them. Lessons do not use localStorage, sessionStorage, cookies, or IndexedDB, and they do not save practice or exam progress on a server. Lesson 2's optional Study Report Card copies a score summary to the clipboard only if you click the button — nothing is stored.
-- **Page views:** the GitHub Pages demo records anonymous page-view counts for me through a small counter hosted with this repo. Visitors do not see a counter, a badge, or a dashboard link. The script sends only the page path. It does not identify a person, and it does not use cookies, localStorage, sessionStorage, or IndexedDB.
+- **Page views:** the GitHub Pages demo records anonymous event counts for me through a small counter hosted with this repo: page views, which section of a lesson was opened, which practice steps were entered and passed, and whether the exam and the whole lesson were finished. Visitors do not see a counter, a badge, or a dashboard link. The script does not send code, answers, names, or email. It does not identify a person, and it does not use cookies, localStorage, sessionStorage, or IndexedDB. A refresh still clears the learner's work and starts a new visit.
 - **Tailwind CDN:** each page loads Tailwind from `cdn.tailwindcss.com`. Tailwind documents that Play CDN for development / prototyping, not production. Fine for a shareable lesson page; swap to a built CSS bundle if you harden it later.
 - **Practice sandbox:** learner code runs with `new Function('console', code)`. That is enough for these beginner exercises. It is **not** a secure sandbox. Do not treat it as isolation for untrusted code.
 
@@ -60,7 +60,11 @@ After deploy:
 
 Until that line is set, the script on GitHub Pages does not send anything. On localhost and on this project's `*.vercel.app` host, an empty `COLLECT_ENDPOINT` sends to same-origin `/api/collect`.
 
-The dashboard shows total visits, visits for each page (home, lesson 1, lesson 2, and later lessons under `lessons/`), and a simple last-7-day and last-30-day trend. Days use China Standard Time (UTC+8). These are page views, not unique people. Raw IP addresses are not stored or shown. Obvious bots are ignored, and the collect endpoint is rate-limited. Up to 50 distinct page paths are kept.
+The dashboard shows total visits, visits for each page (home, lesson 1, lesson 2, and later lessons under `lessons/`), and a simple last-7-day and last-30-day trend. For each lesson it also shows a funnel: opened the lesson, entered practice, finished every practice step, started the exam, finished the exam, and finished the lesson in that same visit. Each practice step has an entered count and a passed count. An exam completion can add a non-identifying summary (how many were correct out of the total), not which options were chosen.
+
+Days use China Standard Time (UTC+8). These are counts of events, not unique people. One visit is stitched together with an id that stays in page memory only; it is never written to browser storage, and a refresh starts another visit. Raw IP addresses are not stored or shown. Obvious bots are ignored, and the collect endpoint is rate-limited. Up to 50 distinct page paths are kept.
+
+Event names sent to `POST /api/collect`: `page_view`, `section_view` (`lecture`, `practice`, or `exam`), `practice_step_open`, `practice_step_pass`, `practice_complete`, `exam_start`, `exam_complete`, and `lesson_complete`. `lesson_complete` is sent only after every practice step has passed and the exam is complete in that visit.
 
 The lessons still set no cookies. The dashboard, on its own host, keeps the owner signed in with one httpOnly cookie. That cookie is not used for analytics or lesson progress.
 

@@ -481,6 +481,12 @@
     }
 
     // ==================== Top Navigation Switcher ====================
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
     function switchMainTab(tabName) {
       ['learn', 'practice', 'quiz'].forEach(name => {
         const viewEl = document.getElementById('view-' + name);
@@ -494,6 +500,10 @@
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      var section = tabName === 'learn' ? 'lecture' : tabName === 'practice' ? 'practice' : tabName === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tabName === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tabName === 'practice') reportLesson({ event: 'practice_step_open', step: activeStepIdx + 1 });
     }
 
     // ==================== Section I: Four Foundational Pillars of Variables & Types ====================
@@ -859,6 +869,10 @@
       document.getElementById('practice-feedback-box').classList.add('hidden');
 
       renderPracticeStepTabs();
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
     }
 
     function fillReferenceCode(btnEl) {
@@ -947,6 +961,8 @@
           passedSteps[activeStepIdx] = true;
           document.getElementById('top-practice-count').textContent = passedSteps.filter(Boolean).length;
           renderPracticeStepTabs();
+          reportLesson({ event: 'practice_step_pass', step: activeStepIdx + 1 });
+          if (passedSteps.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
 
           const hasNext = activeStepIdx < practiceTasks.length - 1;
           fbBox.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
@@ -1309,6 +1325,9 @@
       document.getElementById('mistake-filter-count').textContent = mistakes.length;
       const acc = totalAnswered === 0 ? 0 : Math.round((correct / totalAnswered) * 100);
       document.getElementById('quiz-acc-text').textContent = acc + '%';
+      if (totalAnswered === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: correct, total: examQuestions.length });
+      }
 
       const nbCard = document.getElementById('mistake-notebook-card');
       if (mistakes.length > 0) {

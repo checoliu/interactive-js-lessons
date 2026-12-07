@@ -47,6 +47,7 @@ function collectRequest(path, headers = {}, body) {
 function createFakeRedis() {
   const strings = new Map();
   const hashes = new Map();
+  const sets = new Map();
   const expiry = new Map();
   const keys = [];
   let now = 0;
@@ -84,6 +85,28 @@ function createFakeRedis() {
       if (!alive(key)) return null;
       const hash = hashes.get(key);
       return hash ? { ...hash } : null;
+    },
+    async set(key, value, opts = {}) {
+      keys.push(key);
+      if (opts.nx && alive(key) && (strings.has(key) || sets.has(key))) return null;
+      strings.set(key, value);
+      if (opts.ex) expiry.set(key, now + opts.ex * 1000);
+      return "OK";
+    },
+    async sadd(key, member) {
+      const set = sets.get(key) || new Set();
+      set.add(member);
+      sets.set(key, set);
+      return 1;
+    },
+    async smembers(key) {
+      return [...(sets.get(key) || [])];
+    },
+    async sismember(key, member) {
+      return (sets.get(key) || new Set()).has(member) ? 1 : 0;
+    },
+    async scard(key) {
+      return (sets.get(key) || new Set()).size;
     },
     async hincrby(key, field, by) {
       keys.push(key);
@@ -464,6 +487,62 @@ describe("collect and dashboard handlers", () => {
     assert.match(response.headers.get("access-control-allow-methods"), /POST/);
   });
 
+  it("counts a lesson funnel once per in-memory visit", async () => {
+    const store = createMemoryStore();
+    const session = "ab".repeat(8);
+    const other = "cd".repeat(8);
+    const path = "/lessons/01-understanding-code-and-output/";
+    const send = (event, extra = {}, id = session) =>
+      handleCollect(
+        collectRequest(path, {}, JSON.stringify({ path, event, session: id, ...extra, code: "console.log(1)", answers: [1, 2] })),
+        { store },
+      );
+    assert.equal((await send("page_view")).status, 204);
+    assert.equal((await send("page_view")).status, 204);
+    assert.equal((await send("section_view", { section: "practice" })).status, 204);
+    assert.equal((await send("section_view", { section: "practice" })).status, 204);
+    assert.equal((await send("practice_step_open", { step: 1 })).status, 204);
+    assert.equal((await send("practice_step_open", { step: 1 })).status, 204);
+    assert.equal((await send("practice_step_pass", { step: 1 })).status, 204);
+    assert.equal((await send("practice_step_pass", { step: 2 })).status, 204);
+    assert.equal((await send("practice_complete")).status, 204);
+    assert.equal((await send("exam_start")).status, 204);
+    assert.equal((await send("exam_complete", { correct: 16, total: 20 })).status, 204);
+    assert.equal((await send("exam_complete", { correct: 1, total: 20 })).status, 204);
+    assert.equal((await send("lesson_complete")).status, 204);
+    assert.equal((await send("page_view", {}, other)).status, 204);
+    assert.equal((await send("practice_step_open", { step: 1 }, other)).status, 204);
+
+    const stats = await store.readStats(new Date("2026-12-07T12:00:00.000Z"));
+    const lesson = stats.lessons.find((item) => item.path === path);
+    assert.equal(lesson.open, 2);
+    assert.equal(lesson.practice, 1);
+    assert.equal(lesson.practiceDone, 1);
+    assert.equal(lesson.examStart, 1);
+    assert.equal(lesson.examDone, 1);
+    assert.equal(lesson.lessonDone, 1);
+    assert.equal(lesson.examCorrect, 16);
+    assert.equal(lesson.steps[0].open, 2);
+    assert.equal(lesson.steps[0].pass, 1);
+    assert.equal(lesson.steps[1].pass, 1);
+    assert.equal(stats.total, 3);
+    const html = renderDashboard(stats);
+    assert.match(html, /打开课程/);
+    assert.match(html, /进入练习/);
+    assert.match(html, /完成练习/);
+    assert.match(html, /开始考试/);
+    assert.match(html, /完成考试/);
+    assert.match(html, /完成课程/);
+    assert.match(html, /步骤 1/);
+    assert.match(html, /平均答对 16 \/ 20/);
+    assert.equal(html.includes(session), false);
+    assert.equal(html.includes("console.log"), false);
+    assert.equal(JSON.stringify(stats).includes(session), false);
+    assert.equal((await send("exam_complete", { correct: 3, total: 2 })).status, 204);
+    const again = await store.readStats(new Date("2026-12-07T12:00:00.000Z"));
+    assert.equal(again.lessons.find((item) => item.path === path).examDone, 1);
+  });
+
   it("selects Upstash credentials and falls back to the legacy KV names", () => {
     assert.equal(redisCredentials({}), null);
     assert.equal(redisCredentials({ UPSTASH_REDIS_REST_URL: " https://example.upstash.io " }), null);
@@ -502,12 +581,19 @@ describe("public pages", () => {
       assert.equal(html.includes("indexedDB"), false, file);
     }
     const script = await readFile(join(root, "assets/pageview.js"), "utf8");
-    assert.ok(script.length < 2500);
+    assert.ok(script.length < 6000);
     assert.match(script, /var COLLECT_ENDPOINT = "";/);
     assert.match(script, /if \(!text\) return "";/);
-    assert.match(script, /JSON\.stringify\(\{\s*path:\s*path\s*\}\)/);
+    assert.match(script, /event: detail\.event/);
     assert.match(script, /credentials:\s*"omit"/);
+    assert.match(script, /window\.ijslTrack = track/);
     assert.doesNotMatch(script, /localStorage|sessionStorage|indexedDB|document\.cookie|goatcounter|dashboard/i);
+    const lessonOne = await readFile(join(root, "lessons/01-understanding-code-and-output/index.html"), "utf8");
+    const lessonTwo = await readFile(join(root, "lessons/02-variables-and-primitive-data-types/index.html"), "utf8");
+    assert.match(lessonOne, /practice_step_pass/);
+    assert.match(lessonTwo, /exam_complete/);
+    assert.equal(lessonOne.includes("localStorage"), false);
+    assert.equal(lessonTwo.includes("sessionStorage"), false);
   });
 
   it("does not mention the retired counter host anywhere in the source", async () => {
