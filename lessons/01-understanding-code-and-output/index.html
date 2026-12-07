@@ -757,6 +757,9 @@
     let activeStepIdx = 0;
     const passedSteps = [false, false, false, false];
     const savedStepDrafts = practiceTasks.map(t => t.initialCode);
+    // The editor textarea starts empty. Copying it into the draft on the first
+    // call would replace Step 1's starter with a blank before the student sees it.
+    let practiceEditorReady = false;
 
     function updateEditorLineNumbers() {
       const textarea = document.getElementById('practice-code-input');
@@ -792,7 +795,7 @@
 
     function switchPracticeStep(idx) {
       const inputEl = document.getElementById('practice-code-input');
-      if (inputEl) {
+      if (inputEl && practiceEditorReady) {
         savedStepDrafts[activeStepIdx] = inputEl.value;
       }
       activeStepIdx = idx;
@@ -802,6 +805,7 @@
       document.getElementById('practice-step-title').textContent = task.title;
       document.getElementById('practice-step-guide').innerHTML = task.stepsHtml.join('');
       inputEl.value = savedStepDrafts[idx];
+      practiceEditorReady = true;
       updateEditorLineNumbers();
 
       // Reset reference answer button to "Unlit Blue"
