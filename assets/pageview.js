@@ -1,10 +1,9 @@
 /* Anonymous lesson events. Visitors see nothing.
-   On GitHub Pages, set COLLECT_ENDPOINT to the Vercel collect URL:
-   https://<project>.vercel.app/api/collect
-   An empty string uses same-origin /api/collect on localhost and *.vercel.app.
+   COLLECT_ENDPOINT is sent only from GitHub Pages and localhost.
+   This app on *.vercel.app uses same-origin /api/collect.
    The session id lives only in this page's memory. A refresh starts a new visit. */
 (function () {
-  var COLLECT_ENDPOINT = "";
+  var COLLECT_ENDPOINT = "https://interactive-js-lessons.vercel.app/api/collect";
   var session = newSession();
   var sent = {};
   var practiceDone = false;
@@ -36,16 +35,17 @@
   }
 
   function endpoint() {
-    var configured = allowed(COLLECT_ENDPOINT);
-    if (configured) return configured;
     var host = location.hostname;
-    var same =
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      host.slice(-11) === ".vercel.app";
-    if (!same) return "";
-    return allowed(location.origin + "/api/collect");
+    var local = host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
+    var pages = host === "checoliu.github.io" || (host.length > 10 && host.slice(-10) === ".github.io");
+    if (pages || local) {
+      var configured = allowed(COLLECT_ENDPOINT);
+      if (configured) return configured;
+    }
+    if (local || (host.length > 11 && host.slice(-11) === ".vercel.app")) {
+      return allowed(location.origin + "/api/collect");
+    }
+    return "";
   }
 
   function post(detail) {

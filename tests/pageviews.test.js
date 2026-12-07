@@ -630,7 +630,9 @@ describe("public pages", () => {
     }
     const script = await readFile(join(root, "assets/pageview.js"), "utf8");
     assert.ok(script.length < 6000);
-    assert.match(script, /var COLLECT_ENDPOINT = "";/);
+    assert.match(script, /var COLLECT_ENDPOINT = "https:\/\/interactive-js-lessons\.vercel\.app\/api\/collect";/);
+    assert.match(script, /github\.io/);
+    assert.match(script, /localhost/);
     assert.match(script, /if \(!text\) return "";/);
     assert.match(script, /event: detail\.event/);
     assert.match(script, /credentials:\s*"omit"/);
