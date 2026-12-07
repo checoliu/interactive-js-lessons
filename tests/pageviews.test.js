@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { clearSessionCookie, createSession, passwordsMatch, sessionCookie, verifySession } from "../lib/auth.js";
 import { renderDashboard, renderLogin } from "../lib/dashboard-page.js";
 import { handleCollect, handleCollectOptions, handleDashboard, plainNotFound } from "../lib/handlers.js";
@@ -625,10 +626,16 @@ describe("public pages", () => {
       assert.equal(html.includes("/dashboard"), false, file);
       assert.equal(html.toLowerCase().includes("goatcounter"), false, file);
       assert.equal(html.includes("gc.zgo.at"), false, file);
-      assert.equal(html.includes("localStorage"), false, file);
       assert.equal(html.includes("sessionStorage"), false, file);
       assert.equal(html.includes("indexedDB"), false, file);
       assert.equal(/document\.cookie|openDatabase|cookieStore/i.test(html), false, file);
+      if (file.startsWith("lessons/03-")) {
+        assert.match(html, /ijsl_lesson3_notebook_v1/);
+        assert.match(html, /hostname === "checoliu\.github\.io"/);
+        assert.equal(html.includes("mentor_lesson3"), false, file);
+      } else {
+        assert.equal(html.includes("localStorage"), false, file);
+      }
     }
     const script = await readFile(join(root, "assets/pageview.js"), "utf8");
     assert.ok(script.length < 6000);
@@ -668,12 +675,16 @@ describe("public pages", () => {
       join(root, "lessons/03-conditional-statements-and-logical-decisions/index.html"),
       "utf8",
     );
-    assert.equal(
-      /localStorage|sessionStorage|indexedDB|document\.cookie|openDatabase|cookieStore|safeStorage|mentor_lesson3|getItem\s*\(|setItem\s*\(/i.test(
-        html,
-      ),
-      false,
-    );
+    assert.equal(/sessionStorage|indexedDB|document\.cookie|openDatabase|cookieStore|safeStorage|mentor_lesson3/i.test(html), false);
+    assert.equal((html.match(/localStorage/g) || []).length, 2);
+    const loadFn = html.slice(html.indexOf("function loadSavedNotebook"), html.indexOf("function saveNotebook"));
+    const saveFn = html.slice(html.indexOf("function saveNotebook"), html.indexOf("/* end-notebook-store */"));
+    assert.ok(loadFn.indexOf("if (!persistNotebookEnabled()) return;") < loadFn.indexOf("localStorage.getItem"));
+    assert.ok(saveFn.indexOf("if (!persistNotebookEnabled()) return;") < saveFn.indexOf("localStorage.setItem"));
+    assert.match(html, /NOTEBOOK_STORAGE_KEY = "ijsl_lesson3_notebook_v1"/);
+    assert.match(html, /Saved in this browser only/);
+    assert.match(html, /A refresh clears it/);
+    assert.doesNotMatch(html, /cloud sync|sign in|create an account/i);
     assert.match(html, /let practiceEditorReady = false/);
     assert.match(html, /if \(ed && practiceEditorReady\) state\.drafts\[state\.stepIdx\] = ed\.value/);
     assert.match(html, /drafts: practiceSteps\.map\(s => s\.init\)/);
@@ -717,9 +728,104 @@ describe("public pages", () => {
     const home = await readFile(join(root, "index.html"), "utf8");
     assert.match(home, /lessons\/03-conditional-statements-and-logical-decisions\//);
     assert.match(home, /assets\/og-lesson-3\.png/);
+    assert.match(home, /saved in this browser only/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/03-conditional-statements-and-logical-decisions\//);
     assert.match(readme, /https:\/\/github\.com\/checoliu\/interactive-js-lessons\/issues/);
+    assert.match(readme, /saved in that browser only/);
+    assert.match(readme, /localhost, 127\.0\.0\.1/);
+    assert.doesNotMatch(readme, /Lessons do not use localStorage/);
+
+    const store = html.slice(html.indexOf("/* notebook-store */"), html.indexOf("/* end-notebook-store */"));
+    const quiz = [{ id: 1, tag: "= vs ===", q: "Check score", opts: ["A", "B", "C"], ans: 2, exp: "Use ===." }];
+    const preview = runNotebookStore(store, { hostname: "localhost" });
+    preview.state.mistakes = [{ uid: "L3_1", done: false }];
+    preview.retryMap.L3_1 = 0;
+    preview.saveNotebook();
+    preview.loadSavedNotebook();
+    assert.deepEqual(preview.storage.writes, []);
+    assert.deepEqual(preview.storage.reads, []);
+    assert.deepEqual(preview.state.drafts, ["let score = 65;"]);
+    assert.deepEqual(preview.state.answers, {});
+
+    for (const hostname of ["127.0.0.1", "", "checoliu.github.io.evil.com", "www.checoliu.github.io", "other.github.io"]) {
+      const blocked = runNotebookStore(store, { hostname });
+      assert.equal(blocked.notebookPersistsHere(hostname), false);
+      blocked.saveNotebook();
+      blocked.loadSavedNotebook();
+      assert.deepEqual(blocked.storage.writes, []);
+    }
+
+    const published = runNotebookStore(store, { hostname: "checoliu.github.io", quiz });
+    assert.equal(published.notebookPersistsHere("checoliu.github.io"), true);
+    published.loadSavedNotebook();
+    assert.deepEqual(published.state.mistakes, []);
+    assert.deepEqual(published.storage.writes, []);
+    published.state.mistakes = [{
+      uid: "L3_1",
+      lesson: "Lesson 3 · Q1",
+      tag: quiz[0].tag,
+      q: quiz[0].q,
+      opts: quiz[0].opts,
+      ans: quiz[0].ans,
+      exp: quiz[0].exp,
+      done: false,
+    }];
+    published.retryMap.L3_1 = 0;
+    published.state.drafts = ["changed draft"];
+    published.state.answers = { 1: 0 };
+    published.state.passed = [true, false, false, false];
+    published.saveNotebook();
+    assert.deepEqual(Object.keys(published.storage.data), ["ijsl_lesson3_notebook_v1"]);
+    const saved = JSON.parse(published.storage.data.ijsl_lesson3_notebook_v1);
+    assert.deepEqual(saved, { items: [{ uid: "L3_1", done: false, retry: 0 }] });
+    assert.equal(JSON.stringify(saved).includes("changed draft"), false);
+    assert.equal(JSON.stringify(saved).includes("Lesson 2"), false);
+
+    published.state.mistakes = [];
+    published.retryMap = {};
+    published.state.drafts = ["let score = 65;"];
+    published.state.answers = {};
+    published.state.passed = [false, false, false, false];
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes.length, 1);
+    assert.equal(published.state.mistakes[0].q, "Check score");
+    assert.equal(published.state.mistakes[0].done, false);
+    assert.equal(published.retryMap.L3_1, 0);
+    assert.deepEqual(published.state.answers, {});
+    assert.deepEqual(published.state.drafts, ["let score = 65;"]);
+    assert.deepEqual(published.state.passed, [false, false, false, false]);
+
+    published.state.mistakes[0].done = true;
+    published.saveNotebook();
+    published.state.mistakes = [];
+    delete published.retryMap.L3_1;
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes[0].done, true);
+    assert.equal(published.retryMap.L3_1, 0);
+
+    const poisoned = runNotebookStore(store, {
+      hostname: "checoliu.github.io",
+      quiz,
+      raw: JSON.stringify({
+        items: [
+          { uid: "L2_3", done: false, q: "personal miss" },
+          { uid: "L3_1", done: false, q: "tampered question", retry: 0 },
+          { uid: "L3_99", done: false },
+        ],
+      }),
+    });
+    poisoned.loadSavedNotebook();
+    assert.equal(poisoned.state.mistakes.length, 1);
+    assert.equal(poisoned.state.mistakes[0].uid, "L3_1");
+    assert.equal(poisoned.state.mistakes[0].q, "Check score");
+    assert.equal(JSON.stringify(poisoned.state.mistakes).includes("personal miss"), false);
+
+    for (const raw of [null, "", "not-json", "[]", "{}", "{\"mistakes\":[]}", "{\"items\":{}}"]) {
+      const invalid = runNotebookStore(store, { hostname: "checoliu.github.io", quiz, raw });
+      invalid.loadSavedNotebook();
+      assert.deepEqual(invalid.state.mistakes, [], raw === null ? "missing" : String(raw));
+    }
     const png = await readFile(join(root, "assets/og-lesson-3.png"));
     assert.equal(png.readUInt32BE(16), 1200);
     assert.equal(png.readUInt32BE(20), 630);
@@ -754,7 +860,10 @@ describe("dev server", () => {
       const lessonThreeHtml = await lessonThree.text();
       assert.match(lessonThreeHtml, /\.\.\/\.\.\/assets\/pageview\.js/);
       assert.match(lessonThreeHtml, /let score = 65;/);
-      assert.equal(lessonThreeHtml.includes("localStorage"), false);
+      assert.match(lessonThreeHtml, /hostname === "checoliu\.github\.io"/);
+      assert.match(lessonThreeHtml, /ijsl_lesson3_notebook_v1/);
+      assert.equal(lessonThreeHtml.includes("sessionStorage"), false);
+      assert.equal(lessonThreeHtml.includes("mentor_lesson3"), false);
 
       const hidden = await fetch(`${server.url}/lib/handlers.js`);
       assert.equal(hidden.status, 404);
@@ -806,6 +915,37 @@ describe("dev server", () => {
     }
   });
 });
+
+function runNotebookStore(code, { hostname, quiz = [], raw = null } = {}) {
+  const storage = { reads: [], writes: [], data: {} };
+  if (raw != null) storage.data.ijsl_lesson3_notebook_v1 = raw;
+  const context = {
+    location: { hostname },
+    localStorage: {
+      getItem(key) {
+        storage.reads.push(key);
+        return Object.prototype.hasOwnProperty.call(storage.data, key) ? storage.data[key] : null;
+      },
+      setItem(key, value) {
+        storage.writes.push(key);
+        storage.data[key] = value;
+      },
+    },
+    document: { getElementById() { return { textContent: "" }; } },
+    state: { mistakes: [], drafts: ["let score = 65;"], answers: {}, passed: [false, false, false, false] },
+    retryMap: {},
+    quizData: quiz,
+  };
+  context.storage = storage;
+  vm.createContext(context);
+  vm.runInContext(`${code}
+this.notebookPersistsHere = notebookPersistsHere;
+this.loadSavedNotebook = loadSavedNotebook;
+this.saveNotebook = saveNotebook;
+`, context);
+  context.storage = storage;
+  return context;
+}
 
 async function listTextFiles(dir) {
   const found = [];

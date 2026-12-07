@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions</title>
-  <meta name="description" content="Lesson 3: Conditional Statements &amp; Logical Decisions — lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser. No install." />
+  <meta name="description" content="Lesson 3: Conditional Statements &amp; Logical Decisions — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
   <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/03-conditional-statements-and-logical-decisions/" />
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Interactive JS Lessons" />
   <meta property="og:title" content="Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions" />
-  <meta property="og:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser — no install." />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
   <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/03-conditional-statements-and-logical-decisions/" />
   <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-3.png" />
   <meta property="og:image:width" content="1200" />
@@ -19,7 +19,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Interactive JS Lessons · Lesson 3: Conditional Statements &amp; Logical Decisions" />
-  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and an in-memory Mistake Notebook. Open in your browser — no install." />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on conditional statements and logical decisions: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
   <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-3.png" />
   <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 3 — Conditional Statements &amp; Logical Decisions" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -178,7 +178,7 @@
           <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 2 Review</h2>
           <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold whitespace-nowrap shrink-0">Course review</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook. The notebook starts empty and only lists questions you miss on this visit's exam. These review questions are not counted in To Master.</p>
+        <p id="notebook-copy-lecture" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook. These review questions are not counted in To Master. This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it.</p>
         <button type="button" onclick="openReview()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all">Open Lesson 2 Review</button>
       </div>
 
@@ -299,7 +299,7 @@
     </div>
 
     <div class="card p-3.5 bg-indigo-50/70 border-indigo-100 space-y-2">
-      <p class="text-xs text-indigo-950 leading-relaxed">This notebook starts empty and only lists exam questions you miss on this visit. Lesson 2 Review is separate course material and is not counted in To Master.</p>
+      <p id="notebook-copy-banner" class="text-xs text-indigo-950 leading-relaxed">This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it. Lesson 2 Review is separate course material and is not counted in To Master.</p>
       <button type="button" onclick="openReview()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap">Open Lesson 2 Review</button>
     </div>
 
@@ -391,8 +391,112 @@
   </aside>
 
   <script>
-    // Session memory only. A refresh starts clean: starter practice code comes
-    // back; drafts, exam answers, and Mistake Notebook entries do not.
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    const NOTEBOOK_STORAGE_KEY = "ijsl_lesson3_notebook_v1";
+
+    function notebookPersistsHere(hostname) {
+      return hostname === "checoliu.github.io";
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retryMap) {
+      return {
+        items: mistakes.map(m => {
+          const item = { uid: m.uid, done: m.done === true };
+          if (Number.isInteger(retryMap[m.uid])) item.retry = retryMap[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== "string" || !raw) return null;
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      const mistakes = [];
+      const retries = {};
+      const seen = {};
+      data.items.forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const match = typeof item.uid === "string" && /^L3_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        const id = Number(match[1]);
+        const q = questions.find(question => question.id === id);
+        if (!q) return;
+        const uid = "L3_" + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid,
+          lesson: "Lesson 3 · Q" + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          done: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes, retries };
+    }
+
+    function notebookStatusCopy(persisted) {
+      if (persisted) {
+        return "Saved in this browser only. Another device, another browser, a private window, or clearing site data starts empty. This list is only exam questions you miss here. Lesson 2 Review is separate and is not counted in To Master.";
+      }
+      return "This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it. Lesson 2 Review is separate course material and is not counted in To Master.";
+    }
+
+    function applyNotebookCopy() {
+      const persisted = persistNotebookEnabled();
+      const status = notebookStatusCopy(persisted);
+      const lecture = document.getElementById("notebook-copy-lecture");
+      const banner = document.getElementById("notebook-copy-banner");
+      if (lecture) {
+        lecture.textContent = persisted
+          ? "Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook, and these questions are not counted in To Master. Your notebook is saved in this browser only. Another device, another browser, a private window, or clearing site data starts empty."
+          : "Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook, and these questions are not counted in To Master. The notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it.";
+      }
+      if (banner) banner.textContent = status;
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      let raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === "") return;
+      const parsed = readNotebookRecord(raw, quizData);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(uid => { retryMap[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryMap)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
     function markBtnGray(btn, label) {
       if (!btn) return;
       btn.classList.remove('pill-blue');
@@ -834,6 +938,7 @@
         const rec = { uid, lesson: `Lesson 3 · Q${id}`, tag: q.tag, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, done: false };
         if (exist === -1) state.mistakes.unshift(rec);
         else state.mistakes[exist] = rec;
+        saveNotebook();
       }
       updateQuizStats();
       renderQuiz();
@@ -878,12 +983,13 @@
 
     function toggleMistakeDone(uid) {
       const m = state.mistakes.find(x => x.uid === uid);
-      if (m) { m.done = !m.done; renderNotebook(); }
+      if (m) { m.done = !m.done; renderNotebook(); saveNotebook(); }
     }
 
     function pickRetry(uid, idx) {
       retryMap[uid] = idx;
       renderNotebook();
+      saveNotebook();
     }
 
     function renderNotebook() {
@@ -896,7 +1002,10 @@
 
       const box = document.getElementById('notebook-list-box');
       if (state.mistakes.length === 0) {
-        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500 leading-relaxed">No misses yet. Questions you miss on this visit\'s exam show up here, where you can retry them and mark them done. Lesson 2 Review is separate course material and is not listed here.</div>';
+        const emptyLead = persistNotebookEnabled()
+          ? "No misses yet. Questions you miss on the exam show up here, where you can retry them and mark them done. Lesson 2 Review is not listed here."
+          : "No misses yet. Questions you miss on this visit's exam show up here, where you can retry them and mark them done. A refresh clears them. Lesson 2 Review is not listed here.";
+        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500 leading-relaxed">' + esc(emptyLead) + '</div>';
         return;
       }
 
@@ -1080,7 +1189,10 @@
     }
 
     // ==================== 11. Page Startup ====================
+    applyNotebookCopy();
     window.addEventListener('DOMContentLoaded', () => {
+      loadSavedNotebook();
+      applyNotebookCopy();
       renderTheory();
       selectStep(0);
       updateQuizStats();
