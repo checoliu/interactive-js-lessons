@@ -172,6 +172,16 @@
         </div>
       </div>
 
+      <!-- Lesson 2 Review is course material. It is not the Mistake Notebook. -->
+      <div class="card p-3.5 space-y-2.5 border-indigo-200">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 2 Review</h2>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold whitespace-nowrap shrink-0">Course review</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook. The notebook starts empty and only lists questions you miss on this visit's exam. These review questions are not counted in To Master.</p>
+        <button type="button" onclick="openReview()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all">Open Lesson 2 Review</button>
+      </div>
+
       <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition-all">
         Got it! Enter "2. Practice" Sandbox →
       </button>
@@ -247,7 +257,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 3 Practical Exam (Shuffled Options)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">12 High-Frequency Core + 8 Foundational Concepts (Mistakes auto-sync to Notebook)</p>
+            <p class="text-xs text-slate-500 mt-0.5">12 High-Frequency Core + 8 Foundational Concepts. Missed exam questions sync to the Mistake Notebook. Lesson 2 Review is separate and is not counted there.</p>
           </div>
           <div class="text-right shrink-0">
             <div class="text-lg font-bold text-blue-600"><span id="q-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
@@ -284,11 +294,33 @@
       </button>
       <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">📕 Mistakes</h2>
       <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 text-xs font-bold whitespace-nowrap shrink-0">
-        To Master <span id="nb-remain-cnt">10</span>
+        To Master <span id="nb-remain-cnt">0</span>
       </span>
     </div>
 
+    <div class="card p-3.5 bg-indigo-50/70 border-indigo-100 space-y-2">
+      <p class="text-xs text-indigo-950 leading-relaxed">This notebook starts empty and only lists exam questions you miss on this visit. Lesson 2 Review is separate course material and is not counted in To Master.</p>
+      <button type="button" onclick="openReview()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap">Open Lesson 2 Review</button>
+    </div>
+
     <div id="notebook-list-box" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== Standalone Lesson 2 Review (course material, not mistakes) ==================== -->
+  <section id="view-review" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-28 space-y-3.5">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-sm border border-indigo-100 sticky top-2.5 z-30">
+      <button type="button" onclick="closeReview()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">Lesson 2 Review</h2>
+      <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold whitespace-nowrap shrink-0">Course review</span>
+    </div>
+
+    <div class="card p-3.5 border-indigo-100 space-y-1">
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">These 10 questions are Lesson 2 course review for every visitor. They are not your mistakes. They are not added to the Mistake Notebook, and they are not counted in To Master.</p>
+    </div>
+
+    <div id="review-list-box" class="space-y-3"></div>
   </section>
 
   <!-- ==================== Symmetric Bottom Circular Floating Action Buttons (48px x 48px) ==================== -->
@@ -297,7 +329,7 @@
     <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
     </svg>
-    <span id="fab-badge" class="absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold border-2 border-white flex items-center justify-center">10</span>
+    <span id="fab-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold border-2 border-white items-center justify-center">0</span>
   </button>
 
   <!-- Bottom-right: 48px x 48px Blue Chat Bubble FAB -->
@@ -359,8 +391,8 @@
   </aside>
 
   <script>
-    // Session memory only. A refresh starts clean: starter practice code and the
-    // preloaded review items come back; drafts, answers, and marked-done state do not.
+    // Session memory only. A refresh starts clean: starter practice code comes
+    // back; drafts, exam answers, and Mistake Notebook entries do not.
     function markBtnGray(btn, label) {
       if (!btn) return;
       btn.classList.remove('pill-blue');
@@ -565,21 +597,22 @@
       { id: 20, w: 'Foundational Concept', type: 'True/False', tag: 'Single = Inside if', q: 'In if (a = 5), the single equals sign = checks whether variable a is equal to 5.', opts: ['True', 'False'], ans: 1, exp: 'False! A single = performs assignment; equality checks must use triple equals ===.' }
     ];
 
-    // ==================== 5. Preloaded 10 Lesson 2 Review Items in Mistake Notebook ====================
-    const defaultMistakes = [
-      { uid: 'L2_3', lesson: 'Lesson 2 · Q3', tag: 'Updating let Variables', q: 'Given let count = 1;, why does writing let count = count + 1; on the next line throw an error?', opts: ['A. Variables cannot be named count', 'B. A variable name can only be declared once with let; update it using count = count + 1;', 'C. You should write const count = 2;'], ans: 1, exp: 'let creates the variable locker once; when updating its value later, omit let and write count = count + 1;.', done: false },
-      { uid: 'L2_7', lesson: 'Lesson 2 · Q7', tag: 'typeof Inspection', q: 'What prints when running: const val = "100"; console.log(typeof val);?', opts: ['A. "number"', 'B. "boolean"', 'C. "string"'], ans: 2, exp: 'Anything enclosed in quotes is treated as a plain-text "string", even if it contains digits.', done: false },
-      { uid: 'L2_9', lesson: 'Lesson 2 · Q9', tag: 'Assignment Direction', q: 'In the statement let y = x;, what does the single equals sign = do?', opts: ['A. Copies the value from right-hand variable x into the new left-hand variable y', 'B. Tests if x and y are mathematically equal', 'C. Copies left-hand y into right-hand x'], ans: 0, exp: 'In programming, a single = always assigns from right to left.', done: false },
-      { uid: 'L2_10', lesson: 'Lesson 2 · Q10', tag: 'String + Number Concatenation', q: 'What prints in the terminal when running console.log("90" + 5);?', opts: ['A. 95', 'B. Error', 'C. 905'], ans: 2, exp: 'When a quoted string is added to a number with +, the number is converted to text and concatenated into 905.', done: false },
-      { uid: 'L2_11', lesson: 'Lesson 2 · Q11', tag: 'Boolean Toggle Design', q: 'When tracking whether an item is bookmarked in an app, what is the cleanest data type and initial declaration?', opts: ['A. String "no"', 'B. Unquoted boolean false declared with let', 'C. String "false"'], ans: 1, exp: 'Toggle states use unquoted booleans (true/false) and let so they can flip when the user clicks.', done: false },
-      { uid: 'L2_13', lesson: 'Lesson 2 · Q13', tag: 'Case-Sensitive Identifiers', q: 'If you declare let word = "apple"; and then run console.log(Word);, what happens?', opts: ['A. Prints apple', 'B. Throws a ReferenceError (JavaScript is strictly case-sensitive)', 'C. Prints undefined'], ans: 1, exp: 'JavaScript is case-sensitive, so word and Word are treated as two completely separate identifiers.', done: false },
-      { uid: 'L2_15', lesson: 'Lesson 2 · Q15', tag: 'const vs let Best Practice', q: 'Which guideline best describes how modern developers choose between const and let?', opts: ['A. Default to const to protect fixed values, and use let only when a variable must change', 'B. Always use let everywhere', 'C. const variables can still be reassigned'], ans: 0, exp: 'Defaulting to const prevents accidental overwrites in larger codebases.', done: false },
-      { uid: 'L2_17', lesson: 'Lesson 2 · Q17', tag: 'Quoted Numbers as Strings', q: 'In const year = "2026";, what data type is "2026"?', opts: ['A. Number', 'B. Boolean', 'C. String'], ans: 2, exp: 'Any value wrapped in quotes is always a String.', done: false },
-      { uid: 'L2_19', lesson: 'Lesson 2 · Q19', tag: 'Boolean Casing Rules', q: 'Which of the following is valid JavaScript Boolean syntax?', opts: ['A. true or false (all lowercase, no quotes)', 'B. True or False', 'C. "true" or "false"'], ans: 0, exp: 'Boolean literals in JavaScript must be all lowercase and unquoted.', done: false },
-      { uid: 'L2_20', lesson: 'Lesson 2 · Q20', tag: 'No Spaces in Identifiers', q: 'Why does let user score = 95; cause a syntax error?', opts: ['A. let cannot store numbers', 'B. Spaces are not allowed inside variable names; use camelCase like userScore', 'C. Semicolons are not allowed'], ans: 1, exp: 'Identifiers cannot contain spaces; combine words using camelCase (e.g., userScore).', done: false }
+    // ==================== 5. Lesson 2 Review (course material, not notebook state) ====================
+    const lesson2Review = [
+      { lesson: 'Lesson 2 · Q3', tag: 'Updating let Variables', q: 'Given let count = 1;, why does writing let count = count + 1; on the next line throw an error?', opts: ['A. Variables cannot be named count', 'B. A variable name can only be declared once with let; update it using count = count + 1;', 'C. You should write const count = 2;'], ans: 1, exp: 'let creates the variable locker once; when updating its value later, omit let and write count = count + 1;.' },
+      { lesson: 'Lesson 2 · Q7', tag: 'typeof Inspection', q: 'What prints when running: const val = "100"; console.log(typeof val);?', opts: ['A. "number"', 'B. "boolean"', 'C. "string"'], ans: 2, exp: 'Anything enclosed in quotes is treated as a plain-text "string", even if it contains digits.' },
+      { lesson: 'Lesson 2 · Q9', tag: 'Assignment Direction', q: 'In the statement let y = x;, what does the single equals sign = do?', opts: ['A. Copies the value from right-hand variable x into the new left-hand variable y', 'B. Tests if x and y are mathematically equal', 'C. Copies left-hand y into right-hand x'], ans: 0, exp: 'In programming, a single = always assigns from right to left.' },
+      { lesson: 'Lesson 2 · Q10', tag: 'String + Number Concatenation', q: 'What prints in the terminal when running console.log("90" + 5);?', opts: ['A. 95', 'B. Error', 'C. 905'], ans: 2, exp: 'When a quoted string is added to a number with +, the number is converted to text and concatenated into 905.' },
+      { lesson: 'Lesson 2 · Q11', tag: 'Boolean Toggle Design', q: 'When tracking whether an item is bookmarked in an app, what is the cleanest data type and initial declaration?', opts: ['A. String "no"', 'B. Unquoted boolean false declared with let', 'C. String "false"'], ans: 1, exp: 'Toggle states use unquoted booleans (true/false) and let so they can flip when the user clicks.' },
+      { lesson: 'Lesson 2 · Q13', tag: 'Case-Sensitive Identifiers', q: 'If you declare let word = "apple"; and then run console.log(Word);, what happens?', opts: ['A. Prints apple', 'B. Throws a ReferenceError (JavaScript is strictly case-sensitive)', 'C. Prints undefined'], ans: 1, exp: 'JavaScript is case-sensitive, so word and Word are treated as two completely separate identifiers.' },
+      { lesson: 'Lesson 2 · Q15', tag: 'const vs let Best Practice', q: 'Which guideline best describes how modern developers choose between const and let?', opts: ['A. Default to const to protect fixed values, and use let only when a variable must change', 'B. Always use let everywhere', 'C. const variables can still be reassigned'], ans: 0, exp: 'Defaulting to const prevents accidental overwrites in larger codebases.' },
+      { lesson: 'Lesson 2 · Q17', tag: 'Quoted Numbers as Strings', q: 'In const year = "2026";, what data type is "2026"?', opts: ['A. Number', 'B. Boolean', 'C. String'], ans: 2, exp: 'Any value wrapped in quotes is always a String.' },
+      { lesson: 'Lesson 2 · Q19', tag: 'Boolean Casing Rules', q: 'Which of the following is valid JavaScript Boolean syntax?', opts: ['A. true or false (all lowercase, no quotes)', 'B. True or False', 'C. "true" or "false"'], ans: 0, exp: 'Boolean literals in JavaScript must be all lowercase and unquoted.' },
+      { lesson: 'Lesson 2 · Q20', tag: 'No Spaces in Identifiers', q: 'Why does let user score = 95; cause a syntax error?', opts: ['A. let cannot store numbers', 'B. Spaces are not allowed inside variable names; use camelCase like userScore', 'C. Semicolons are not allowed'], ans: 1, exp: 'Identifiers cannot contain spaces; combine words using camelCase (e.g., userScore).' }
     ];
 
     // ==================== 6. In-Memory Session State ====================
+    // The Mistake Notebook starts empty. Exam misses from this visit are the only entries.
     let state = {
       stepIdx: 0,
       passed: [false, false, false, false],
@@ -587,7 +620,7 @@
       answers: {},
       onlyWrong: false,
       openCards: {},
-      mistakes: defaultMistakes.map(item => ({ ...item, opts: item.opts.slice(), done: false }))
+      mistakes: []
     };
     const retryMap = {};
     // The editor textarea starts empty. Copying it into the draft on the first
@@ -596,8 +629,9 @@
 
     // ==================== 7. Navigation & Practice Sandbox Interactions ====================
     function switchTab(t) {
-      // Automatically return to main classroom if currently viewing standalone Mistake Notebook
+      // Leave the Mistake Notebook and Lesson 2 Review when returning to a classroom tab.
       document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('view-review').classList.add('hidden');
       document.getElementById('main-classroom').classList.remove('hidden');
       document.getElementById('fab-book').classList.remove('hidden');
 
@@ -828,6 +862,7 @@
     // ==================== 9. Standalone Mistake Notebook Logic ====================
     function openMistakes() {
       document.getElementById('main-classroom').classList.add('hidden');
+      document.getElementById('view-review').classList.add('hidden');
       document.getElementById('view-mistakes').classList.remove('hidden');
       document.getElementById('fab-book').classList.add('hidden');
       renderNotebook();
@@ -857,8 +892,15 @@
       const badge = document.getElementById('fab-badge');
       badge.textContent = remain;
       badge.classList.toggle('hidden', remain === 0);
+      badge.classList.toggle('flex', remain !== 0);
 
-      document.getElementById('notebook-list-box').innerHTML = state.mistakes.map(m => {
+      const box = document.getElementById('notebook-list-box');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500 leading-relaxed">No misses yet. Questions you miss on this visit\'s exam show up here, where you can retry them and mark them done. Lesson 2 Review is separate course material and is not listed here.</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(m => {
         const rPick = retryMap[m.uid];
         const rDone = rPick !== undefined;
         const optsHtml = m.opts.map((o, i) => {
@@ -883,6 +925,47 @@
             <h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line">${esc(m.q)}</h3>
             <div class="space-y-1.5">${optsHtml}</div>
             <div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200/80 text-xs text-slate-700"><strong>💡 Explanation: </strong>${m.exp}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openReview() {
+      document.getElementById('main-classroom').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('view-review').classList.remove('hidden');
+      document.getElementById('fab-book').classList.add('hidden');
+      renderReview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeReview() {
+      document.getElementById('view-review').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReview() {
+      document.getElementById('review-list-box').innerHTML = lesson2Review.map(item => {
+        const optsHtml = item.opts.map((o, i) => {
+          const correct = i === item.ans;
+          const cls = correct
+            ? 'bg-indigo-50 border-indigo-300 text-indigo-950 font-semibold'
+            : 'bg-slate-50 border-slate-200 text-slate-600';
+          const tag = correct ? '<span class="text-indigo-700 font-bold shrink-0">Course answer</span>' : '';
+          return `<div class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ${cls}"><span>${esc(o)}</span>${tag}</div>`;
+        }).join('');
+        return `
+          <div class="card p-3.5 space-y-2.5 border-indigo-100">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">${esc(item.lesson)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">${esc(item.tag)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-indigo-700 border border-indigo-100">Course review</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line">${esc(item.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            <div class="rounded-xl p-2.5 bg-indigo-50/70 border border-indigo-100 text-xs text-slate-700"><strong>Course note: </strong>${esc(item.exp)}</div>
           </div>
         `;
       }).join('');
@@ -1003,6 +1086,7 @@
       updateQuizStats();
       renderQuiz();
       renderNotebook();
+      renderReview();
       switchTab('learn');
     });
   </script>

@@ -682,7 +682,17 @@ describe("public pages", () => {
     assert.match(html, /const isReviewed = true;/);
     assert.match(html, /const score = 85;/);
     assert.match(html, /let score = 74;/);
-    assert.equal(html.match(/uid: 'L2_/g).length, 10);
+    assert.equal(html.includes("defaultMistakes"), false);
+    assert.match(html, /mistakes:\s*\[\]/);
+    assert.doesNotMatch(html, /mistakes:\s*lesson2Review/);
+    assert.match(html, /const lesson2Review = \[/);
+    assert.equal(
+      (html.match(/lesson: 'Lesson 2 · Q(?:3|7|9|10|11|13|15|17|19|20)'/g) || []).length,
+      10,
+    );
+    assert.match(html, /id="view-review"/);
+    assert.match(html, /Course review/);
+    assert.match(html, /not counted in To Master/);
     assert.match(html, /id="view-mistakes"/);
     assert.match(html, /id="fab-book"/);
     assert.match(html, /Mark as Mastered/);
