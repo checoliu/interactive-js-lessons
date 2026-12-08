@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Interactive JS Lessons · Lesson 4: Loops &amp; Batch Repetition</title>
+  <meta name="description" content="Lesson 4: Loops &amp; Batch Repetition — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/04-loops-and-batch-repetition/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 4: Loops &amp; Batch Repetition" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on loops and batch repetition: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/04-loops-and-batch-repetition/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-4.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 4 — Loops &amp; Batch Repetition" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 4: Loops &amp; Batch Repetition" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on loops and batch repetition: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-4.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 4 — Loops &amp; Batch Repetition" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    /* Disable font ligatures globally so ===, <=, ++, !== always render as distinct separate characters */
+    code, pre, textarea, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    .card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    /* Global "Unlit Blue -> Clicked Gray" status pill convention */
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.32);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-blue:active {
+      transform: scale(0.96);
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #475569;
+      box-shadow: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .no-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-bar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="pb-28 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top 3-Segment Pill Navigation Bar -->
+  <header class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg py-1.5 pr-1.5 pl-3 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="nav-learn" type="button" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white flex items-center justify-center transition-all">
+        1. Lecture
+      </button>
+      <button id="nav-practice" type="button" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all">
+        2. Practice(<span id="top-p-cnt">0</span>/4)
+      </button>
+      <button id="nav-quiz" type="button" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all">
+        3. Exam(<span id="top-q-cnt">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Classroom View ==================== -->
+  <main id="main-classroom" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4">
+
+    <!-- ==================== TAB 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Welcome Intro Card -->
+      <div class="card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          👋 <strong class="text-slate-900">Welcome to Lesson 4!</strong> In a vocabulary flashcard app, reviewing 50 flashcards every day or calculating consecutive study streaks would be impossible if you had to copy and paste code 50 times. Today we master the engines that let computers repeat tasks automatically: <code class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100 mono text-xs font-semibold">for</code> and <code class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100 mono text-xs font-semibold">while</code> loops!
+        </p>
+      </div>
+
+      <!-- I. Four Core Loop Foundations (Beginner Essentials) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Core Loop Foundations (Beginner Essentials)</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap card to expand</span>
+        </div>
+        <div id="accordion-box" class="space-y-2.5"></div>
+      </div>
+
+      <!-- II. Line-by-Line + Token-by-Token Code Microscope (High-Contrast Bright White Card) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Token-by-Token Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugView(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">
+            🔍 Toggle Common Bug Comparison
+          </button>
+        </div>
+
+        <div class="card p-3.5 space-y-3">
+          <!-- High-Contrast Bright White Code Card -->
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="code-fname" class="ml-1.5 text-xs mono font-semibold text-slate-700">batchReview.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium">👆 Tap any line for details</span>
+            </div>
+            <div id="code-lines-box" class="p-2.5 space-y-1 mono text-xs sm:text-sm bg-white"></div>
+          </div>
+
+          <!-- Plain-English Line-by-Line Explanation -->
+          <div id="line-detail-box" class="rounded-xl bg-sky-50/80 border border-sky-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+
+          <!-- Token-by-Token Breakdown Chips -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Token-by-Token Breakdown (Tap to view role &amp; pitfalls)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens Total</span>
+            </div>
+            <div id="token-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="token-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed">
+              Tap any loop token above (such as <code class="mono text-indigo-600 font-bold">let i = 1;</code>, <code class="mono text-blue-600 font-bold">i &lt;= 5;</code>, or <code class="mono text-amber-600 font-bold">i++</code>) to inspect its purpose and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- III. Core Syntax Quick Reference (Interactive Status Pills) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap pills to unlock rules</span>
+        </div>
+        <div class="card p-3.5 space-y-3">
+          <div id="rule-pills-box" class="flex flex-wrap gap-2"></div>
+          <div id="rule-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Tap any blue syntax pill above to unlock key Lesson 4 rules one by one!
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson 2 Review is course material. It is not the Mistake Notebook. -->
+      <div class="card p-3.5 space-y-2.5 border-indigo-200">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 2 Review</h2>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold whitespace-nowrap shrink-0">Course review</span>
+        </div>
+        <p id="notebook-copy-lecture" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook. These review questions are not counted in To Master. This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it.</p>
+        <button id="btn-open-review" type="button" onclick="openReview()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Open Lesson 2 Review</button>
+      </div>
+
+      <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition-all">
+        Got it — Enter "2. Practice" Sandbox →
+      </button>
+    </section>
+
+    <!-- ==================== TAB 2: 2. Practice(0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Coding Challenges (Complete 4 Steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="step-tabs-box" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="step-badge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold whitespace-nowrap">Step 1 of 4</span>
+          <button id="btn-fill-ref" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">💡 Fill Reference Answer</button>
+        </div>
+        <h2 id="step-title" class="text-base font-bold text-slate-900"></h2>
+        <div id="step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+      </div>
+
+      <!-- Dark Terminal Code Editor (With Infinite Loop Safety Circuit Breaker) -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="ml-1.5 text-xs mono text-slate-300">loopPractice.js</span>
+          </div>
+          <button type="button" onclick="resetCurrentStep()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700 whitespace-nowrap">Reset Step</button>
+        </div>
+
+        <!-- Mobile One-Tap Quick Token Toolbar -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto no-bar">
+          <span class="text-[11px] text-slate-400 shrink-0">Quick Tokens:</span>
+          <button type="button" onclick="insertToken('for (let i = 1; i <= 5; i++) {\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-sky-300 mono text-xs border border-slate-700 shrink-0">for</button>
+          <button type="button" onclick="insertToken('let i = 1;')" class="px-2.5 py-1 rounded-full bg-slate-800 text-indigo-300 mono text-xs border border-slate-700 shrink-0">let i = 1;</button>
+          <button type="button" onclick="insertToken('i <= 5;')" class="px-2.5 py-1 rounded-full bg-slate-800 text-purple-300 mono text-xs border border-slate-700 shrink-0">i &lt;= 5;</button>
+          <button type="button" onclick="insertToken('i++')" class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-300 mono text-xs border border-slate-700 shrink-0">i++</button>
+          <button type="button" onclick="insertToken('while () {\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 text-cyan-300 mono text-xs border border-slate-700 shrink-0">while</button>
+          <button type="button" onclick="insertToken('continue;')" class="px-2.5 py-1 rounded-full bg-slate-800 text-orange-300 mono text-xs border border-slate-700 shrink-0">continue</button>
+          <button type="button" onclick="insertToken('break;')" class="px-2.5 py-1 rounded-full bg-slate-800 text-rose-300 mono text-xs border border-slate-700 shrink-0">break</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 text-emerald-300 mono text-xs border border-slate-700 shrink-0">console.log()</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="line-nums" class="mono text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea id="code-editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" oninput="onEditorInput()" placeholder="// Type your JavaScript loop code here..." class="flex-1 bg-transparent text-slate-100 mono text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGradeCode()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-md transition-all">▶ Run &amp; Auto-Grade Code</button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="mono">TERMINAL OUTPUT · (Built-in Infinite Loop Guard)</span>
+            <span id="term-status">Ready</span>
+          </div>
+          <pre id="term-out" class="mono text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed">Waiting to run code...</pre>
+        </div>
+      </div>
+
+      <div id="grade-feedback" class="hidden card p-3.5 space-y-2"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 3. Exam(0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <div class="card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 4 Practical Exam (Shuffled Options)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">12 Core High-Frequency + 8 Fundamental Concepts. Missed exam questions sync to the Mistake Notebook. Lesson 2 Review is separate and is not counted there.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="q-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="q-acc-num" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">Completed <span id="q-done-cnt">0</span> / 20</span>
+          <button id="btn-only-wrong" type="button" onclick="toggleWrongOnly(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap">📕 Show Lesson Mistakes Only (<span id="q-wrong-cnt">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="quiz-cards-box" class="space-y-3"></div>
+
+      <!-- Study Report Card -->
+      <div class="card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Lesson 4 Study Report Card (Send to Mentor)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">Automatically summarizes your practice completions, exam total and category breakdown, missed questions, Mistake Notebook status, and Step 4 practice code for easy sharing.</p>
+        </div>
+        <button id="btn-copy-report" type="button" onclick="copyLessonReport(this)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all">📋 Generate &amp; Copy Study Report Card</button>
+        <pre id="report-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 mono text-[11px] text-slate-300 whitespace-pre-wrap leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Standalone Full-Screen Mistake Notebook View ==================== -->
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-28 space-y-3.5">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-sm border border-slate-100 sticky top-2.5 z-30">
+      <button type="button" onclick="closeMistakes()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">📕 Mistakes</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-100 text-xs font-bold whitespace-nowrap shrink-0">
+        To Master <span id="nb-remain-cnt">0</span>
+      </span>
+    </div>
+
+    <div class="card p-3.5 bg-indigo-50/70 border-indigo-100 space-y-2">
+      <p id="notebook-copy-banner" class="text-xs text-indigo-950 leading-relaxed">This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it. Lesson 2 Review is separate course material and is not counted in To Master.</p>
+      <button id="btn-open-review-notebook" type="button" onclick="openReview()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap">Open Lesson 2 Review</button>
+    </div>
+
+    <div id="notebook-list-box" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== Standalone Lesson 2 Review (course material, not mistakes) ==================== -->
+  <section id="view-review" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-28 space-y-3.5">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-sm border border-indigo-100 sticky top-2.5 z-30">
+      <button id="btn-close-review" type="button" onclick="closeReview()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">Lesson 2 Review</h2>
+      <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-bold whitespace-nowrap shrink-0">Course review</span>
+    </div>
+
+    <div class="card p-3.5 border-indigo-100 space-y-1">
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">These 10 questions are Lesson 2 course review for every visitor. They are not your mistakes. They are not added to the Mistake Notebook, and they are not counted in To Master.</p>
+    </div>
+
+    <div id="review-list-box" class="space-y-3"></div>
+  </section>
+
+
+  <!-- ==================== Symmetric Bottom Circular Floating Action Buttons (48px x 48px) ==================== -->
+  <button id="fab-book" type="button" onclick="openMistakes()" aria-label="Open Mistake Notebook" class="fixed left-4 bottom-5 z-40 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+    <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[11px] font-bold border-2 border-white items-center justify-center">0</span>
+  </button>
+
+  <button id="fab-chat" type="button" onclick="openAssist()" aria-label="Open Class TA" class="fixed right-4 bottom-5 z-40 w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg flex items-center justify-center active:scale-95 transition-transform">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Class TA Slide-Up Drawer ==================== -->
+  <div id="assist-mask" onclick="closeAssist()" class="fixed inset-0 z-50 bg-slate-900/45 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="assistant-modal" class="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-2xl bg-white rounded-t-3xl shadow-2xl border-t border-slate-200 transform translate-y-full transition-transform duration-300 flex flex-col max-h-[76vh]">
+    <!-- Top Header -->
+    <div class="pt-2.5 pb-2.5 px-4 border-b border-slate-100 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-2"></div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">TA</div>
+          <h3 class="text-sm font-bold text-slate-900">Class TA · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssist()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap">Close</button>
+      </div>
+    </div>
+
+    <!-- Quick Diagnostic Pills -->
+    <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center gap-2 overflow-x-auto no-bar shrink-0">
+      <button type="button" onclick="quickAssist(this, 'check')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap">🔍 Check My Current Editor Code</button>
+      <button type="button" onclick="quickAssist(this, 'bc')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap">❓ How do break and continue differ?</button>
+    </div>
+
+    <!-- Message Stream -->
+    <div id="assist-msgs" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+      <div class="flex items-start gap-2.5">
+        <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+        <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[85%]">
+          Hi there! If you accidentally write an infinite <code class="mono text-blue-700 font-bold">for / while</code> loop, the sandbox automatically trips a safety circuit breaker and explains why. Tap a blue button above to inspect your code or upload a screenshot below.
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot Preview Bar -->
+    <div id="img-preview-bar" class="hidden px-4 py-2 bg-blue-50 border-t border-blue-100 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <img id="img-thumb" src="" alt="Preview" class="w-9 h-9 rounded-lg object-cover border border-blue-200" />
+        <span class="text-xs text-blue-800 font-medium">Screenshot attached — tap Send to ask</span>
+      </div>
+      <button type="button" onclick="clearAssistImg()" class="text-xs text-rose-600 font-semibold px-2">Remove</button>
+    </div>
+
+    <!-- Input Bar -->
+    <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+      <label class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0" title="Upload Screenshot">
+        <input type="file" accept="image/*" class="hidden" onchange="pickAssistImg(event)" />
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </label>
+      <input id="assist-input" type="text" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendAssist()" class="flex-1 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+      <button type="button" onclick="sendAssist()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0 whitespace-nowrap">Send</button>
+    </div>
+  </aside>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    const NOTEBOOK_STORAGE_KEY = "ijsl_lesson4_notebook_v1";
+
+    function notebookPersistsHere(hostname) {
+      return hostname === "checoliu.github.io";
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retryMap) {
+      return {
+        items: mistakes.map(m => {
+          const item = { uid: m.uid, done: m.done === true };
+          if (Number.isInteger(retryMap[m.uid])) item.retry = retryMap[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== "string" || !raw) return null;
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== "object" || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      const mistakes = [];
+      const retries = {};
+      const seen = {};
+      data.items.forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const match = typeof item.uid === "string" && /^L4_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        const id = Number(match[1]);
+        const q = questions.find(question => question.id === id);
+        if (!q) return;
+        const uid = "L4_" + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid,
+          lesson: "Lesson 4 · Q" + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          done: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes, retries };
+    }
+
+    function notebookStatusCopy(persisted) {
+      if (persisted) {
+        return "Saved in this browser only. Another device, another browser, a private window, or clearing site data starts empty. This list is only exam questions you miss here. Lesson 2 Review is separate and is not counted in To Master.";
+      }
+      return "This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it. Lesson 2 Review is separate course material and is not counted in To Master.";
+    }
+
+    function applyNotebookCopy() {
+      const persisted = persistNotebookEnabled();
+      const status = notebookStatusCopy(persisted);
+      const lecture = document.getElementById("notebook-copy-lecture");
+      const banner = document.getElementById("notebook-copy-banner");
+      if (lecture) {
+        lecture.textContent = persisted
+          ? "Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook, and these questions are not counted in To Master. Your notebook is saved in this browser only. Another device, another browser, a private window, or clearing site data starts empty."
+          : "Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook, and these questions are not counted in To Master. The notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it.";
+      }
+      if (banner) banner.textContent = status;
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      let raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === "") return;
+      const parsed = readNotebookRecord(raw, quizData);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(uid => { retryMap[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryMap)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function markBtnGray(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ==================== 2. Lecture Data & High-Contrast Bright White Code Microscope ====================
+    const theoryCards = [
+      {
+        id: 'c1',
+        title: '① Why Do We Need Loops? Say Goodbye to Copy-Paste',
+        html: '<p><strong>Real-World Pain Point:</strong> If a vocabulary flashcard app needs to review 30 flashcards today, would you copy and paste <code class="mono">console.log("Reviewing card #1")</code> 30 times? As soon as that changes to 100 cards, manual repetition becomes unmanageable.</p><p><strong>How a Loop Engine Works:</strong> A <code class="mono text-indigo-600 font-bold">Loop</code> works like running laps around a track—you write the action for a single lap once (the loop body), specify how many laps to run, and the computer repeats it in milliseconds using just a few lines of code.</p>'
+      },
+      {
+        id: 'c2',
+        title: '② The Three-Part Engine of a for Loop (Start, Condition, Step)',
+        html: '<p><code class="mono text-indigo-600 font-semibold">for (let i = 1; i &lt;= 5; i++) { ... }</code> uses <strong>two semicolons</strong> inside its parentheses to separate three core parts:</p><p>1. <strong>Start (Initialization):</strong> <code class="mono">let i = 1</code> declares a counter variable <code class="mono">i</code> (short for index) starting at lap 1.</p><p>2. <strong>Condition (Keep-Going Check):</strong> <code class="mono">i &lt;= 5</code> checks before every lap: is <code class="mono">i</code> still less than or equal to 5? If true, run the lap; if false, exit the loop immediately.</p><p>3. <strong>Step (Post-Lap Update):</strong> <code class="mono">i++</code> automatically adds 1 to <code class="mono">i</code> after every lap (shorthand for <code class="mono">i = i + 1</code>), moving the counter closer to the finish line.</p>'
+      },
+      {
+        id: 'c3',
+        title: '③ while Loops & Avoiding Infinite Loops',
+        html: '<p><strong>while Loop (Keep Going While a Condition Holds):</strong> When you do not know the exact number of iterations upfront—only "keep practicing while words reviewed is under 20"—writing <code class="mono text-indigo-600 font-semibold">while (words &lt; 20) { ... }</code> is clean and natural.</p><p><strong>Critical Pitfall — Infinite Loop:</strong> If you forget to update the counter inside the <code class="mono">while</code> braces (such as omitting <code class="mono">words = words + 5;</code>), the condition stays true forever and freezes the browser tab!</p>'
+      },
+      {
+        id: 'c4',
+        title: '④ Loop Brakes: break (Exit Immediately) vs. continue (Skip Current Iteration)',
+        html: '<p>• <code class="mono text-rose-600 font-bold">break;</code> <strong>(Emergency Brake · Exit Immediately):</strong> The moment <code class="mono">break;</code> runs, the entire loop stops completely, canceling all remaining iterations. Ideal for "daily study goal reached—stop early".</p><p>• <code class="mono text-amber-700 font-bold">continue;</code> <strong>(Hurdle Jump · Skip Current Iteration Only):</strong> When <code class="mono">continue;</code> runs, it skips the rest of the code inside the current lap and jumps straight to the next iteration (<code class="mono">i++</code>). Ideal for "skip an already-mastered flashcard and move to the next word".</p>'
+      }
+    ];
+
+    const goodCode = [
+      { n: 1, code: '<span class="text-slate-400 italic">// Batch review words #1 to #6: skip mastered #3, stop at #5 goal</span>', tip: '<strong>Line 1:</strong> Single-line comment describing our workflow: simulating a daily batch vocabulary flashcard review.' },
+      { n: 2, code: '<span class="text-indigo-600 font-semibold">for</span> <span class="text-slate-800">(</span><span class="text-indigo-600 font-semibold">let</span> <span class="text-slate-800">i =</span> <span class="text-amber-600 font-semibold">1</span><span class="text-slate-800">; i &lt;=</span> <span class="text-amber-600 font-semibold">6</span><span class="text-slate-800">; i++) {</span>', tip: '<strong>Line 2:</strong> Three-part <code class="mono font-bold">for</code> engine: counter <code class="mono">i</code> starts at <code class="mono">1</code>, continues while <code class="mono">i &lt;= 6</code>, and increments <code class="mono">i++</code> after each round.' },
+      { n: 3, code: '  <span class="text-indigo-600 font-semibold">if</span> <span class="text-slate-800">(i ===</span> <span class="text-amber-600 font-semibold">3</span><span class="text-slate-800">) {</span>', tip: '<strong>Line 3:</strong> Checks whether the current flashcard is word #3 (assumed already mastered).' },
+      { n: 4, code: '    <span class="text-amber-700 font-semibold">continue</span><span class="text-slate-800">;</span>', tip: '<strong>Line 4:</strong> Upon hitting mastered word #3, <code class="mono text-amber-700 font-bold">continue;</code> skips the print line below and jumps straight to round #4!' },
+      { n: 5, code: '  <span class="text-slate-800">}</span>', tip: '<strong>Line 5:</strong> Closes the <code class="mono">if (i === 3)</code> block.' },
+      { n: 6, code: '  <span class="text-indigo-600 font-semibold">if</span> <span class="text-slate-800">(i ===</span> <span class="text-amber-600 font-semibold">5</span><span class="text-slate-800">) {</span>', tip: '<strong>Line 6:</strong> Checks whether we have reached word #5 (daily target quota met).' },
+      { n: 7, code: '    <span class="text-rose-600 font-semibold">break</span><span class="text-slate-800">;</span>', tip: '<strong>Line 7:</strong> Executes <code class="mono text-rose-600 font-bold">break;</code> to immediately terminate the entire <code class="mono">for</code> loop! Words #5 and #6 never run, so only 1, 2, and 4 print.' },
+      { n: 8, code: '  <span class="text-slate-800">}</span>', tip: '<strong>Line 8:</strong> Closes the <code class="mono">if (i === 5)</code> block.' },
+      { n: 9, code: '  <span class="text-slate-800">console.log(</span><span class="text-emerald-600 font-medium">"Reviewing word #"</span> <span class="text-slate-800">+ i);</span>', tip: '<strong>Line 9:</strong> Main loop body action: prints the word number being reviewed (only 1, 2, and 4 reach this line).' },
+      { n: 10, code: '<span class="text-slate-800">}</span>', tip: '<strong>Line 10:</strong> Closes the <code class="mono">for</code> loop block and jumps back to Line 2 to run <code class="mono">i++</code>.' }
+    ];
+
+    const bugCode = [
+      { n: 1, code: '<span class="text-indigo-600 font-semibold">let</span> <span class="text-slate-800">count =</span> <span class="text-amber-600 font-semibold">1</span><span class="text-slate-800">;</span>', tip: '<strong>Line 1:</strong> Counter starts at 1.' },
+      { n: 2, code: '<span class="text-indigo-600 font-semibold">while</span> <span class="text-slate-800">(count &lt;=</span> <span class="text-amber-600 font-semibold">5</span><span class="text-slate-800">) {</span>', tip: '<strong>Line 2:</strong> Loop condition checks <code class="mono">count &lt;= 5</code>.' },
+      { n: 3, code: '  <span class="text-slate-800">console.log(count);</span>', tip: '<strong>❌ Fatal Bug 1 (Infinite Loop):</strong> Forgot to add <code class="mono text-rose-700 font-bold">count++;</code> inside the braces! <code class="mono">count</code> stays 1 forever and locks up the program!' },
+      { n: 4, code: '<span class="text-slate-800">}</span>', tip: '<strong>Line 4:</strong> Closes the while loop.' },
+      { n: 5, code: '<span class="text-indigo-600 font-semibold">for</span> <span class="text-slate-800">(</span><span class="text-indigo-600 font-semibold">let</span> <span class="text-slate-800">i =</span> <span class="text-amber-600 font-semibold">1</span><span class="text-slate-800">;</span> <span class="text-rose-600 font-bold bg-rose-50 px-1 rounded">i &lt; 5</span><span class="text-slate-800">; i++) { console.log(i); }</span>', tip: '<strong>⚠️ Bug 2 (Off-by-One Boundary Trap: &lt; vs &lt;=):</strong> Starting from 1 with <code class="mono">i &lt; 5</code> only prints 1, 2, 3, 4 (4 times); to include 5, write <code class="mono text-emerald-700 font-bold">i &lt;= 5</code>!' }
+    ];
+
+    const syntaxParts = [
+      { sym: 'for', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: 'for (Counting Loop Keyword)', desc: 'The most common loop keyword when you know the exact start and end range. Requires 3 expressions separated by 2 semicolons inside parentheses.' },
+      { sym: 'let i = 1;', cls: 'bg-sky-50 text-sky-700 border-sky-200', title: 'let i = 1; (Loop Initialization)', desc: 'Runs once before the loop starts to create the counter variable i. Must use let (never const) because i changes on every iteration.' },
+      { sym: 'i <= 5;', cls: 'bg-blue-50 text-blue-700 border-blue-200', title: 'i <= 5; (Continuation Condition)', desc: 'Evaluated before every lap: enters the curly braces while true, exits immediately when false. Watch <= (inclusive) vs < (exclusive).' },
+      { sym: 'i++', cls: 'bg-amber-50 text-amber-700 border-amber-200', title: 'i++ (Increment Step)', desc: 'Shorthand for i = i + 1, advancing the counter by 1 after each iteration. Forgetting it causes an infinite loop!' },
+      { sym: 'continue', cls: 'bg-orange-50 text-orange-700 border-orange-200', title: 'continue; (Skip Current Iteration)', desc: 'Skips any remaining statements in the current lap and jumps straight to the next iteration.' },
+      { sym: 'break', cls: 'bg-rose-50 text-rose-700 border-rose-200', title: 'break; (Exit Entire Loop)', desc: 'Immediately terminates the enclosing loop and cancels all remaining iterations.' },
+      { sym: '{ }', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '{ } (Loop Body Block)', desc: 'Wraps the statements repeated on each iteration. Never place a semicolon directly after for (...), or the block will detach from the loop.' }
+    ];
+
+    const quickRules = [
+      { id: 'r1', label: 'for vs. while Selection Rule', text: '<strong>Selection Rule:</strong> Use <code class="mono text-indigo-600 font-bold">for</code> when you know the exact number of iterations (e.g., 1 to 10); use <code class="mono text-indigo-600 font-bold">while</code> when repeating until a condition changes (e.g., until points reach 100).' },
+      { id: 'r2', label: 'Loop Count Mental Formula', text: '<strong>Off-by-One Formula:</strong> Starting at <code class="mono">1</code> up to <code class="mono">N</code> with <code class="mono text-blue-700 font-bold">i &lt;= N</code> runs <strong>N times</strong>; starting at <code class="mono">0</code> up to <code class="mono">N</code> with <code class="mono text-blue-700 font-bold">i &lt; N</code> also runs <strong>N times</strong> (0 through N-1).' },
+      { id: 'r3', label: '3-Point Infinite Loop Prevention Check', text: '<strong>Safety Checklist:</strong> Every safe loop needs: ① a clear starting value; ② an exit condition that can become <code class="mono">false</code>; ③ a step update inside the body (like <code class="mono">i++</code>) moving toward that exit.' },
+      { id: 'r4', label: 'break vs. continue Comparison', text: '<strong>Key Difference:</strong> <code class="mono text-rose-600 font-bold">break</code> = turning in your exam early and leaving the room (stops the whole loop); <code class="mono text-amber-700 font-bold">continue</code> = skipping one hard question to answer the next one (skips only the current lap).' }
+    ];
+
+    let bugMode = false;
+    let selectedLine = 0;
+
+    function renderTheory() {
+      document.getElementById('accordion-box').innerHTML = theoryCards.map(c => {
+        const isOpen = !!state.openCards[c.id];
+        return `
+          <div class="card overflow-hidden">
+            <button type="button" onclick="toggleCard('${c.id}')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+              <span class="text-xs sm:text-sm font-bold text-slate-900">${c.title}</span>
+              <span id="tri-${c.id}" style="transform:${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'}" class="text-blue-600 text-xs shrink-0 transition-transform duration-200 inline-block">▼</span>
+            </button>
+            <div id="body-${c.id}" class="${isOpen ? '' : 'hidden'} px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">${c.html}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('token-chips-box').innerHTML = syntaxParts.map((p, i) => `
+        <button type="button" onclick="showTokenDetail(${i})" class="mono text-xs font-bold px-3 py-1.5 rounded-xl border active:scale-95 transition-transform ${p.cls}">${esc(p.sym)}</button>
+      `).join('');
+
+      renderRulePills();
+      renderCodeLines();
+    }
+
+    function renderRulePills() {
+      document.getElementById('rule-pills-box').innerHTML = quickRules.map((r, idx) => {
+        const clicked = !!state.clickedRules[r.id];
+        return `<button type="button" onclick="pickQuickRule(${idx})" class="${clicked ? 'pill-gray' : 'pill-blue'} rounded-full px-3 py-1.5 text-xs font-semibold">${r.label}${clicked ? ' ✓' : ''}</button>`;
+      }).join('');
+    }
+
+    function pickQuickRule(idx) {
+      const r = quickRules[idx];
+      state.clickedRules[r.id] = true;
+      renderRulePills();
+      document.getElementById('rule-detail-box').innerHTML = r.text;
+    }
+
+    function toggleCard(id) {
+      const b = document.getElementById('body-' + id);
+      const t = document.getElementById('tri-' + id);
+      const open = b.classList.contains('hidden');
+      b.classList.toggle('hidden', !open);
+      t.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+      state.openCards[id] = open;
+    }
+
+    function renderCodeLines() {
+      const arr = bugMode ? bugCode : goodCode;
+      document.getElementById('code-lines-box').innerHTML = arr.map((item, idx) => `
+        <div onclick="pickCodeLine(${idx})" class="flex items-start gap-2.5 px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors ${idx === selectedLine ? 'bg-sky-50 ring-1 ring-sky-400' : 'hover:bg-slate-50'}">
+          <span class="text-slate-400 select-none w-4 text-right shrink-0">${item.n}</span>
+          <div class="break-all leading-relaxed">${item.code}</div>
+        </div>
+      `).join('');
+      document.getElementById('line-detail-box').innerHTML = arr[selectedLine].tip;
+    }
+
+    function pickCodeLine(idx) { selectedLine = idx; renderCodeLines(); }
+
+    function toggleBugView(btn) {
+      bugMode = !bugMode;
+      selectedLine = 0;
+      document.getElementById('code-fname').textContent = bugMode ? 'loopBugs.js' : 'batchReview.js';
+      markBtnGray(btn, bugMode ? '✨ Switch Back to Clean Code' : '🔍 Toggle Common Bug Comparison');
+      renderCodeLines();
+    }
+
+    function showTokenDetail(i) {
+      const p = syntaxParts[i];
+      document.getElementById('token-detail-box').innerHTML = `<div class="font-bold text-slate-900 mb-0.5">${esc(p.title)}</div><p>${p.desc}</p>`;
+    }
+
+    // ==================== 3. 4-Step Progressive Sandbox (With Infinite Loop Guard) ====================
+    const practiceSteps = [
+      {
+        title: 'Step 1: Print Rounds 1 to 5 Using a for Loop',
+        init: '// Write a for loop that runs i from 1 to 5 (inclusive) and prints i inside the braces\nfor (let i = 1; i <= 5; i++) {\n  \n}',
+        ref: 'for (let i = 1; i <= 5; i++) {\n  console.log("Review round #" + i);\n}',
+        guide: '<p>1️⃣ Line 2 already sets up the <code class="mono text-blue-700 font-bold">for (let i = 1; i &lt;= 5; i++)</code> loop structure.</p><p>2️⃣ Inside the curly braces on Line 3, type <code class="mono text-slate-900">console.log(i);</code> or <code class="mono text-slate-900">console.log("Review round #" + i);</code> and run to output 5 lines!</p>',
+        verify: (code, logs) => {
+          if (!/\bfor\s*\(/.test(code)) return { ok: false, msg: 'Please use a for loop to complete this step!' };
+          const hasAll = [1, 2, 3, 4, 5].every(n => logs.some(l => l.includes(String(n))));
+          return (logs.length >= 5 && hasAll)
+            ? { ok: true, msg: 'Awesome! You powered up your first for loop engine and printed all 5 review rounds. Step 2 is unlocked!' }
+            : { ok: false, msg: `Printed ${logs.length} line(s) (${logs.join(', ') || 'empty'}). Make sure the loop prints all numbers from 1 to 5!` };
+        }
+      },
+      {
+        title: 'Step 2: Sum Study Minutes from 1 to 10 (Result: 55)',
+        init: 'let total = 0;\n// Write a for loop from 1 to 10 that adds each i into total (total = total + i)\n\n// After the loop ends, print total outside the braces\n',
+        ref: 'let total = 0;\nfor (let i = 1; i <= 10; i++) {\n  total = total + i;\n}\nconsole.log(total);',
+        guide: '<p>1️⃣ Write <code class="mono text-blue-700 font-bold">for (let i = 1; i &lt;= 10; i++)</code> and update <code class="mono text-slate-900">total = total + i;</code> inside the braces.</p><p>2️⃣ <strong class="text-rose-600">Placement Check:</strong> Write <code class="mono text-slate-900">console.log(total);</code> <strong>after</strong> the closing brace <code class="mono">}</code> so it prints the final sum <code class="mono text-emerald-700 font-bold">55</code> once.</p>',
+        verify: (code, logs) => {
+          if (!/\bfor\s*\(/.test(code)) return { ok: false, msg: 'Please use a for loop to sum 1 through 10 instead of hardcoding 55!' };
+          if (logs.length > 1 && logs[logs.length - 1].trim() === '55') {
+            return { ok: false, msg: 'You computed 55, but console.log(total) is inside the loop braces (printing 10 intermediate lines). Move it below } to print only the final total!' };
+          }
+          return (logs.length === 1 && logs[0].trim() === '55')
+            ? { ok: true, msg: 'Clean work! The Accumulator pattern is the foundation of tallying study minutes and scores.' }
+            : { ok: false, msg: `Current output is "${logs.join(' ')}". Sum 1 through 10 in the loop and print 55 after the loop ends.` };
+        }
+      },
+      {
+        title: 'Step 3: Accumulate Daily Words with a while Loop (+5 up to 20)',
+        init: 'let words = 0;\n// Write while (words < 20): add 5 to words each round and print words\n',
+        ref: 'let words = 0;\nwhile (words < 20) {\n  words = words + 5;\n  console.log(words);\n}',
+        guide: '<p>1️⃣ Write <code class="mono text-blue-700 font-bold">while (words &lt; 20) { ... }</code>.</p><p>2️⃣ Inside the braces, write <code class="mono text-slate-900">words = words + 5;</code> (step update to avoid an infinite loop) followed by <code class="mono text-slate-900">console.log(words);</code> to print <code class="mono text-emerald-700 font-bold">5, 10, 15, 20</code>.</p>',
+        verify: (code, logs) => {
+          if (!/\bwhile\s*\(/.test(code)) return { ok: false, msg: 'Please use a while (...) loop for this challenge!' };
+          const cleaned = logs.map(l => l.trim());
+          return (cleaned.join(',') === '5,10,15,20')
+            ? { ok: true, msg: 'Spot on! You mastered condition-driven while loops and updating counters safely!' }
+            : { ok: false, msg: `Current output is [${cleaned.join(', ')}]. Expected 5, 10, 15, 20 across four lines.` };
+        }
+      },
+      {
+        title: 'Step 4: Capstone: Batch Word Reviewer (continue + break)',
+        init: '// Iterate through flashcards #1 to #6:\n// 1. Skip already-mastered word #3 using continue\n// 2. Stop early at word #5 when daily target is reached using break\n// 3. Print each actually reviewed word number (should output 1, 2, 4)\n',
+        ref: 'for (let i = 1; i <= 6; i++) {\n  if (i === 3) {\n    continue;\n  }\n  if (i === 5) {\n    break;\n  }\n  console.log(i);\n}',
+        guide: '<p>1️⃣ Loop through words 1 to 6 with <code class="mono text-blue-700 font-bold">for (let i = 1; i &lt;= 6; i++)</code>.</p><p>2️⃣ Use <code class="mono">if (i === 3) { continue; }</code> to skip word #3, and <code class="mono">if (i === 5) { break; }</code> to exit at word #5.</p><p>3️⃣ Below both <code class="mono">if</code> blocks, print <code class="mono">console.log(i);</code> so the terminal outputs <code class="mono text-emerald-700 font-bold">1, 2, 4</code>!</p>',
+        verify: (code, logs) => {
+          if (!code.includes('continue') || !code.includes('break')) return { ok: false, msg: 'Your code must use both continue (skip #3) and break (stop at #5)!' };
+          const nums = logs.map(l => (l.match(/\d+/) || [''])[0]).filter(Boolean);
+          return (nums.join(',') === '1,2,4')
+            ? { ok: true, msg: '🎉 All 4 practice challenges cleared! You can now precisely control skipping and early loop exits — head to "3. Exam" to test your skills!' }
+            : { ok: false, msg: `Current printed numbers are [${nums.join(', ')}]. Verify your continue and break conditions check i === 3 and i === 5.` };
+        }
+      }
+    ];
+
+    // Inject safety loop guard (throws friendly INFINITE_LOOP_GUARD error after 500 iterations)
+    function injectLoopGuard(rawCode) {
+      const header = 'let __loopTicks = 0; function __tick() { if (++__loopTicks > 500) { throw new Error("INFINITE_LOOP_GUARD"); } }\n';
+      const guarded = rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, (match, kw, cond) => {
+        return `${kw} (${cond}) { __tick();`;
+      });
+      return header + guarded;
+    }
+
+    // ==================== 4. 20 Exam Questions (Shuffled Answers: 12 Core + 8 Fundamental) ====================
+    // Shuffled Answer Indices: [2, 0, 1, 1, 2, 0, 0, 1, 2, 1, 0, 2, 1, 0, 1, 0, 1, 1, 0, 1]
+    const quizData = [
+      { id: 1, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'for Three-Part Order', q: 'In for (let i = 1; i <= 5; i++), what do the three parts inside parentheses represent in order?', opts: ['A. Condition, initialization, step update', 'B. Step update, initialization, condition', 'C. Initialization (start), continuation condition, step update', 'D. Variable declaration, console output, loop exit'], ans: 2, exp: 'C is correct. A for header always follows: 1. Initialization start; 2. Continuation condition; 3. Post-iteration step update.' },
+      { id: 2, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Boundary < vs <=', q: 'How many numbers print when running: for (let i = 1; i < 5; i++) { console.log(i); }?', opts: ['A. 4 numbers (prints 1, 2, 3, 4; exits when i reaches 5 because 5 < 5 is false)', 'B. 5 numbers (prints 1, 2, 3, 4, 5)', 'C. 6 numbers (prints 0 through 5)', 'D. 1 number (prints only 1)'], ans: 0, exp: 'A is correct. Strict less-than (< 5) stops as soon as i becomes 5, executing 4 times (1, 2, 3, 4).' },
+      { id: 3, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Infinite Loop Diagnosis', q: 'Why does this while loop become an infinite loop?\nlet n = 1;\nwhile (n <= 3) {\n  console.log(n);\n}', opts: ['A. while cannot print numbers', 'B. Forgot to update n inside the braces (missing n++), so n remains 1 forever', 'C. <= should be changed to ===', 'D. n must be declared with const'], ans: 1, exp: 'B is correct. Omitting the step update (n++) prevents the loop condition from ever turning false.' },
+      { id: 4, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'break Emergency Exit', q: 'Inside a loop from 1 to 10, what happens when if (i === 4) { break; } runs at i = 4?', opts: ['A. Skips only 4 and continues printing 5 through 10', 'B. Immediately terminates the entire loop; 4 and 5–10 never execute', 'C. Throws an error because break only works in switch', 'D. Resets counter i back to 1'], ans: 1, exp: 'B is correct. break acts as an emergency brake that immediately exits the entire loop.' },
+      { id: 5, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'continue Skip Behavior', q: 'What numbers print when running this code?\nfor (let i = 1; i <= 4; i++) {\n  if (i === 2) { continue; }\n  console.log(i);\n}', opts: ['A. 1, 2, 3, 4', 'B. 1', 'C. 1, 3, 4 (skips printing on round 2 and continues with 3 and 4)', 'D. 2'], ans: 2, exp: 'C is correct. continue skips the rest of iteration 2 and advances to i = 3.' },
+      { id: 6, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'let vs const Counter', q: 'What happens if you write for (const i = 1; i <= 5; i++)?', opts: ['A. Throws a TypeError when i++ tries to reassign constant i after round 1', 'B. Prints 1 through 5 normally', 'C. Causes an infinite loop', 'D. Automatically converts const to let'], ans: 0, exp: 'A is correct. Because i++ reassigns i on every iteration, the loop counter must be declared with let.' },
+      { id: 7, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Custom Step i += 2', q: 'In for (let i = 2; i <= 8; i = i + 2), what sequence of values does i take?', opts: ['A. 2, 4, 6, 8 (steps by 2 across even numbers)', 'B. 2, 3, 4, 5, 6, 7, 8', 'C. 2, 4, 6', 'D. 0, 2, 4, 6, 8'], ans: 0, exp: 'A is correct. Step updates are not limited to +1; i = i + 2 advances by 2 each iteration.' },
+      { id: 8, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Accumulator Log Placement', q: 'When summing 1 to 5 in a loop, what happens if console.log(sum); is accidentally placed inside the loop braces?', opts: ['A. Throws a syntax error', 'B. Prints intermediate totals on every iteration (5 lines of output)', 'C. Prints only the final total 15', 'D. Prints nothing'], ans: 1, exp: 'B is correct. Statements inside the loop braces run on every iteration; place console.log(sum) after } to print only the final total.' },
+      { id: 9, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 3 Review · === vs =', q: '[Lesson 3 Review] Inside a loop, why must if (wordId === 10) use === instead of a single =?', opts: ['A. Both behave identically', 'B. Single = throws a syntax error', 'C. Single = assigns 10 to wordId; === checks strict equality', 'D. === executes faster'], ans: 2, exp: 'C is correct. Single = assigns a value; triple equals === compares value and type.' },
+      { id: 10, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 3 Review · && and !', q: '[Lesson 3 Review] In a flashcard loop, what does if (i <= 20 && !isMastered) mean?', opts: ['A. Word number > 20 or already mastered', 'B. Word number <= 20 AND (&&) not yet mastered (!isMastered)', 'C. Either condition alone is sufficient', 'D. Skip all unmastered words'], ans: 1, exp: 'B is correct. && requires both conditions to be true, and ! negates the boolean isMastered.' },
+      { id: 11, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 2 Review · Updating let', q: '[Lesson 2 Review] Inside a loop, why must you write total = total + i; instead of let total = total + i;?', opts: ['A. A variable can only be declared once with let in the same scope; repeating let throws an error', 'B. let cannot be used with addition', 'C. total must use const', 'D. Semicolons are forbidden inside loops'], ans: 0, exp: 'A is correct. Use let once to create the variable, then reassign it directly with variableName = newValue.' },
+      { id: 12, w: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Trailing Semicolon Trap', q: 'What happens if someone accidentally puts a semicolon right after the header: for (let i = 1; i <= 3; i++); { console.log(i); }?', opts: ['A. Runs the log 3 times normally', 'B. Throws a syntax error', 'C. The loop runs an empty statement 3 times, and the braced block runs only once afterward', 'D. Creates an infinite loop'], ans: 2, exp: 'C is correct. A trailing semicolon terminates the loop body immediately, detaching the following { ... } block.' },
+      { id: 13, w: 'Fundamental Concept', type: 'Multiple Choice', tag: 'Meaning of i++', q: 'In JavaScript, which statement has the exact same effect as i++?', opts: ['A. i = i * 2;', 'B. i = i + 1;', 'C. i = 1;', 'D. i = i - 1;'], ans: 1, exp: 'B is correct. i++ increments the numeric value stored in i by 1.' },
+      { id: 14, w: 'Fundamental Concept', type: 'Multiple Choice', tag: 'Countdown Loop Step', q: 'To print a 3, 2, 1 countdown starting at let i = 3 with condition i >= 1, how should the step be written?', opts: ['A. i-- (decrements by 1 each iteration)', 'B. i++', 'C. i === 1', 'D. break'], ans: 0, exp: 'A is correct. Pairing let i = 3 and i >= 1 with i-- counts down 3, 2, 1.' },
+      { id: 15, w: 'Fundamental Concept', type: 'True/False', tag: 'Initial False Condition', q: 'Given let x = 10; while (x < 5) { console.log(x); x++; }, the loop body still executes at least once before checking the condition.', opts: ['True', 'False'], ans: 1, exp: 'False! A while loop checks its condition before entering the body; since 10 < 5 is immediately false, it runs 0 times.' },
+      { id: 16, w: 'Fundamental Concept', type: 'True/False', tag: 'for vs while Equivalence', q: 'Any for loop can be rewritten as an equivalent while loop, though for is more compact when the iteration count is known.', opts: ['True', 'False'], ans: 0, exp: 'True! Both are conditional repetition constructs; choose whichever reads clearest for your use case.' },
+      { id: 17, w: 'Fundamental Concept', type: 'True/False', tag: 'Nesting if Inside Loops', q: 'Writing if / else conditional statements inside a for or while loop body is forbidden and causes a syntax conflict.', opts: ['True', 'False'], ans: 1, exp: 'False! Nesting if / else inside loops is one of the most fundamental patterns in software engineering.' },
+      { id: 18, w: 'Fundamental Concept', type: 'True/False', tag: 'Valid Scope for continue', q: 'The continue statement can be used inside a standalone if block without any surrounding loop.', opts: ['True', 'False'], ans: 1, exp: 'False! continue is only valid inside a loop (for / while); using it outside throws an Illegal continue statement error.' },
+      { id: 19, w: 'Fundamental Concept', type: 'True/False', tag: 'Batch Counting Pattern', q: 'Counting how many unmastered flashcards exist in a study deck is best solved by looping through all cards and incrementing a counter.', opts: ['True', 'False'], ans: 0, exp: 'True! Iterating over items + filtering with if + incrementing a counter is the standard aggregation pattern.' },
+      { id: 20, w: 'Fundamental Concept', type: 'True/False', tag: 'for Header Separators', q: 'Inside a for loop header, the initialization, condition, and step expressions should be separated by commas, e.g., for (let i = 1, i <= 5, i++).', opts: ['True', 'False'], ans: 1, exp: 'False! The three clauses inside for (...) must be separated by semicolons (;), not commas.' }
+    ];
+
+    // ==================== 5. Lesson 2 Review (course material, not notebook state) ====================
+    const lesson2Review = [
+      { lesson: 'Lesson 2 · Q3', tag: 'Updating let Variables', q: 'Given let count = 1;, why does writing let count = count + 1; on the next line throw an error?', opts: ['A. Variables cannot be named count', 'B. A variable name can only be declared once with let; update it using count = count + 1;', 'C. You should write const count = 2;'], ans: 1, exp: 'let creates the variable locker once; when updating its value later, omit let and write count = count + 1;.' },
+      { lesson: 'Lesson 2 · Q7', tag: 'typeof Inspection', q: 'What prints when running: const val = "100"; console.log(typeof val);?', opts: ['A. "number"', 'B. "boolean"', 'C. "string"'], ans: 2, exp: 'Anything enclosed in quotes is treated as a plain-text "string", even if it contains digits.' },
+      { lesson: 'Lesson 2 · Q9', tag: 'Assignment Direction', q: 'In the statement let y = x;, what does the single equals sign = do?', opts: ['A. Copies the value from right-hand variable x into the new left-hand variable y', 'B. Tests if x and y are mathematically equal', 'C. Copies left-hand y into right-hand x'], ans: 0, exp: 'In programming, a single = always assigns from right to left.' },
+      { lesson: 'Lesson 2 · Q10', tag: 'String + Number Concatenation', q: 'What prints in the terminal when running console.log("90" + 5);?', opts: ['A. 95', 'B. Error', 'C. 905'], ans: 2, exp: 'When a quoted string is added to a number with +, the number is converted to text and concatenated into 905.' },
+      { lesson: 'Lesson 2 · Q11', tag: 'Boolean Toggle Design', q: 'When tracking whether a flashcard is bookmarked in a study app, what is the cleanest data type and initial declaration?', opts: ['A. String "no"', 'B. Unquoted boolean false declared with let', 'C. String "false"'], ans: 1, exp: 'Toggle states use unquoted booleans (true/false) and let so they can flip when the user clicks.' },
+      { lesson: 'Lesson 2 · Q13', tag: 'Case-Sensitive Identifiers', q: 'If you declare let word = "apple"; and then run console.log(Word);, what happens?', opts: ['A. Prints apple', 'B. Throws a ReferenceError (JavaScript is strictly case-sensitive)', 'C. Prints undefined'], ans: 1, exp: 'JavaScript is case-sensitive, so word and Word are treated as two completely separate identifiers.' },
+      { lesson: 'Lesson 2 · Q15', tag: 'const vs let Best Practice', q: 'Which guideline best describes how modern developers choose between const and let?', opts: ['A. Default to const to protect fixed values, and use let only when a variable must change', 'B. Always use let everywhere', 'C. const variables can still be reassigned'], ans: 0, exp: 'Defaulting to const prevents accidental overwrites in larger codebases.' },
+      { lesson: 'Lesson 2 · Q17', tag: 'Quoted Numbers as Strings', q: 'In const year = "2026";, what data type is "2026"?', opts: ['A. Number', 'B. Boolean', 'C. String'], ans: 2, exp: 'Any value wrapped in quotes is always a String.' },
+      { lesson: 'Lesson 2 · Q19', tag: 'Boolean Casing Rules', q: 'Which of the following is valid JavaScript Boolean syntax?', opts: ['A. true or false (all lowercase, no quotes)', 'B. True or False', 'C. "true" or "false"'], ans: 0, exp: 'Boolean literals in JavaScript must be all lowercase and unquoted.' },
+      { lesson: 'Lesson 2 · Q20', tag: 'No Spaces in Identifiers', q: 'Why does let user score = 95; cause a syntax error?', opts: ['A. let cannot store numbers', 'B. Spaces are not allowed inside variable names; use camelCase like userScore', 'C. Semicolons are not allowed'], ans: 1, exp: 'Identifiers cannot contain spaces; combine words using camelCase (e.g., userScore).' }
+    ];
+
+    // ==================== 6. In-Memory Session State ====================
+    // The Mistake Notebook starts empty. Exam misses from this visit are the only entries.
+    let state = {
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(s => s.init),
+      answers: {},
+      onlyWrong: false,
+      openCards: {},
+      clickedRules: {},
+      mistakes: []
+    };
+    const retryMap = {};
+    // The button that opened Lesson 2 Review, so closing it can return keyboard focus.
+    let reviewOpener = null;
+    // The editor textarea starts empty. Copying it into the draft on the first
+    // call would replace Step 1's starter with a blank before the student sees it.
+    let practiceEditorReady = false;
+
+    // ==================== 7. Navigation & Practice Sandbox Interactions ====================
+    function switchTab(t) {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('view-review').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== t);
+        const btn = document.getElementById('nav-' + k);
+        btn.className = k === t
+          ? 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white flex items-center justify-center transition-all'
+          : 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center transition-all';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const section = t === 'learn' ? 'lecture' : t === 'practice' ? 'practice' : t === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (t === 'quiz') reportLesson({ event: 'exam_start' });
+      if (t === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+    }
+
+    function renderStepTabs() {
+      document.getElementById('step-tabs-box').innerHTML = practiceSteps.map((_, i) => {
+        const cur = i === state.stepIdx;
+        const ok = state.passed[i];
+        const cls = cur
+          ? 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20'
+          : ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-50 text-slate-600 border-slate-200';
+        return `<button type="button" onclick="selectStep(${i})" class="py-2 px-1 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap flex items-center justify-center gap-1 ${cls}"><span>Step ${i+1}</span><span>${ok ? '✅' : '⏳'}</span></button>`;
+      }).join('');
+      document.getElementById('top-p-cnt').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectStep(i) {
+      const ed = document.getElementById('code-editor');
+      if (ed && practiceEditorReady) state.drafts[state.stepIdx] = ed.value;
+      state.stepIdx = i;
+
+      const st = practiceSteps[i];
+      document.getElementById('step-badge').textContent = `Step ${i + 1} of 4`;
+      document.getElementById('step-title').textContent = st.title;
+      document.getElementById('step-guide').innerHTML = st.guide;
+      ed.value = state.drafts[i] ?? st.init;
+      practiceEditorReady = true;
+      syncLineNums();
+
+      const refBtn = document.getElementById('btn-fill-ref');
+      refBtn.className = 'pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0 whitespace-nowrap';
+      refBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('term-status').textContent = 'Ready';
+      document.getElementById('term-status').className = 'text-slate-500';
+      document.getElementById('term-out').textContent = 'Waiting to run code...';
+      document.getElementById('term-out').className = 'mono text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+      document.getElementById('grade-feedback').classList.add('hidden');
+      renderStepTabs();
+      const practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: i + 1 });
+      }
+    }
+
+    function syncLineNums() {
+      const ed = document.getElementById('code-editor');
+      const cnt = Math.max(1, ed.value.split('\n').length);
+      document.getElementById('line-nums').innerHTML = Array.from({ length: cnt }, (_, k) => k + 1).join('<br>');
+    }
+
+    function onEditorInput() {
+      if (!practiceEditorReady) return;
+      state.drafts[state.stepIdx] = document.getElementById('code-editor').value;
+      syncLineNums();
+    }
+
+    function fillRefCode(btn) {
+      const ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('code-editor').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      syncLineNums();
+      markBtnGray(btn, '✓ Reference Answer Filled');
+    }
+
+    function resetCurrentStep() {
+      const init = practiceSteps[state.stepIdx].init;
+      document.getElementById('code-editor').value = init;
+      state.drafts[state.stepIdx] = init;
+      syncLineNums();
+      document.getElementById('grade-feedback').classList.add('hidden');
+    }
+
+    function insertToken(tok) {
+      const ed = document.getElementById('code-editor');
+      const s = ed.selectionStart || 0, e = ed.selectionEnd || 0;
+      ed.value = ed.value.slice(0, s) + tok + ed.value.slice(e);
+      let pos = s + tok.length;
+      if (tok === 'for (let i = 1; i <= 5; i++) {\n  \n}') pos = s + 33;
+      else if (tok === 'while () {\n  \n}') pos = s + 7;
+      else if (tok === 'console.log()') pos = s + 12;
+      ed.focus();
+      ed.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function runAndGradeCode() {
+      const idx = state.stepIdx;
+      const code = document.getElementById('code-editor').value;
+      state.drafts[idx] = code;
+
+      const outEl = document.getElementById('term-out');
+      const stEl = document.getElementById('term-status');
+      const fbEl = document.getElementById('grade-feedback');
+      const logs = [];
+
+      try {
+        const safeCode = injectLoopGuard(code);
+        const runner = new Function('console', safeCode);
+        runner({ log: (...a) => logs.push(a.map(v => typeof v === 'object' ? JSON.stringify(v) : String(v)).join(' ')) });
+
+        stEl.textContent = 'Success';
+        stEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'mono text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+        outEl.textContent = logs.length ? logs.join('\n') : '(Ran successfully with no printed output)';
+
+        const res = practiceSteps[idx].verify(code, logs);
+        fbEl.classList.remove('hidden');
+        if (res.ok) {
+          state.passed[idx] = true;
+          renderStepTabs();
+          reportLesson({ event: 'practice_step_pass', step: idx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+          fbEl.className = 'card p-3.5 border-emerald-200 bg-emerald-50/70 space-y-2';
+          fbEl.innerHTML = `<div class="text-emerald-800 font-bold text-sm">🎉 Mentor Grade: Passed!</div><p class="text-xs sm:text-sm text-emerald-900">${res.msg}</p>` +
+            (idx < 3 ? `<button type="button" onclick="selectStep(${idx+1})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Go to Step ${idx+2} →</button>`
+                     : `<button type="button" onclick="switchTab('quiz')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">Go to "3. Exam" →</button>`);
+        } else {
+          fbEl.className = 'card p-3.5 border-amber-200 bg-amber-50/70 space-y-1';
+          fbEl.innerHTML = `<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div><p class="text-xs sm:text-sm text-amber-900">${res.msg}</p>`;
+        }
+      } catch (err) {
+        stEl.textContent = 'Intercepted';
+        stEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'mono text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[32px] leading-relaxed';
+
+        let tip = `Error message: ${err.message}. Check that parentheses (), semicolons ;, and curly braces {} are properly paired.`;
+        if (String(err.message).includes('INFINITE_LOOP_GUARD')) {
+          outEl.textContent = '🛑 Infinite Loop Circuit Breaker Triggered (Automatically halted loop after > 500 iterations)';
+          tip = 'Detected [Infinite Loop]! Most commonly, you forgot to update your counter inside the while or for braces (e.g., i++ or words = words + 5), so the exit condition never became false. Add the step update and run again!';
+        } else {
+          outEl.textContent = '❌ Error: ' + err.message;
+          if (/[“”‘’（）；，]/.test(code)) tip = 'Detected [Full-Width / Curly Punctuation] (such as “” or ；). Replace them with standard ASCII symbols and run again!';
+          else if (String(err.message).includes('Assignment to constant variable')) tip = 'Loop counter i must be declared with let (never const), because i++ modifies its value on every iteration!';
+        }
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'card p-3.5 border-rose-200 bg-rose-50/70 space-y-1';
+        fbEl.innerHTML = `<div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div><p class="text-xs sm:text-sm text-rose-900">${tip}</p>`;
+      }
+    }
+
+    // ==================== 8. 20-Question Exam & Mistake Notebook Sync ====================
+    function toggleWrongOnly(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      markBtnGray(btn);
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const list = state.onlyWrong ? quizData.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans) : quizData;
+      const box = document.getElementById('quiz-cards-box');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500">No missed questions in this lesson so far — tap the filter button above to view all 20 questions.</div>';
+        return;
+      }
+      box.innerHTML = list.map(q => {
+        const picked = state.answers[q.id];
+        const done = picked !== undefined;
+        const right = picked === q.ans;
+        const wCls = q.w === 'Core High-Frequency' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+        const optsHtml = q.opts.map((o, i) => {
+          let c = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center justify-between gap-2 ';
+          let tag = '';
+          if (!done) c += 'bg-slate-50 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700';
+          else if (i === q.ans) { c += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (i === picked) { c += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Selected</span>'; }
+          else c += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return `<button type="button" onclick="answerQuiz(${q.id}, ${i})" ${done ? 'disabled' : ''} class="${c}"><span>${esc(o)}</span>${tag}</button>`;
+        }).join('');
+
+        return `
+          <div class="card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q${q.id} · ${q.type}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${wCls}">${q.w}</span>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0">${q.tag}</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line">${esc(q.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            ${done ? `<div class="rounded-xl p-3 text-xs leading-relaxed ${right ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200' : 'bg-rose-50/80 text-rose-900 border border-rose-200'}"><strong>${right ? '✅ Explanation: ' : '💡 Mistake Review (Synced to Bottom-Left Notebook): '}</strong>${esc(q.exp)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(id, idx) {
+      if (state.answers[id] !== undefined) return;
+      state.answers[id] = idx;
+      const q = quizData.find(item => item.id === id);
+      if (q && idx !== q.ans) {
+        const uid = 'L4_' + id;
+        const exist = state.mistakes.findIndex(m => m.uid === uid);
+        const rec = { uid, lesson: `Lesson 4 · Q${id}`, tag: q.tag, q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, done: false };
+        if (exist === -1) state.mistakes.unshift(rec);
+        else state.mistakes[exist] = rec;
+        saveNotebook();
+      }
+      updateQuizStats();
+      renderQuiz();
+      renderNotebook();
+    }
+
+    function updateQuizStats() {
+      const keys = Object.keys(state.answers);
+      let right = 0, wrong = 0;
+      quizData.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-q-cnt').textContent = keys.length;
+      document.getElementById('q-done-cnt').textContent = keys.length;
+      document.getElementById('q-score-num').textContent = right;
+      document.getElementById('q-wrong-cnt').textContent = wrong;
+      document.getElementById('q-acc-num').textContent = (keys.length ? Math.round((right / keys.length) * 100) : 0) + '%';
+      if (keys.length === quizData.length && quizData.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: quizData.length });
+      }
+    }
+
+    // ==================== 9. Standalone Mistake Notebook Logic ====================
+    function openMistakes() {
+      document.getElementById('main-classroom').classList.add('hidden');
+      document.getElementById('view-review').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      document.getElementById('fab-book').classList.add('hidden');
+      renderNotebook();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMistakes() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMistakeDone(uid) {
+      const m = state.mistakes.find(x => x.uid === uid);
+      if (m) { m.done = !m.done; renderNotebook(); saveNotebook(); }
+    }
+
+    function pickRetry(uid, idx) {
+      retryMap[uid] = idx;
+      renderNotebook();
+      saveNotebook();
+    }
+
+    function renderNotebook() {
+      const remain = state.mistakes.filter(m => !m.done).length;
+      document.getElementById('nb-remain-cnt').textContent = remain;
+      const badge = document.getElementById('fab-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+      badge.classList.toggle('flex', remain !== 0);
+
+      const box = document.getElementById('notebook-list-box');
+      if (state.mistakes.length === 0) {
+        const emptyLead = persistNotebookEnabled()
+          ? "No misses yet. Questions you miss on the exam show up here, where you can retry them and mark them done. Lesson 2 Review is not listed here."
+          : "No misses yet. Questions you miss on this visit's exam show up here, where you can retry them and mark them done. A refresh clears them. Lesson 2 Review is not listed here.";
+        box.innerHTML = '<div class="card p-6 text-center text-xs sm:text-sm text-slate-500 leading-relaxed">' + esc(emptyLead) + '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(m => {
+        const rPick = retryMap[m.uid];
+        const rDone = rPick !== undefined;
+        const optsHtml = m.opts.map((o, i) => {
+          let c = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          let t = '';
+          if (!rDone) c += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-700';
+          else if (i === m.ans) { c += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'; t = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (i === rPick) { c += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold'; t = '<span class="text-rose-600 font-bold shrink-0">✕ Selected</span>'; }
+          else c += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return `<button type="button" onclick="pickRetry('${m.uid}', ${i})" ${rDone ? 'disabled' : ''} class="${c}"><span>${esc(o)}</span>${t}</button>`;
+        }).join('');
+
+        return `
+          <div class="card p-3.5 space-y-2.5 ${m.done ? 'border-emerald-200 opacity-85' : 'border-rose-200'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">${m.lesson}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">${m.tag}</span>
+              </div>
+              <button type="button" onclick="toggleMistakeDone('${m.uid}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ${m.done ? 'pill-gray' : 'pill-blue'}">${m.done ? 'Mastered' : 'Mark as Mastered'}</button>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line">${esc(m.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            <div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200/80 text-xs text-slate-700"><strong>💡 Explanation: </strong>${esc(m.exp)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reviewControlVisible(el) {
+      if (!el || !el.isConnected || el.disabled) return false;
+      let node = el;
+      while (node && node !== document.body) {
+        if (node.classList && node.classList.contains('hidden')) return false;
+        node = node.parentElement;
+      }
+      return true;
+    }
+
+    function openReview() {
+      const active = document.activeElement;
+      reviewOpener = active && active.closest && active.closest('#btn-open-review, #btn-open-review-notebook')
+        ? active.closest('#btn-open-review, #btn-open-review-notebook')
+        : document.getElementById('btn-open-review');
+      document.getElementById('main-classroom').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('view-review').classList.remove('hidden');
+      document.getElementById('fab-book').classList.add('hidden');
+      renderReview();
+      const back = document.getElementById('btn-close-review');
+      if (back) back.focus({ focusVisible: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeReview() {
+      const remembered = reviewOpener;
+      reviewOpener = null;
+      document.getElementById('view-review').classList.add('hidden');
+      document.getElementById('main-classroom').classList.remove('hidden');
+      document.getElementById('fab-book').classList.remove('hidden');
+      const opener = reviewControlVisible(remembered) ? remembered : document.getElementById('btn-open-review');
+      if (!opener) return;
+      opener.focus({ focusVisible: true });
+      opener.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      requestAnimationFrame(() => {
+        if (document.activeElement !== opener) opener.focus({ focusVisible: true });
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const review = document.getElementById('view-review');
+      if (!review || review.classList.contains('hidden')) return;
+      event.preventDefault();
+      closeReview();
+    });
+
+    function renderReview() {
+      document.getElementById('review-list-box').innerHTML = lesson2Review.map(item => {
+        const optsHtml = item.opts.map((o, i) => {
+          const correct = i === item.ans;
+          const cls = correct
+            ? 'bg-indigo-50 border-indigo-300 text-indigo-950 font-semibold'
+            : 'bg-slate-50 border-slate-200 text-slate-600';
+          const tag = correct ? '<span class="text-indigo-700 font-bold shrink-0">Course answer</span>' : '';
+          return `<div class="w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ${cls}"><span>${esc(o)}</span>${tag}</div>`;
+        }).join('');
+        return `
+          <div class="card p-3.5 space-y-2.5 border-indigo-100">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">${esc(item.lesson)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">${esc(item.tag)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-indigo-700 border border-indigo-100">Course review</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line">${esc(item.q)}</h3>
+            <div class="space-y-1.5">${optsHtml}</div>
+            <div class="rounded-xl p-2.5 bg-indigo-50/70 border border-indigo-100 text-xs text-slate-700"><strong>Course note: </strong>${esc(item.exp)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyLessonReport(btn) {
+      const pCnt = state.passed.filter(Boolean).length;
+      const ansKeys = Object.keys(state.answers);
+      let coreRight = 0, coreTotal = 0;
+      let basicRight = 0, basicTotal = 0;
+      const wrongs = [];
+
+      quizData.forEach(q => {
+        if (q.w === 'Core High-Frequency') coreTotal++;
+        else basicTotal++;
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.w === 'Core High-Frequency') coreRight++;
+            else basicRight++;
+          } else {
+            wrongs.push(`Q${q.id}(${q.tag})`);
+          }
+        }
+      });
+
+      const right = coreRight + basicRight;
+      const acc = ansKeys.length ? Math.round((right / ansKeys.length) * 100) : 0;
+      const remain = state.mistakes.filter(m => !m.done).length;
+      const txt = [
+        '📊 [Dedicated Software Engineering Mentor · Lesson 4 Study Report Card]',
+        'Course: Lesson 4 — Loops & Batch Repetition',
+        `💻 Sandbox Practice Cleared: ${pCnt} / 4 Steps`,
+        `📝 Exam Score: ${right} / 20 Questions (Answered ${ansKeys.length}, Accuracy ${acc}%)`,
+        `   - Core High-Frequency: ${coreRight} / ${coreTotal} ｜ Fundamental Concepts: ${basicRight} / ${basicTotal}`,
+        `📕 Lesson Missed Questions: ${wrongs.length ? wrongs.join(', ') : 'None (100% Correct!)'}`,
+        `📚 Mistake Notebook Status: To Master ${remain} / Total ${state.mistakes.length}`,
+        `💻 Step 4 Practice Code:\n${(state.drafts[3] || '').trim() || '(Not filled yet)'}`,
+        'Ready for Lesson 5!'
+      ].join('\n');
+
+      const pre = document.getElementById('report-preview');
+      pre.textContent = txt;
+      pre.classList.remove('hidden');
+
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✅ Lesson 4 Report Card Copied to Clipboard!';
+        btn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md';
+      } catch (e) { btn.textContent = 'Report generated — long-press the text below to copy'; }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 10. Class TA Slide-Up Drawer Interactions ====================
+    let assistImg = null;
+    function openAssist() {
+      const m = document.getElementById('assist-mask'), d = document.getElementById('assistant-modal');
+      m.classList.remove('hidden');
+      requestAnimationFrame(() => { m.classList.remove('opacity-0'); d.classList.remove('translate-y-full'); });
+    }
+    function closeAssist() {
+      const m = document.getElementById('assist-mask'), d = document.getElementById('assistant-modal');
+      m.classList.add('opacity-0'); d.classList.add('translate-y-full');
+      setTimeout(() => m.classList.add('hidden'), 260);
+    }
+    function pickAssistImg(e) {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { assistImg = ev.target.result; document.getElementById('img-thumb').src = assistImg; document.getElementById('img-preview-bar').classList.remove('hidden'); };
+      r.readAsDataURL(f); e.target.value = '';
+    }
+    function clearAssistImg() { assistImg = null; document.getElementById('img-preview-bar').classList.add('hidden'); }
+    function appendMsg(role, text, img) {
+      const box = document.getElementById('assist-msgs');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 max-w-[85%] space-y-1.5">${img ? `<img src="${img}" class="max-h-32 rounded-lg" />` : ''}<div class="whitespace-pre-wrap break-words">${esc(text)}</div></div>`;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 max-w-[86%] whitespace-pre-wrap break-words">${esc(text)}</div>`;
+      }
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+    function quickAssist(btn, type) {
+      markBtnGray(btn);
+      const code = (document.getElementById('code-editor').value || '').trim();
+      if (type === 'check') {
+        appendMsg('user', 'Check My Current Editor Code');
+        if (!code) appendMsg('bot', 'Your sandbox editor is currently empty! Switch to "2. Practice" to type your code or tap "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，]/.test(code)) appendMsg('bot', '🔍 Found it: Your code contains [Full-Width / Curly Punctuation] (such as “” or ；). Replace them with standard ASCII symbols and run again!');
+        else if (/for\s*\(\s*const\b/.test(code)) appendMsg('bot', '⚠️ Error Spotted: The counter i inside a for loop cannot be declared with const — change it to let i = ...!');
+        else appendMsg('bot', `🔍 Your sandbox code syntax looks clean:\n${code}\n\nTap the green "▶ Run & Auto-Grade Code" button to run and verify it!`);
+      } else {
+        appendMsg('user', 'How do break and continue differ?');
+        appendMsg('bot', 'Remember this everyday analogy:\n• break = turning in your exam early and leaving the room — the entire loop terminates immediately and all remaining iterations are canceled;\n• continue = skipping one tough question to move straight to the next one — only the remainder of the current iteration is skipped, and the loop continues!');
+      }
+    }
+    function sendAssist() {
+      const inp = document.getElementById('assist-input');
+      const txt = inp.value.trim();
+      if (!txt && !assistImg) return;
+      const q = txt || 'Please help me check this screenshot';
+      const img = assistImg;
+      inp.value = ''; clearAssistImg();
+      appendMsg('user', q, img);
+      if (img) appendMsg('bot', '📸 Screenshot received! In this offline sandbox preview, paste the screenshot directly into the main chat or share the error message text for a line-by-line walkthrough!');
+      else appendMsg('bot', `Got your question: "${q}"! Feel free to paste your code or question into the main chat anytime if you want a deeper walkthrough of batch processing logic.`);
+    }
+
+    // ==================== 11. Page Startup ====================
+    applyNotebookCopy();
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedNotebook();
+      applyNotebookCopy();
+      renderTheory();
+      selectStep(0);
+      updateQuizStats();
+      renderQuiz();
+      renderNotebook();
+      renderReview();
+      switchTab('learn');
+    });
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>

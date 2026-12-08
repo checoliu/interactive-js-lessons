@@ -618,6 +618,7 @@ describe("public pages", () => {
       ["lessons/01-understanding-code-and-output/index.html", "../../assets/pageview.js"],
       ["lessons/02-variables-and-primitive-data-types/index.html", "../../assets/pageview.js"],
       ["lessons/03-conditional-statements-and-logical-decisions/index.html", "../../assets/pageview.js"],
+      ["lessons/04-loops-and-batch-repetition/index.html", "../../assets/pageview.js"],
     ];
     for (const [file, src] of pages) {
       const html = await readFile(join(root, file), "utf8");
@@ -633,6 +634,12 @@ describe("public pages", () => {
         assert.match(html, /ijsl_lesson3_notebook_v1/);
         assert.match(html, /hostname === "checoliu\.github\.io"/);
         assert.equal(html.includes("mentor_lesson3"), false, file);
+      } else if (file.startsWith("lessons/04-")) {
+        assert.match(html, /ijsl_lesson4_notebook_v1/);
+        assert.match(html, /hostname === "checoliu\.github\.io"/);
+        assert.equal(html.includes("mentor_lesson3"), false, file);
+        assert.equal(html.includes("sd_mentor"), false, file);
+        assert.equal(html.includes("seedMistakes"), false, file);
       } else {
         assert.equal(html.includes("localStorage"), false, file);
       }
@@ -660,6 +667,14 @@ describe("public pages", () => {
     assert.match(lessonThree, /exam_complete/);
     assert.match(lessonThree, /practice_step_pass/);
     assert.match(lessonThree, /practice_complete/);
+    const lessonFour = await readFile(
+      join(root, "lessons/04-loops-and-batch-repetition/index.html"),
+      "utf8",
+    );
+    assert.match(lessonFour, /exam_complete/);
+    assert.match(lessonFour, /practice_step_pass/);
+    assert.match(lessonFour, /practice_complete/);
+    assert.match(lessonFour, /section_view/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     const config = await readFile(join(root, "vercel.json"), "utf8");
     const example = await readFile(join(root, ".env.example"), "utf8");
@@ -732,7 +747,6 @@ describe("public pages", () => {
 
     const home = await readFile(join(root, "index.html"), "utf8");
     assert.match(home, /lessons\/03-conditional-statements-and-logical-decisions\//);
-    assert.match(home, /assets\/og-lesson-3\.png/);
     assert.match(home, /saved in this browser only/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/03-conditional-statements-and-logical-decisions\//);
@@ -836,6 +850,190 @@ describe("public pages", () => {
     assert.equal(png.readUInt32BE(20), 630);
   });
 
+  it("keeps lesson 4 in memory, and stores only this lesson's notebook on the published host", async () => {
+    const html = await readFile(join(root, "lessons/04-loops-and-batch-repetition/index.html"), "utf8");
+    assert.equal(
+      /sessionStorage|indexedDB|document\.cookie|openDatabase|cookieStore|safeStorage|mentor_lesson3|sd_mentor|seedMistakes/i.test(html),
+      false,
+    );
+    assert.equal((html.match(/localStorage/g) || []).length, 2);
+    const loadFn = html.slice(html.indexOf("function loadSavedNotebook"), html.indexOf("function saveNotebook"));
+    const saveFn = html.slice(html.indexOf("function saveNotebook"), html.indexOf("/* end-notebook-store */"));
+    assert.ok(loadFn.indexOf("if (!persistNotebookEnabled()) return;") < loadFn.indexOf("localStorage.getItem"));
+    assert.ok(saveFn.indexOf("if (!persistNotebookEnabled()) return;") < saveFn.indexOf("localStorage.setItem"));
+    assert.match(html, /NOTEBOOK_STORAGE_KEY = "ijsl_lesson4_notebook_v1"/);
+    assert.equal(html.includes("ijsl_lesson3_notebook_v1"), false);
+    assert.match(html, /Saved in this browser only/);
+    assert.match(html, /A refresh clears it/);
+    assert.doesNotMatch(html, /cloud sync|sign in|create an account|Progress auto-saved/i);
+    assert.match(html, /let practiceEditorReady = false/);
+    assert.match(html, /if \(ed && practiceEditorReady\) state\.drafts\[state\.stepIdx\] = ed\.value/);
+    assert.match(html, /drafts: practiceSteps\.map\(s => s\.init\)/);
+    assert.match(html, /selectStep\(0\)/);
+    assert.equal(html.includes("selectStep(state.stepIdx"), false);
+    assert.match(html, /for \(let i = 1; i <= 5; i\+\+\)/);
+    assert.match(html, /let total = 0;/);
+    assert.match(html, /let words = 0;/);
+    assert.match(html, /Skip already-mastered word #3/);
+    assert.match(html, /mistakes:\s*\[\]/);
+    assert.doesNotMatch(html, /mistakes:\s*lesson2Review/);
+    assert.match(html, /const lesson2Review = \[/);
+    assert.equal(
+      (html.match(/lesson: 'Lesson 2 · Q(?:3|7|9|10|11|13|15|17|19|20)'/g) || []).length,
+      10,
+    );
+    assert.match(html, /id="view-learn"/);
+    assert.match(html, /id="view-practice"/);
+    assert.match(html, /id="view-quiz"/);
+    assert.match(html, /id="view-review"/);
+    assert.match(html, /id="btn-open-review"/);
+    assert.match(html, /id="btn-close-review"/);
+    const closeReviewFn = html.slice(html.indexOf("function closeReview"), html.indexOf("function renderReview"));
+    assert.match(closeReviewFn, /opener\.focus\(\{ focusVisible: true \}\)/);
+    assert.match(closeReviewFn, /getElementById\('btn-open-review'\)/);
+    assert.match(html, /Course review/);
+    assert.match(html, /not counted in To Master/);
+    assert.match(html, /id="view-mistakes"/);
+    assert.match(html, /id="fab-book"/);
+    assert.match(html, /Mark as Mastered/);
+    assert.match(html, /og-lesson-4\.png/);
+    assert.match(html, /Lesson 4/);
+    assert.match(html, /practice_step_pass/);
+    assert.match(html, /practice_complete/);
+    assert.match(html, /exam_complete/);
+    assert.doesNotMatch(html, /mailto:|bit\.ly|tinyurl|is\.gd|t\.co\//i);
+
+    const drafts = ["// Write a for loop that runs i from 1 to 5 (inclusive) and prints i inside the braces\nfor (let i = 1; i <= 5; i++) {\n  \n}"];
+    let stepIdx = 0;
+    let practiceEditorReady = false;
+    const editor = { value: "" };
+    if (editor && practiceEditorReady) drafts[stepIdx] = editor.value;
+    stepIdx = 0;
+    editor.value = drafts[stepIdx];
+    practiceEditorReady = true;
+    assert.match(editor.value, /for \(let i = 1; i <= 5; i\+\+\)/);
+    assert.match(drafts[0], /for \(let i = 1; i <= 5; i\+\+\)/);
+    editor.value = "for (let i = 1; i <= 5; i++) { console.log(i); }";
+    if (editor && practiceEditorReady) drafts[stepIdx] = editor.value;
+    assert.match(drafts[0], /console\.log\(i\)/);
+
+    const home = await readFile(join(root, "index.html"), "utf8");
+    assert.match(home, /lessons\/04-loops-and-batch-repetition\//);
+    assert.match(home, /assets\/og-lesson-4\.png/);
+    assert.match(home, /saved in this browser only/);
+    const readme = await readFile(join(root, "README.md"), "utf8");
+    assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/04-loops-and-batch-repetition\//);
+    assert.match(readme, /does not import Lesson 3 misses/);
+    assert.match(readme, /saved in that browser only/);
+    assert.match(readme, /localhost, 127\.0\.0\.1/);
+
+    const store = html.slice(html.indexOf("/* notebook-store */"), html.indexOf("/* end-notebook-store */"));
+    const quiz = [{ id: 1, tag: "for Three-Part Order", q: "Check the for header", opts: ["A", "B", "C"], ans: 2, exp: "Init, condition, step." }];
+    const starter = ["for (let i = 1; i <= 5; i++) {\n  \n}"];
+    const preview = runNotebookStore(store, { hostname: "localhost", drafts: starter });
+    preview.state.mistakes = [{ uid: "L4_1", done: false }];
+    preview.retryMap.L4_1 = 0;
+    preview.saveNotebook();
+    preview.loadSavedNotebook();
+    assert.deepEqual(preview.storage.writes, []);
+    assert.deepEqual(preview.storage.reads, []);
+    assert.deepEqual(preview.state.drafts, starter);
+    assert.deepEqual(preview.state.answers, {});
+
+    for (const hostname of ["127.0.0.1", "", "checoliu.github.io.evil.com", "www.checoliu.github.io", "other.github.io", "interactive-js-lessons.vercel.app"]) {
+      const blocked = runNotebookStore(store, { hostname, drafts: starter });
+      assert.equal(blocked.notebookPersistsHere(hostname), false);
+      blocked.saveNotebook();
+      blocked.loadSavedNotebook();
+      assert.deepEqual(blocked.storage.writes, []);
+    }
+
+    const published = runNotebookStore(store, { hostname: "checoliu.github.io", quiz, drafts: starter, storageKey: "ijsl_lesson4_notebook_v1" });
+    assert.equal(published.notebookPersistsHere("checoliu.github.io"), true);
+    published.loadSavedNotebook();
+    assert.deepEqual(published.state.mistakes, []);
+    assert.deepEqual(published.storage.writes, []);
+    published.state.mistakes = [{
+      uid: "L4_1",
+      lesson: "Lesson 4 · Q1",
+      tag: quiz[0].tag,
+      q: quiz[0].q,
+      opts: quiz[0].opts,
+      ans: quiz[0].ans,
+      exp: quiz[0].exp,
+      done: false,
+    }];
+    published.retryMap.L4_1 = 0;
+    published.state.drafts = ["changed draft"];
+    published.state.answers = { 1: 0 };
+    published.state.passed = [true, false, false, false];
+    published.saveNotebook();
+    assert.deepEqual(Object.keys(published.storage.data), ["ijsl_lesson4_notebook_v1"]);
+    const saved = JSON.parse(published.storage.data.ijsl_lesson4_notebook_v1);
+    assert.deepEqual(saved, { items: [{ uid: "L4_1", done: false, retry: 0 }] });
+    assert.equal(JSON.stringify(saved).includes("changed draft"), false);
+    assert.equal(JSON.stringify(saved).includes("Lesson 2"), false);
+    assert.equal(JSON.stringify(saved).includes("Lesson 3"), false);
+
+    published.state.mistakes = [];
+    published.retryMap = {};
+    published.state.drafts = starter.slice();
+    published.state.answers = {};
+    published.state.passed = [false, false, false, false];
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes.length, 1);
+    assert.equal(published.state.mistakes[0].q, "Check the for header");
+    assert.equal(published.state.mistakes[0].done, false);
+    assert.equal(published.retryMap.L4_1, 0);
+    assert.deepEqual(published.state.answers, {});
+    assert.deepEqual(published.state.drafts, starter);
+    assert.deepEqual(published.state.passed, [false, false, false, false]);
+
+    published.state.mistakes[0].done = true;
+    published.saveNotebook();
+    published.state.mistakes = [];
+    delete published.retryMap.L4_1;
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes[0].done, true);
+    assert.equal(published.retryMap.L4_1, 0);
+
+    const poisoned = runNotebookStore(store, {
+      hostname: "checoliu.github.io",
+      quiz,
+      drafts: starter,
+      storageKey: "ijsl_lesson4_notebook_v1",
+      raw: JSON.stringify({
+        items: [
+          { uid: "L2_3", done: false, q: "personal miss" },
+          { uid: "L3_1", done: false, q: "lesson 3 miss" },
+          { uid: "L4_1", done: false, q: "tampered question", retry: 0 },
+          { uid: "L4_99", done: false },
+        ],
+      }),
+    });
+    poisoned.loadSavedNotebook();
+    assert.equal(poisoned.state.mistakes.length, 1);
+    assert.equal(poisoned.state.mistakes[0].uid, "L4_1");
+    assert.equal(poisoned.state.mistakes[0].q, "Check the for header");
+    assert.equal(JSON.stringify(poisoned.state.mistakes).includes("personal miss"), false);
+    assert.equal(JSON.stringify(poisoned.state.mistakes).includes("lesson 3 miss"), false);
+
+    for (const raw of [null, "", "not-json", "[]", "{}", "{\"mistakes\":[]}", "{\"items\":{}}"]) {
+      const invalid = runNotebookStore(store, {
+        hostname: "checoliu.github.io",
+        quiz,
+        drafts: starter,
+        storageKey: "ijsl_lesson4_notebook_v1",
+        raw,
+      });
+      invalid.loadSavedNotebook();
+      assert.deepEqual(invalid.state.mistakes, [], raw === null ? "missing" : String(raw));
+    }
+    const png = await readFile(join(root, "assets/og-lesson-4.png"));
+    assert.equal(png.readUInt32BE(16), 1200);
+    assert.equal(png.readUInt32BE(20), 630);
+  });
+
   it("does not mention the retired counter host anywhere in the source", async () => {
     const files = await listTextFiles(root);
     const banned = /goatcounter|gc\.zgo\.at|goatcounter\.com/i;
@@ -869,6 +1067,17 @@ describe("dev server", () => {
       assert.match(lessonThreeHtml, /ijsl_lesson3_notebook_v1/);
       assert.equal(lessonThreeHtml.includes("sessionStorage"), false);
       assert.equal(lessonThreeHtml.includes("mentor_lesson3"), false);
+
+      const lessonFour = await fetch(`${server.url}/lessons/04-loops-and-batch-repetition/`);
+      assert.equal(lessonFour.status, 200);
+      const lessonFourHtml = await lessonFour.text();
+      assert.match(lessonFourHtml, /\.\.\/\.\.\/assets\/pageview\.js/);
+      assert.match(lessonFourHtml, /for \(let i = 1; i <= 5; i\+\+\)/);
+      assert.match(lessonFourHtml, /hostname === "checoliu\.github\.io"/);
+      assert.match(lessonFourHtml, /ijsl_lesson4_notebook_v1/);
+      assert.equal(lessonFourHtml.includes("sessionStorage"), false);
+      assert.equal(lessonFourHtml.includes("seedMistakes"), false);
+      assert.equal(lessonFourHtml.includes("mentor_lesson3"), false);
 
       const hidden = await fetch(`${server.url}/lib/handlers.js`);
       assert.equal(hidden.status, 404);
@@ -921,9 +1130,9 @@ describe("dev server", () => {
   });
 });
 
-function runNotebookStore(code, { hostname, quiz = [], raw = null } = {}) {
+function runNotebookStore(code, { hostname, quiz = [], raw = null, storageKey = "ijsl_lesson3_notebook_v1", drafts = ["let score = 65;"] } = {}) {
   const storage = { reads: [], writes: [], data: {} };
-  if (raw != null) storage.data.ijsl_lesson3_notebook_v1 = raw;
+  if (raw != null) storage.data[storageKey] = raw;
   const context = {
     location: { hostname },
     localStorage: {
@@ -937,7 +1146,7 @@ function runNotebookStore(code, { hostname, quiz = [], raw = null } = {}) {
       },
     },
     document: { getElementById() { return { textContent: "" }; } },
-    state: { mistakes: [], drafts: ["let score = 65;"], answers: {}, passed: [false, false, false, false] },
+    state: { mistakes: [], drafts, answers: {}, passed: [false, false, false, false] },
     retryMap: {},
     quizData: quiz,
   };
