@@ -179,7 +179,7 @@
           <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 text-[11px] font-semibold whitespace-nowrap shrink-0">Course review</span>
         </div>
         <p id="notebook-copy-lecture" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ten Lesson 2 questions for study. This is course review, not your Mistake Notebook. These review questions are not counted in To Master. This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it.</p>
-        <button type="button" onclick="openReview()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all">Open Lesson 2 Review</button>
+        <button id="btn-open-review" type="button" onclick="openReview()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">Open Lesson 2 Review</button>
       </div>
 
       <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md transition-all">
@@ -300,7 +300,7 @@
 
     <div class="card p-3.5 bg-indigo-50/70 border-indigo-100 space-y-2">
       <p id="notebook-copy-banner" class="text-xs text-indigo-950 leading-relaxed">This notebook starts empty and only lists exam questions you miss on this visit. A refresh clears it. Lesson 2 Review is separate course material and is not counted in To Master.</p>
-      <button type="button" onclick="openReview()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap">Open Lesson 2 Review</button>
+      <button id="btn-open-review-notebook" type="button" onclick="openReview()" class="px-3 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap">Open Lesson 2 Review</button>
     </div>
 
     <div id="notebook-list-box" class="space-y-3"></div>
@@ -309,7 +309,7 @@
   <!-- ==================== Standalone Lesson 2 Review (course material, not mistakes) ==================== -->
   <section id="view-review" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-28 space-y-3.5">
     <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-sm border border-indigo-100 sticky top-2.5 z-30">
-      <button type="button" onclick="closeReview()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
+      <button id="btn-close-review" type="button" onclick="closeReview()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold whitespace-nowrap shrink-0 flex items-center gap-1">
         ← Back
       </button>
       <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">Lesson 2 Review</h2>
@@ -727,6 +727,8 @@
       mistakes: []
     };
     const retryMap = {};
+    // The button that opened Lesson 2 Review, so closing it can return keyboard focus.
+    let reviewOpener = null;
     // The editor textarea starts empty. Copying it into the draft on the first
     // call would replace Step 1's starter with a blank before the student sees it.
     let practiceEditorReady = false;
@@ -1039,21 +1041,53 @@
       }).join('');
     }
 
+    function reviewControlVisible(el) {
+      if (!el || !el.isConnected || el.disabled) return false;
+      let node = el;
+      while (node && node !== document.body) {
+        if (node.classList && node.classList.contains('hidden')) return false;
+        node = node.parentElement;
+      }
+      return true;
+    }
+
     function openReview() {
+      const active = document.activeElement;
+      reviewOpener = active && active.closest && active.closest('#btn-open-review, #btn-open-review-notebook')
+        ? active.closest('#btn-open-review, #btn-open-review-notebook')
+        : document.getElementById('btn-open-review');
       document.getElementById('main-classroom').classList.add('hidden');
       document.getElementById('view-mistakes').classList.add('hidden');
       document.getElementById('view-review').classList.remove('hidden');
       document.getElementById('fab-book').classList.add('hidden');
       renderReview();
+      const back = document.getElementById('btn-close-review');
+      if (back) back.focus({ focusVisible: true });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeReview() {
+      const remembered = reviewOpener;
+      reviewOpener = null;
       document.getElementById('view-review').classList.add('hidden');
       document.getElementById('main-classroom').classList.remove('hidden');
       document.getElementById('fab-book').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const opener = reviewControlVisible(remembered) ? remembered : document.getElementById('btn-open-review');
+      if (!opener) return;
+      opener.focus({ focusVisible: true });
+      opener.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      requestAnimationFrame(() => {
+        if (document.activeElement !== opener) opener.focus({ focusVisible: true });
+      });
     }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const review = document.getElementById('view-review');
+      if (!review || review.classList.contains('hidden')) return;
+      event.preventDefault();
+      closeReview();
+    });
 
     function renderReview() {
       document.getElementById('review-list-box').innerHTML = lesson2Review.map(item => {

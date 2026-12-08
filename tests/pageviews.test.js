@@ -702,6 +702,11 @@ describe("public pages", () => {
       10,
     );
     assert.match(html, /id="view-review"/);
+    assert.match(html, /id="btn-open-review"/);
+    assert.match(html, /id="btn-close-review"/);
+    const closeReviewFn = html.slice(html.indexOf("function closeReview"), html.indexOf("function renderReview"));
+    assert.match(closeReviewFn, /opener\.focus\(\{ focusVisible: true \}\)/);
+    assert.match(closeReviewFn, /getElementById\('btn-open-review'\)/);
     assert.match(html, /Course review/);
     assert.match(html, /not counted in To Master/);
     assert.match(html, /id="view-mistakes"/);
