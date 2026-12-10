@@ -919,7 +919,8 @@ describe("public pages", () => {
 
     const home = await readFile(join(root, "index.html"), "utf8");
     assert.match(home, /lessons\/04-loops-and-batch-repetition\//);
-    assert.match(home, /assets\/og-lesson-4\.png/);
+    assert.match(home, /lessons\/05-arrays-and-batch-list-management\//);
+    assert.match(home, /assets\/og-lesson-5\.png/);
     assert.match(home, /saved in this browser only/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/04-loops-and-batch-repetition\//);
