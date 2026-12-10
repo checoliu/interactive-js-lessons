@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive JS Lessons · Lesson 5: Arrays &amp; Batch List Management</title>
+  <meta name="description" content="Lesson 5: Arrays &amp; Batch List Management — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/05-arrays-and-batch-list-management/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 5: Arrays &amp; Batch List Management" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on arrays and batch list management: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/05-arrays-and-batch-list-management/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-5.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 5 — Arrays &amp; Batch List Management" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 5: Arrays &amp; Batch List Management" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on arrays and batch list management: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-5.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 5 — Arrays &amp; Batch List Management" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Globally disable programming font ligatures so [], <=, ++, ===, !== always render as distinct characters */
+    * {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    .code-font, code, pre, textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    /* Crisp white rounded cards with subtle depth */
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    /* Stateful pill convention: unclicked blue -> clicked gray */
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+  </style>
+</head>
+<body class="pb-12 antialiased selection:bg-blue-100 selection:text-blue-900 max-w-full">
+
+  <!-- Top Sticky Dark Frosted Capsule Navigation Bar (Symmetrical 3-Column Equal Width) -->
+  <header id="top-nav-header" class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5 w-full">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="tab-btn-learn" type="button" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        2. Practice(<span id="top-practice-cnt">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        3. Exam(<span id="top-quiz-cnt">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Classroom View (Vertical Flow, Zero Horizontal Scroll) ==================== -->
+  <main id="main-classroom-view" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4 w-full max-w-full">
+
+    <!-- ==================== TAB 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4 max-w-full">
+      <!-- Intro Card -->
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60 max-w-full">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+          👋 <strong class="text-slate-900">Welcome to Lesson 5!</strong> Today we learn how to use <strong>Arrays (<code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 code-font text-xs font-semibold">[]</code>)</strong> to upgrade scattered individual variables into clean, ordered lists—letting you batch-manage hundreds of vocabulary flashcards, study tags, or task queues effortlessly!
+        </p>
+      </div>
+
+      <!-- I. Four Array Fundamentals -->
+      <div class="space-y-2.5 max-w-full">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Array Fundamentals (Beginner Essentials)</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to expand</span>
+        </div>
+        <div id="accordion-list" class="space-y-2.5 max-w-full"></div>
+      </div>
+
+      <!-- II. Line-by-Line & Symbol Code Microscope (High-Contrast Bright White Card) -->
+      <div class="space-y-2.5 max-w-full">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line &amp; Symbol Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugMode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            🔍 View Common Mistakes
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3 max-w-full">
+          <!-- High-Contrast Bright White Code Block -->
+          <div class="rounded-xl bg-white border border-slate-200 max-w-full">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200 rounded-t-xl">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="code-title-label" class="ml-1.5 text-xs code-font font-bold text-slate-800 truncate">wordList.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium shrink-0">👆 Tap a line for details</span>
+            </div>
+            <div id="microscope-lines" class="p-2.5 space-y-1 code-font text-xs sm:text-sm bg-white rounded-b-xl"></div>
+          </div>
+
+          <!-- Selected Line Explanation -->
+          <div id="line-explain-box" class="rounded-xl bg-blue-50/75 border border-blue-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+
+          <!-- 7 Interactive Syntax Chips (flex-wrap, no horizontal scroll) -->
+          <div class="pt-1 space-y-2 max-w-full">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Symbol-by-Symbol Breakdown (Tap a token to inspect)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens</span>
+            </div>
+            <div id="syntax-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="syntax-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed break-words">
+              Tap any syntax token above (such as <code class="code-font text-blue-700 font-bold">[]</code> or <code class="code-font text-indigo-700 font-bold">[0]</code>) to see its exact meaning and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- III. Core Syntax Quick Reference (Responsive table-fixed 3-Column Table) -->
+      <div class="space-y-2.5 max-w-full">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Mobile-friendly layout</span>
+        </div>
+
+        <div class="premium-card max-w-full">
+          <table class="w-full table-fixed border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                <th class="w-[25%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tl-2xl">Pattern</th>
+                <th class="w-[38%] py-2.5 px-2 text-left break-words whitespace-normal">Code Example</th>
+                <th class="w-[37%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tr-2xl">How JS Handles It</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-blue-700 align-top break-words whitespace-normal">Get 1st Item</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="code-font text-[11px] text-slate-800 break-words whitespace-normal">words[0]</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Zero-based indexing fetches the 1st item; writing <code class="code-font text-slate-800 break-words whitespace-normal">[1]</code> fetches the 2nd item
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-indigo-700 align-top break-words whitespace-normal">Get Last Item</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="code-font text-[11px] text-slate-800 break-words whitespace-normal">words[words.length - 1]</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Total length minus 1 targets the end; writing <code class="code-font text-slate-800 break-words whitespace-normal">[words.length]</code> goes out of bounds and returns <strong class="text-slate-900">undefined</strong>
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-emerald-700 align-top break-words whitespace-normal">Append to End</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="code-font text-[11px] text-slate-800 break-words whitespace-normal">words.push("new");</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Appends the new element to the tail of the array and automatically increments <code class="code-font text-slate-800 break-words whitespace-normal">.length</code> by 1
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-purple-700 align-top break-words whitespace-normal">Check Inclusion</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="code-font text-[11px] text-slate-800 break-words whitespace-normal">words.includes("habit");</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Case-sensitive search; returns <strong class="text-slate-900">true</strong> if found, <strong class="text-slate-900">false</strong> otherwise
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-rose-600 align-top break-words whitespace-normal">Invalid Punctuation</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="code-font text-[11px] text-rose-600 break-words whitespace-normal">const a = [“hi”];</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 text-rose-700 font-medium align-top break-words whitespace-normal leading-relaxed">
+                  Immediate SyntaxError! Brackets, quotes, and commas must all be standard ASCII characters
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom CTA Button -->
+      <div class="pt-1">
+        <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20">
+          Got it! Start Coding in "2. Practice" →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 2. Practice(0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5 max-w-full">
+      <div class="premium-card p-3.5 space-y-2.5 max-w-full">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Practice Tasks (Complete all 4 steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="premium-card p-3.5 space-y-3 max-w-full">
+        <div class="flex items-start justify-between gap-2">
+          <span id="practice-step-badge" class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold">
+            Step 1 of 4 · Read First Item &amp; Length
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug break-words"></h2>
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+      </div>
+
+      <!-- Dark Terminal Code Editor -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg max-w-full">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 rounded-t-2xl">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="ml-1.5 text-xs code-font text-slate-300 truncate">arrayPractice.js</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resetStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Symbol Insertion Chips (flex-wrap, zero horizontal scroll) -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-400">Quick Symbols:</span>
+          <button type="button" onclick="insertToken('[]')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 code-font text-xs border border-slate-700">[]</button>
+          <button type="button" onclick="insertToken('[0]')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-indigo-300 code-font text-xs border border-slate-700">[0]</button>
+          <button type="button" onclick="insertToken('.length')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 code-font text-xs border border-slate-700">.length</button>
+          <button type="button" onclick="insertToken('.push()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-300 code-font text-xs border border-slate-700">.push()</button>
+          <button type="button" onclick="insertToken('.pop()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-rose-300 code-font text-xs border border-slate-700">.pop()</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 code-font text-xs border border-slate-700">console.log()</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-gutter" class="code-font text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea
+            id="practice-code-area"
+            rows="6"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="onEditorInput()"
+            placeholder="// Type your JavaScript array code here..."
+            class="flex-1 min-w-0 bg-transparent text-slate-100 code-font text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"
+          ></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGrade()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1 rounded-b-2xl">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="code-font">TERMINAL OUTPUT</span>
+            <span id="terminal-badge">Ready</span>
+          </div>
+          <pre id="terminal-output" class="code-font text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Click Run Code to see output...</pre>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="hidden premium-card p-3.5 space-y-2.5 max-w-full"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 3. Exam(0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5 max-w-full">
+      <div class="premium-card p-3.5 space-y-2.5 max-w-full">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 5 Practice Exam (Weighted Selection)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple Choice + 6 True/False · 20 Questions Total</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="quiz-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="quiz-acc-num" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">13 Core High-Frequency · 7 Foundational</span>
+          <button id="btn-only-mistakes" type="button" onclick="toggleWrongFilter(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            📕 Mistakes Only (<span id="quiz-wrong-num">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-questions-list" class="space-y-3 max-w-full"></div>
+
+      <!-- Study Report Card -->
+      <div class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3 max-w-full">
+        <div>
+          <h3 class="text-sm font-bold">📊 Study Report (Share with Your Mentor)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed break-words">Click the button below to summarize your practice steps completed, exam accuracy, section breakdown, missed questions, and Step 4 code, then paste it into the main chat.</p>
+        </div>
+        <button id="btn-copy-report" type="button" onclick="copyReport(this)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md">
+          📋 Generate &amp; Copy Study Report
+        </button>
+        <pre id="report-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 code-font text-[11px] text-slate-300 whitespace-pre-wrap break-words leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Standalone Full-Screen Mistake Notebook View ==================== -->
+  <section id="notebook-full-view" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-12 space-y-3.5 w-full max-w-full">
+    <div class="flex items-center justify-between whitespace-nowrap bg-white p-3 rounded-2xl shadow-xs border border-slate-200 sticky top-2.5 z-30">
+      <button type="button" onclick="closeNotebookView()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap shrink-0">📕 Mistake Notebook</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap shrink-0">
+        To Master <span id="notebook-remain-num">0</span>
+      </span>
+    </div>
+
+    <div id="notebook-items-container" class="space-y-3 max-w-full"></div>
+  </section>
+
+  <!-- ==================== Bottom-Left Floating Circular Mistake Notebook Button (w-12 h-12) ==================== -->
+  <button
+    id="fab-notebook-btn"
+    type="button"
+    onclick="openNotebookView()"
+    aria-label="Open Mistake Notebook"
+    class="fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-50"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-notebook-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ==================== Bottom-Right Floating Circular Class TA Button (w-12 h-12) ==================== -->
+  <button
+    id="fab-assist-btn"
+    type="button"
+    onclick="openAssistModal()"
+    aria-label="Open Class TA"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-white shadow-lg flex items-center justify-center hover:bg-blue-500"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Centered Instant Class TA Modal ==================== -->
+  <div id="assist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 p-4 flex items-center justify-center" onclick="if(event.target===this) closeAssistModal()">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[82vh]">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">TA</div>
+          <h3 class="text-sm font-bold text-slate-900 truncate">Class TA · Array &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistModal()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+          Close
+        </button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="quickAssist(this, 'inspect')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          🔍 Inspect My Editor Code
+        </button>
+        <button type="button" onclick="quickAssist(this, 'zero')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          ❓ Why is the 1st item [0]?
+        </button>
+      </div>
+
+      <div id="assist-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] break-words">
+            Hi there! Whenever you run into an out-of-bounds <code class="code-font text-rose-600 font-semibold">undefined</code> or syntax error while practicing arrays, click a <strong>blue quick-diagnostic pill</strong> above to inspect your editor code, or type your question below.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <input
+          id="assist-input"
+          type="text"
+          placeholder="Ask a question about arrays..."
+          onkeydown="if(event.key==='Enter') sendAssistMsg()"
+          class="flex-1 min-w-0 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+        <button type="button" onclick="sendAssistMsg()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    var NOTEBOOK_STORAGE_KEY = 'ijsl_lesson5_notebook_v1';
+
+    function notebookPersistsHere(hostname) {
+      return hostname === 'checoliu.github.io';
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retries) {
+      return {
+        items: mistakes.map(function (m) {
+          var item = { uid: m.uid, done: m.mastered === true };
+          if (Number.isInteger(retries[m.uid])) item.retry = retries[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== 'string' || !raw) return null;
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      var mistakes = [];
+      var retries = {};
+      var seen = {};
+      data.items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var match = typeof item.uid === 'string' && /^L5_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        var id = Number(match[1]);
+        var q = questions.find(function (question) { return question.id === id; });
+        if (!q) return;
+        var uid = 'L5_' + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid: uid,
+          lessonTag: 'Lesson 5 · Q' + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          mastered: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes: mistakes, retries: retries };
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      var raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === '') return;
+      var parsed = readNotebookRecord(raw, examQuestions);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(function (uid) { retryPick[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryPick)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function setPillClicked(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 2. Lecture Data ====================
+    var foundationItems = [
+      {
+        id: 'f1',
+        title: '1) What is an Array and Square Brackets []?',
+        html: '<p><strong class="text-slate-900">Plain-English Analogy:</strong> A single variable is like a sleeve that holds only one index card, whereas an <strong class="text-blue-700">Array</strong> is a row of numbered storage lockers side by side. You create an array with square brackets <code class="px-1.5 py-0.5 rounded bg-slate-100 code-font text-blue-700 font-bold">[]</code> and separate items with commas <code class="code-font font-bold">,</code>.</p><p><strong class="text-slate-900">Real-World Scenarios:</strong> In a flashcard app, <code class="code-font text-slate-900">const words = ["focus", "habit", "review"];</code> stores a study queue; in a task tracker, <code class="code-font text-slate-900">const tags = ["urgent", "backend"];</code> organizes item labels cleanly.</p>'
+      },
+      {
+        id: 'f2',
+        title: '2) Why Does the First Element Start at Index 0 (Zero-Based Indexing)?',
+        html: '<p><strong class="text-slate-900">Plain-English Analogy:</strong> The number inside square brackets (the <strong>index</strong>) measures <strong>"how many steps away from the starting line"</strong> an item sits. The 1st item stands right at the starting line—0 steps away—so its index is <code class="px-1.5 py-0.5 rounded bg-slate-100 code-font text-blue-700 font-bold">[0]</code>.</p><p><strong class="text-slate-900">Quick Reference:</strong> The 1st item is <code class="code-font font-bold">words[0]</code>, the 2nd is <code class="code-font font-bold">words[1]</code>, and the 3rd is <code class="code-font font-bold">words[2]</code>. Accessing a non-existent slot like <code class="code-font font-bold">words[3]</code> returns <code class="code-font text-rose-600 font-bold">undefined</code>.</p>'
+      },
+      {
+        id: 'f3',
+        title: '3) Getting Total Count with .length and the Last Element (length - 1)',
+        html: '<p><strong class="text-slate-900">Automatic Item Count:</strong> Accessing <code class="px-1.5 py-0.5 rounded bg-slate-100 code-font text-blue-700 font-bold">words.length</code> automatically counts how many items are currently inside the array (note: do <strong>not</strong> put parentheses after <code class="code-font">.length</code>).</p><p><strong class="text-slate-900">Golden Last-Item Formula:</strong> Because indexing starts at 0, no matter how many items get added, the last item is always at <code class="px-1.5 py-0.5 rounded bg-blue-50 code-font text-blue-700 font-bold">words[words.length - 1]</code>.</p>'
+      },
+      {
+        id: 'f4',
+        title: '4) Essential Array Methods: .push(), .pop(), and .includes()',
+        html: '<p><strong class="text-slate-900">Append to End:</strong> <code class="code-font text-emerald-700 font-bold">words.push("target")</code> adds a new item to the end of the array and automatically increases <code class="code-font">.length</code> by 1.</p><p><strong class="text-slate-900">Remove from End:</strong> <code class="code-font text-rose-700 font-bold">words.pop()</code> removes and returns the last element (no arguments inside the parentheses).</p><p><strong class="text-slate-900">Check Inclusion:</strong> <code class="code-font text-purple-700 font-bold">words.includes("focus")</code> checks whether the array contains that exact value, returning <code class="code-font">true</code> or <code class="code-font">false</code>.</p>'
+      }
+    ];
+
+    var normalLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900 font-semibold">words</span> = [<span class="text-emerald-700">"focus"</span>, <span class="text-emerald-700">"habit"</span>, <span class="text-emerald-700">"review"</span>];',
+        exp: '<strong>Line 1 (Create Vocabulary Array):</strong> Uses square brackets <code class="code-font text-blue-700 font-bold">[]</code> to create a 3-item list with indices <code class="code-font font-bold">0</code>, <code class="code-font font-bold">1</code>, and <code class="code-font font-bold">2</code>.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-slate-900">words</span>.<span class="text-purple-700 font-semibold">push</span>(<span class="text-emerald-700">"target"</span>);',
+        exp: '<strong>Line 2 (Append New Word):</strong> Calls <code class="code-font text-purple-700 font-bold">.push("target")</code> to add a 4th word to the tail of the list, updating <code class="code-font font-bold">words.length</code> to <code class="code-font font-bold">4</code>.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-blue-700 font-semibold">for</span> (<span class="text-blue-700 font-semibold">let</span> i = <span class="text-amber-700 font-semibold">0</span>; i &lt; <span class="text-slate-900">words</span>.<span class="text-purple-700 font-semibold">length</span>; i++) {',
+        exp: '<strong>Line 3 (Iterate Through All Items):</strong> Starts at <code class="code-font font-bold">i = 0</code> and uses strict less-than <code class="code-font font-bold">i &lt; words.length</code> (0, 1, 2, 3), covering all 4 valid indices without going out of bounds.'
+      },
+      {
+        num: 4,
+        html: '&nbsp;&nbsp;<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-slate-900">words</span>[i]);',
+        exp: '<strong>Line 4 (Read &amp; Print by Index):</strong> Uses <code class="code-font text-blue-700 font-bold">words[i]</code> on each iteration to fetch the word at index <code class="code-font font-bold">i</code> and print it.'
+      },
+      {
+        num: 5,
+        html: '}',
+        exp: '<strong>Line 5 (End of Loop):</strong> Once <code class="code-font font-bold">i</code> increments to 4, <code class="code-font font-bold">4 &lt; 4</code> evaluates to false and the loop terminates cleanly.'
+      }
+    ];
+
+    var bugLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">for</span> (<span class="text-blue-700 font-semibold">let</span> i = 0; <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">i &lt;= words.length</span>; i++) { console.log(words[i]); }',
+        exp: '<strong>❌ Common Mistake 1 (Off-by-One Out-of-Bounds &lt;= words.length):</strong> Using <code class="code-font font-bold">&lt;=</code> runs one extra iteration that accesses non-existent <code class="code-font font-bold">words[words.length]</code>, printing an extra <code class="code-font text-rose-700 font-bold">undefined</code>!'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">const</span> list = <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">【"focus", "habit"】</span>;',
+        exp: '<strong>❌ Common Mistake 2 (Non-ASCII Brackets):</strong> JavaScript only recognizes standard ASCII square brackets <code class="code-font text-emerald-700 font-bold">[]</code>. Full-width brackets trigger an immediate SyntaxError!'
+      },
+      {
+        num: 3,
+        html: '<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">words[1]</span>); <span class="text-slate-500">// Assuming [1] is the 1st word</span>',
+        exp: '<strong>❌ Common Mistake 3 (1-Based Indexing Assumption):</strong> Because indexing starts at 0, <code class="code-font font-bold">words[1]</code> returns the 2nd item (<code class="code-font">"habit"</code>)! Always use <code class="code-font text-emerald-700 font-bold">words[0]</code> for the 1st item.'
+      }
+    ];
+
+    var syntaxParts = [
+      { sym: '[]', cls: 'bg-sky-50 text-sky-700 border-sky-200', title: '[] (Square Brackets)', desc: 'Used both to create array literals (e.g., ["a", "b"]) and to access elements by index (e.g., words[0]).' },
+      { sym: '[0]', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: '[0] (Zero-Based First Index)', desc: 'Computers count from 0, so [0] always retrieves the very first element in an array.' },
+      { sym: '.length', cls: 'bg-amber-50 text-amber-800 border-amber-200', title: '.length (Length Property)', desc: 'Dynamically returns the total number of elements in the array. Never add parentheses () after .length.' },
+      { sym: '.push()', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: '.push() (Append Method)', desc: 'Appends one or more new elements to the end of an array and increments .length automatically.' },
+      { sym: '.pop()', cls: 'bg-rose-50 text-rose-700 border-rose-200', title: '.pop() (Remove Last Method)', desc: 'Removes and returns the last element of an array. Takes no arguments inside the parentheses.' },
+      { sym: '.includes()', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '.includes() (Inclusion Check Method)', desc: 'Checks if an array contains a given value, returning boolean true or false (case-sensitive).' },
+      { sym: ',', cls: 'bg-slate-100 text-slate-700 border-slate-300', title: ', (Comma Separator)', desc: 'Separates individual elements inside square brackets. Using a semicolon ; instead causes a SyntaxError.' }
+    ];
+
+    // ==================== 3. 4-Step Progressive Practice Tasks ====================
+    var practiceSteps = [
+      {
+        badge: 'Step 1 of 4 · Read First Item & Length',
+        title: 'Print the 1st word words[0] and total count words.length',
+        init: 'const words = ["focus", "habit", "review"];\n// Print the 1st word words[0] and total length words.length below\n',
+        ref: 'const words = ["focus", "habit", "review"];\nconsole.log(words[0]);\nconsole.log(words.length);',
+        guide: [
+          '<p>1️⃣ Line 1 already defines a 3-item array named <code class="code-font font-bold text-slate-900">words</code>.</p>',
+          '<p>2️⃣ Add two lines below it: <code class="code-font font-bold text-blue-700">console.log(words[0]);</code> and <code class="code-font font-bold text-blue-700">console.log(words.length);</code>.</p>',
+          '<p>3️⃣ Click the green Run button—printing <code class="code-font font-bold text-emerald-700">focus</code> and <code class="code-font font-bold text-emerald-700">3</code> clears Step 1!</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('[0]') === -1 || code.indexOf('.length') === -1) {
+            return { pass: false, msg: 'Make sure your code uses both words[0] to read the first item and words.length to read the total count!' };
+          }
+          if (joined.indexOf('focus') !== -1 && joined.indexOf('3') !== -1) {
+            return { pass: true, msg: 'Awesome! You retrieved "focus" with words[0] and got 3 with words.length. Step 2 is unlocked!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (joined || 'empty') + '". Make sure both focus and 3 are printed!' };
+        }
+      },
+      {
+        badge: 'Step 2 of 4 · Append Element to End',
+        title: 'Use words.push("target") to append a new word and print the updated array or last item',
+        init: 'const words = ["focus", "habit", "review"];\n// 1. Call words.push("target"); to append "target" to the end\n// 2. Print the updated words array or the last item words[words.length - 1]\n',
+        ref: 'const words = ["focus", "habit", "review"];\nwords.push("target");\nconsole.log(words);\nconsole.log(words[words.length - 1]);',
+        guide: [
+          '<p>1️⃣ Call <code class="code-font font-bold text-blue-700">words.push("target");</code> to append the 4th word to the end of the array.</p>',
+          '<p>2️⃣ Then write <code class="code-font font-bold text-slate-900">console.log(words);</code> or <code class="code-font font-bold text-slate-900">console.log(words[words.length - 1]);</code> so <code class="code-font font-bold text-emerald-700">target</code> appears in the terminal output!</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('.push(') === -1 || code.indexOf('target') === -1) {
+            return { pass: false, msg: 'Please call words.push("target"); to append "target" to the array!' };
+          }
+          if (joined.indexOf('target') !== -1) {
+            return { pass: true, msg: 'Great job! You have mastered appending new elements to the end of an array with .push().' };
+          }
+          return { pass: false, msg: 'Current output is "' + (joined || 'empty') + '". Print the updated array or its last item "target" after pushing.' };
+        }
+      },
+      {
+        badge: 'Step 3 of 4 · Pop Last Item & Check Inclusion',
+        title: 'Remove the last item with words.pop() and print words.includes("focus")',
+        init: 'const words = ["focus", "habit", "review"];\n// 1. Call words.pop(); to remove the last word\n// 2. Print the result of words.includes("focus") (should output true)\n',
+        ref: 'const words = ["focus", "habit", "review"];\nwords.pop();\nconsole.log(words.includes("focus"));',
+        guide: [
+          '<p>1️⃣ Write <code class="code-font font-bold text-blue-700">words.pop();</code> to remove the last word (<code class="code-font">"review"</code>) from the array.</p>',
+          '<p>2️⃣ Write <code class="code-font font-bold text-blue-700">console.log(words.includes("focus"));</code> to check whether the first word is still present—printing <code class="code-font font-bold text-emerald-700">true</code> clears Step 3!</p>'
+        ],
+        check: function (code, logs) {
+          if (code.indexOf('.pop(') === -1 || code.indexOf('.includes(') === -1) {
+            return { pass: false, msg: 'Use both words.pop() to remove the last item and words.includes("focus") to check inclusion!' };
+          }
+          if (logs.some(function (l) { return l.trim() === 'true'; })) {
+            return { pass: true, msg: 'Spot on! After popping the last item, words.includes("focus") accurately returned true!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (logs.join(' ') || 'empty') + '". Make sure you call words.pop() and log words.includes("focus").' };
+        }
+      },
+      {
+        badge: 'Step 4 of 4 · Batch Loop Traversal',
+        title: 'Use for (let i = 0; i < words.length; i++) to print every word line by line',
+        init: 'const words = ["focus", "habit", "review"];\n// Write a for loop (i from 0 to < words.length) to print words[i] on each iteration\n',
+        ref: 'const words = ["focus", "habit", "review"];\nfor (let i = 0; i < words.length; i++) {\n  console.log(words[i]);\n}',
+        guide: [
+          '<p>1️⃣ Write <code class="code-font font-bold text-slate-900">for (let i = 0; i &lt; words.length; i++) {</code></p>',
+          '<p>2️⃣ Inside the curly braces, write <code class="code-font font-bold text-blue-700">console.log(words[i]);</code> to print <code class="code-font text-emerald-700">focus</code>, <code class="code-font text-emerald-700">habit</code>, and <code class="code-font text-emerald-700">review</code> on separate lines!</p>'
+        ],
+        check: function (code, logs) {
+          var valid = logs.map(function (l) { return l.trim(); }).filter(Boolean);
+          if (!/\bfor\s*\(/.test(code) || code.indexOf('words.length') === -1 || code.indexOf('words[i]') === -1) {
+            return { pass: false, msg: 'Please use for (let i = 0; i < words.length; i++) and print each item with console.log(words[i])!' };
+          }
+          if (valid.length === 3 && valid[0] === 'focus' && valid[1] === 'habit' && valid[2] === 'review') {
+            return { pass: true, msg: '🎉 Congratulations on clearing all 4 practice steps! You now command the core "Array + for Loop" pattern used across software engineering. Head to "3. Exam" to test your knowledge!' };
+          }
+          return { pass: false, msg: 'Printed ' + valid.length + ' line(s) ([' + valid.join(', ') + ']). Double-check that your loop starts at i = 0 and uses i < words.length.' };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Exam Questions (Exact Answer Pattern Preserved) ====================
+    // MCQ (1-14) answer indices: C(2), A(0), D(3), B(1), C(2), A(0), D(3), B(1), C(2), A(0), D(3), B(1), C(2), A(0)
+    // T/F (15-20) answer indices: False(1), True(0), False(1), True(0), True(0), False(1)
+    var examQuestions = [
+      { id: 1, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Zero-Based First Item', q: 'Given const words = ["focus", "habit", "review"];, what does words[0] return?', opts: ['A. "habit"', 'B. undefined', 'C. "focus" (Array indices start at 0, so [0] always retrieves the 1st item)', 'D. 3'], ans: 2, exp: 'C is correct. JavaScript uses zero-based indexing, so the 1st element is at offset 0 (words[0]).' },
+      { id: 2, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Last Element Formula', q: 'For any non-empty array list, which standard expression always retrieves its [last element]?', opts: ['A. list[list.length - 1]', 'B. list[list.length]', 'C. list[-1]', 'D. list.last()'], ans: 0, exp: 'A is correct. Because indexing starts at 0, the final element is always located at index .length - 1.' },
+      { id: 3, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Loop Boundary < vs <=', q: 'When iterating through an array words with a for loop, why must the condition be i < words.length instead of i <= words.length?', opts: ['A. <= causes an immediate SyntaxError', 'B. <= skips the first word', 'C. Both conditions produce identical output', 'D. <= runs one extra iteration and accesses out-of-bounds words[words.length], printing undefined'], ans: 3, exp: 'D is correct. Starting at i = 0 with strict < words.length visits every valid index from 0 to length - 1.' },
+      { id: 4, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Out-of-Bounds Access', q: 'Given const arr = ["A", "B", "C"]; (3 elements total), what does console.log(arr[3]); print?', opts: ['A. "C"', 'B. undefined (Valid indices are 0, 1, and 2; index 3 is out of bounds)', 'C. "A"', 'D. SyntaxError'], ans: 1, exp: 'B is correct. A 3-element array has indices 0, 1, and 2; accessing index 3 returns undefined.' },
+      { id: 5, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: '.includes() Membership Check', q: 'Given const tags = ["CET4", "IELTS"];, what does tags.includes("TOEFL") return?', opts: ['A. -1', 'B. undefined', 'C. false ("TOEFL" is not in the array, so .includes() returns boolean false)', 'D. "TOEFL"'], ans: 2, exp: 'C is correct. .includes() checks whether an element exists in the array and returns true or false.' },
+      { id: 6, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: '.push() Appending', q: 'After running const nums = [10, 20]; nums.push(30);, what is the value of nums.length?', opts: ['A. 3 (.push(30) appends 30 to the end, increasing total length to 3)', 'B. 2', 'C. 30', 'D. TypeError (const arrays cannot use push)'], ans: 0, exp: 'A is correct. .push() appends to the tail and increments length; const allows mutating array contents.' },
+      { id: 7, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'const Array Mutation Boundary', q: 'Given const list = ["a", "b"];, which line of code triggers a runtime TypeError?', opts: ['A. list.push("c");', 'B. list.pop();', 'C. list[0] = "z";', 'D. list = ["x", "y"]; (Attempting to reassign the const variable to a brand-new array)'], ans: 3, exp: 'D is correct. const locks the variable binding—mutating items inside is allowed, but reassigning with = throws TypeError.' },
+      { id: 8, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Updating Element by Index', q: 'Given let scores = [70, 80, 90];, what is the proper way to update the 2nd score (80) to 85?', opts: ['A. scores[2] = 85;', 'B. scores[1] = 85; (The 2nd element is at index 1)', 'C. scores.push(85);', 'D. scores[0] = 85;'], ans: 1, exp: 'B is correct. Index [0] is the 1st item and index [1] is the 2nd item; assigning scores[1] = 85 replaces 80.' },
+      { id: 9, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Loop Traversal Output', q: 'What does the console print when running this code?\nconst items = ["Morning", "Afternoon", "Evening"];\nfor (let i = 0; i < items.length; i++) {\n  console.log(items[i]);\n}', opts: ['A. Only 0, 1, 2', 'B. Only "Morning"', 'C. "Morning", "Afternoon", and "Evening" on three separate lines', 'D. Error'], ans: 2, exp: 'C is correct. i takes values 0, 1, and 2 in turn, printing each corresponding string element.' },
+      { id: 10, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 4 Review · Infinite Loop', q: '[Lesson 4 Review] When looping over an array, what happens if you omit the step expression (e.g., for (let i = 0; i < words.length; ))?', opts: ['A. It creates an infinite loop (i stays 0 forever and the condition remains true)', 'B. It traverses every word normally', 'C. It automatically skips the last word', 'D. It runs once and exits'], ans: 0, exp: 'A is correct. Without an update step like i++, the counter never reaches words.length, causing an infinite loop.' },
+      { id: 11, weight: 'Foundational Concept', type: 'Multiple Choice', tag: '.length Property Syntax', q: 'What happens if you try to check array length by writing words.length() with parentheses?', opts: ['A. Returns the numeric length normally', 'B. Returns true', 'C. Returns 0', 'D. Throws TypeError: words.length is not a function (.length is a property, not a method)'], ans: 3, exp: 'D is correct. Methods like .push() and .pop() take (), whereas .length is a property accessed without parentheses.' },
+      { id: 12, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 3 Review · Strict Equality ===', q: '[Lesson 3 Review] When searching an array inside a loop, why must if (words[i] === "habit") use === instead of a single =?', opts: ['A. Both operators behave identically', 'B. A single = assigns and overwrites the array element, whereas === checks strict equality', 'C. A single = deletes the element', 'D. === only works on numbers'], ans: 1, exp: 'B is correct. Single = performs assignment; strict equality comparison requires triple equals ===.' },
+      { id: 13, weight: 'Foundational Concept', type: 'Multiple Choice', tag: '.pop() Removing Tail Item', q: 'After executing const stack = [1, 2, 3]; stack.pop();, what remains inside stack?', opts: ['A. [2, 3]', 'B. [1, 2, 3]', 'C. [1, 2] (.pop() removes the last element 3 from the end)', 'D. []'], ans: 2, exp: 'C is correct. .pop() removes the final element from the end of the array, leaving [1, 2].' },
+      { id: 14, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Initializing Empty Array', q: 'How do you initialize an empty "Today\'s Missed Words" list before any mistakes have been recorded?', opts: ['A. const wrongWords = [];', 'B. const wrongWords = ();', 'C. const wrongWords = {};', 'D. const wrongWords = "";'], ans: 0, exp: 'A is correct. Empty square brackets [] create an empty array with length 0.' },
+      { id: 15, weight: 'Core High-Frequency', type: 'True/False', tag: 'Mixed Data Types', q: 'A single JavaScript array can only store numbers or only strings—it cannot mix different data types in the same array.', opts: ['True', 'False'], ans: 1, exp: 'False! JavaScript arrays are heterogeneous and can store strings, numbers, booleans, and more together.' },
+      { id: 16, weight: 'Foundational Concept', type: 'True/False', tag: 'Empty Array Length', q: 'For a newly created empty array const list = [];, reading list.length evaluates to 0.', opts: ['True', 'False'], ans: 0, exp: 'True! An empty array contains zero items, so its .length is 0.' },
+      { id: 17, weight: 'Foundational Concept', type: 'True/False', tag: '.includes() Case Sensitivity', q: 'Given const arr = ["Apple"];, calling arr.includes("apple") ignores letter casing and returns true.', opts: ['True', 'False'], ans: 1, exp: 'False! .includes() is strictly case-sensitive, so "Apple" and "apple" do not match (returns false).' },
+      { id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'Lesson 2 Review · String Quotes', q: '[Lesson 2 Review] When storing plain-text words in an array, each word must be wrapped in quotes (e.g., "focus"), or JS will treat it as an undefined variable.', opts: ['True', 'False'], ans: 0, exp: 'True! Unquoted identifiers are resolved as variable names, throwing a ReferenceError if undeclared.' },
+      { id: 19, weight: 'Foundational Concept', type: 'True/False', tag: 'Batch Management Advantage', q: 'Managing an ordered deck of flashcards with an array and a loop is far easier to scale and maintain than declaring dozens of separate variables.', opts: ['True', 'False'], ans: 0, exp: 'True! Arrays paired with loops are the foundational building block for batch data processing.' },
+      { id: 20, weight: 'Foundational Concept', type: 'True/False', tag: 'Element Separator', q: 'When creating an array literal, multiple elements should be separated by semicolons ;, such as const a = [1; 2; 3];.', opts: ['True', 'False'], ans: 1, exp: 'False! Array elements must be separated by commas , (e.g., [1, 2, 3]); semicolons cause a SyntaxError.' }
+    ];
+
+    // ==================== 5. State Management (Mistake Notebook Starts Empty at 0) ====================
+    var state = {
+      tab: 'learn',
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(function (s) { return s.init; }),
+      answers: {},
+      onlyWrong: false,
+      mistakes: []
+    };
+    var bugMode = false;
+    var activeLineIdx = 0;
+    var retryPick = {};
+
+    function saveState() {
+      saveNotebook();
+    }
+
+    // ==================== 6. View Rendering & Interactions ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      var section = tab === 'learn' ? 'lecture' : tab === 'practice' ? 'practice' : tab === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tab === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tab === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+
+      document.getElementById('notebook-full-view').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(function (name) {
+        var v = document.getElementById('view-' + name);
+        var b = document.getElementById('tab-btn-' + name);
+        if (name === tab) {
+          v.classList.remove('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center';
+        } else {
+          v.classList.add('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center';
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function renderAccordions() {
+      document.getElementById('accordion-list').innerHTML = foundationItems.map(function (item) {
+        return '<div class="premium-card max-w-full">' +
+          '<button type="button" onclick="toggleAcc(\'' + item.id + '\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 rounded-2xl">' +
+            '<span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">' + item.title + '</span>' +
+            '<span id="acc-arrow-' + item.id + '" class="text-blue-600 text-xs shrink-0 inline-block select-none transition-transform duration-150">▼</span>' +
+          '</button>' +
+          '<div id="acc-body-' + item.id + '" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed break-words">' +
+            item.html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function toggleAcc(id) {
+      var body = document.getElementById('acc-body-' + id);
+      var arrow = document.getElementById('acc-arrow-' + id);
+      var isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderMicroscope() {
+      var list = bugMode ? bugLines : normalLines;
+      document.getElementById('microscope-lines').innerHTML = list.map(function (line, idx) {
+        var cls = idx === activeLineIdx ? 'bg-blue-50 ring-1 ring-blue-400' : 'hover:bg-slate-50';
+        return '<div onclick="pickCodeLine(' + idx + ')" class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer ' + cls + '">' +
+          '<span class="text-slate-400 select-none w-4 text-right shrink-0">' + line.num + '</span>' +
+          '<div class="break-words whitespace-normal leading-relaxed min-w-0 flex-1">' + line.html + '</div>' +
+        '</div>';
+      }).join('');
+      document.getElementById('line-explain-box').innerHTML = list[activeLineIdx].exp;
+    }
+
+    function pickCodeLine(idx) {
+      activeLineIdx = idx;
+      renderMicroscope();
+    }
+
+    function toggleBugMode(btn) {
+      bugMode = !bugMode;
+      activeLineIdx = 0;
+      document.getElementById('code-title-label').textContent = bugMode ? 'commonBugs.js' : 'wordList.js';
+      setPillClicked(btn, bugMode ? '✨ Back to Clean Code (Active)' : '🔍 View Common Mistakes (Active)');
+      renderMicroscope();
+    }
+
+    function renderSyntaxChips() {
+      document.getElementById('syntax-chips-box').innerHTML = syntaxParts.map(function (item, idx) {
+        return '<button type="button" onclick="pickSyntaxChip(' + idx + ')" class="code-font text-xs font-bold px-3 py-1.5 rounded-xl border ' + item.cls + '">' +
+          escHtml(item.sym) +
+        '</button>';
+      }).join('');
+    }
+
+    function pickSyntaxChip(idx) {
+      var item = syntaxParts[idx];
+      document.getElementById('syntax-detail-box').innerHTML =
+        '<div class="font-bold text-slate-900 mb-0.5">' + escHtml(item.title) + '</div>' +
+        '<p class="text-slate-600 leading-relaxed break-words">' + item.desc + '</p>';
+    }
+
+    // ==================== 7. Sandbox Logic (With Infinite Loop Guard > 600 Ticks) ====================
+    function updateGutter() {
+      var ta = document.getElementById('practice-code-area');
+      var lines = Math.max(1, ta.value.split('\n').length);
+      var arr = [];
+      for (var i = 1; i <= lines; i++) arr.push(i);
+      document.getElementById('editor-gutter').innerHTML = arr.join('<br>');
+    }
+
+    function onEditorInput() {
+      state.drafts[state.stepIdx] = document.getElementById('practice-code-area').value;
+      saveState();
+      updateGutter();
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practice-step-tabs').innerHTML = practiceSteps.map(function (_, idx) {
+        var cur = idx === state.stepIdx;
+        var ok = state.passed[idx];
+        var cls = 'py-2 px-1.5 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1 ';
+        if (cur) cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20';
+        else if (ok) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return '<button type="button" onclick="selectPracticeStep(' + idx + ')" class="' + cls + '"><span>Step ' + (idx + 1) + '</span><span>' + (ok ? '✅' : '⏳') + '</span></button>';
+      }).join('');
+      document.getElementById('top-practice-cnt').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectPracticeStep(idx, skipSave) {
+      var ta = document.getElementById('practice-code-area');
+      if (!skipSave && ta) {
+        state.drafts[state.stepIdx] = ta.value;
+      }
+      state.stepIdx = idx;
+      saveState();
+
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
+
+      var task = practiceSteps[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.guide.join('');
+      ta.value = state.drafts[idx] !== undefined ? state.drafts[idx] : task.init;
+      updateGutter();
+
+      var hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-gray');
+      hintBtn.classList.add('pill-blue');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output').textContent = 'Click Run Code to see output...';
+      document.getElementById('terminal-output').className = 'code-font text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-badge').textContent = 'Ready';
+      document.getElementById('terminal-badge').className = 'text-slate-500';
+      document.getElementById('practice-feedback').classList.add('hidden');
+      renderPracticeTabs();
+    }
+
+    function fillRefCode(btn) {
+      var ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('practice-code-area').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      saveState();
+      updateGutter();
+      setPillClicked(btn, '✓ Reference Answer Filled');
+    }
+
+    function resetStepCode() {
+      var init = practiceSteps[state.stepIdx].init;
+      document.getElementById('practice-code-area').value = init;
+      state.drafts[state.stepIdx] = init;
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function clearStepCode() {
+      document.getElementById('practice-code-area').value = '';
+      state.drafts[state.stepIdx] = '';
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function insertToken(tok) {
+      var ta = document.getElementById('practice-code-area');
+      var start = ta.selectionStart || 0;
+      var end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + tok + ta.value.slice(end);
+      var pos = start + tok.length;
+      if (tok === '[]') pos = start + 1;
+      else if (tok === '.push()') pos = start + 6;
+      else if (tok === 'console.log()') pos = start + 12;
+      ta.focus();
+      ta.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function guardInfiniteLoops(rawCode) {
+      var head = 'var __loopGuard = 0; function __tick() { if (++__loopGuard > 600) { throw new Error("INFINITE_LOOP_DETECTED"); } }\n';
+      return head + rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, function (_, kw, cond) {
+        return kw + ' (' + cond + ') { __tick();';
+      });
+    }
+
+    function explainError(err, code) {
+      var msg = String(err.message || err);
+      if (msg.indexOf('INFINITE_LOOP_DETECTED') !== -1) {
+        return 'Detected an [Infinite Loop]! Check your for loop header to make sure you included an update step like i++ so the exit condition eventually becomes false.';
+      }
+      if (/[“”‘’（）；，【】［］]/.test(code)) {
+        return 'Detected [Non-ASCII / Full-Width Punctuation] (such as “” or ；). Replace them with standard ASCII characters and run again!';
+      }
+      if (msg.indexOf('length is not a function') !== -1) {
+        return '.length is an array property—do not add parentheses () after it. Write words.length instead!';
+      }
+      if (msg.indexOf('is not a function') !== -1) {
+        return 'Array elements must be accessed using square brackets [] (e.g., words[0]), not parentheses!';
+      }
+      if (msg.indexOf('is not defined') !== -1) {
+        var name = msg.split(' ')[0];
+        return 'Error "' + name + ' is not defined": Wrap plain-text words in quotes "" when adding or searching them in an array!';
+      }
+      return 'Runtime issue: ' + msg + '. Review the step instructions above and check your spelling and punctuation.';
+    }
+
+    function runAndGrade() {
+      var code = document.getElementById('practice-code-area').value;
+      state.drafts[state.stepIdx] = code;
+      saveState();
+
+      var outEl = document.getElementById('terminal-output');
+      var badgeEl = document.getElementById('terminal-badge');
+      var fbEl = document.getElementById('practice-feedback');
+      var logs = [];
+
+      var fakeConsole = {
+        log: function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            var v = arguments[i];
+            parts.push(typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+          }
+          logs.push(parts.join(' '));
+        }
+      };
+
+      try {
+        var fn = new Function('console', guardInfiniteLoops(code));
+        fn(fakeConsole);
+
+        badgeEl.textContent = 'Success';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'code-font text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran cleanly with no console output)';
+
+        var res = practiceSteps[state.stepIdx].check(code, logs);
+        fbEl.classList.remove('hidden');
+
+        if (res.pass) {
+          state.passed[state.stepIdx] = true;
+          saveState();
+          renderPracticeTabs();
+          reportLesson({ event: 'practice_step_pass', step: state.stepIdx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+
+          var hasNext = state.stepIdx < practiceSteps.length - 1;
+          fbEl.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5 max-w-full';
+          fbEl.innerHTML = '<div class="text-emerald-800 font-bold text-sm">🎉 Mentor Auto-Grade: Passed!</div>' +
+            '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed break-words">' + res.msg + '</p>' +
+            (hasNext
+              ? '<button type="button" onclick="selectPracticeStep(' + (state.stepIdx + 1) + ')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Proceed to Step ' + (state.stepIdx + 2) + ' →</button>'
+              : '<button type="button" onclick="switchTab(\'quiz\')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Go to "3. Exam" →</button>');
+        } else {
+          fbEl.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5 max-w-full';
+          fbEl.innerHTML = '<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>' +
+            '<p class="text-xs sm:text-sm text-amber-900 leading-relaxed break-words">' + res.msg + '</p>';
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax / Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'code-font text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = String(err.message).indexOf('INFINITE_LOOP_DETECTED') !== -1
+          ? '🛑 Infinite Loop Circuit Breaker Triggered (Automatically halted loop after > 600 iterations)'
+          : '❌ Error: ' + err.message;
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5 max-w-full';
+        fbEl.innerHTML = '<div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div>' +
+          '<p class="text-xs sm:text-sm text-rose-900 leading-relaxed break-words">' + explainError(err, code) + '</p>';
+      }
+    }
+
+    // ==================== 8. Exam & Standalone Mistake Notebook Sync ====================
+    function toggleWrongFilter(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      saveState();
+      setPillClicked(btn);
+      renderExam();
+    }
+
+    function renderExam() {
+      var list = state.onlyWrong
+        ? examQuestions.filter(function (q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; })
+        : examQuestions;
+
+      var box = document.getElementById('quiz-questions-list');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">No mistakes recorded yet! Tap the filter button above to view all 20 questions.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (q) {
+        var chosen = state.answers[q.id];
+        var done = chosen !== undefined;
+        var isRight = chosen === q.ans;
+        var wCls = q.weight === 'Core High-Frequency'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        var optsHtml = q.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            tag = '<span class="text-rose-600 font-bold shrink-0">✕ Your Pick</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+          return '<button type="button" onclick="pickExamOption(' + q.id + ', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 max-w-full">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q' + q.id + ' · ' + q.type + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ' + wCls + '">' + q.weight + '</span>' +
+            '</div>' +
+            '<span class="text-[11px] text-slate-400 shrink-0">' + q.tag + '</span>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line break-words">' + escHtml(q.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          (done ? '<div class="rounded-xl p-3 text-xs leading-relaxed break-words ' + (isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80') + '"><strong>' + (isRight ? '✅ Explanation: ' : '💡 Mistake Review (Added to Mistake Notebook): ') + '</strong>' + q.exp + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+
+      var q = examQuestions.find(function (item) { return item.id === qId; });
+      if (q && optIdx !== q.ans) {
+        var uid = 'L5_' + qId;
+        var existIdx = state.mistakes.findIndex(function (m) { return m.uid === uid; });
+        var rec = {
+          uid: uid,
+          lessonTag: 'Lesson 5 · Q' + qId,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts,
+          ans: q.ans,
+          exp: q.exp,
+          mastered: false
+        };
+        if (existIdx === -1) state.mistakes.unshift(rec);
+        else state.mistakes[existIdx] = rec;
+      }
+
+      saveState();
+      refreshQuizMetrics();
+      renderExam();
+      renderNotebook();
+    }
+
+    function refreshQuizMetrics() {
+      var keys = Object.keys(state.answers);
+      var right = 0;
+      var wrong = 0;
+      examQuestions.forEach(function (q) {
+        var u = state.answers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-quiz-cnt').textContent = keys.length;
+      document.getElementById('quiz-score-num').textContent = right;
+      document.getElementById('quiz-wrong-num').textContent = wrong;
+      document.getElementById('quiz-acc-num').textContent = (keys.length === 0 ? 0 : Math.round((right / keys.length) * 100)) + '%';
+      if (keys.length === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: examQuestions.length });
+      }
+    }
+
+    function openNotebookView() {
+      document.getElementById('top-nav-header').classList.add('hidden');
+      document.getElementById('main-classroom-view').classList.add('hidden');
+      document.getElementById('fab-notebook-btn').classList.add('hidden');
+      document.getElementById('notebook-full-view').classList.remove('hidden');
+      renderNotebook();
+      window.scrollTo(0, 0);
+    }
+
+    function closeNotebookView() {
+      document.getElementById('notebook-full-view').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMistakeMastered(uid) {
+      var m = state.mistakes.find(function (item) { return item.uid === uid; });
+      if (m) {
+        m.mastered = !m.mastered;
+        saveState();
+        renderNotebook();
+      }
+    }
+
+    function pickNotebookRetry(uid, idx) {
+      retryPick[uid] = idx;
+      saveNotebook();
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      document.getElementById('notebook-remain-num').textContent = remain;
+      var badge = document.getElementById('fab-notebook-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      var box = document.getElementById('notebook-items-container');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="premium-card p-8 text-center space-y-2 max-w-full">' +
+          '<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto text-lg font-bold">✓</div>' +
+          '<p class="text-xs sm:text-sm font-semibold text-slate-700">Your Mistake Notebook is clear — zero items to master!</p>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(function (m) {
+        var chosen = retryPick[m.uid];
+        var done = chosen !== undefined;
+        var optsHtml = m.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) cls += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800 cursor-pointer';
+          else if (idx === m.ans) { cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (idx === chosen) { cls += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Missed</span>'; }
+          else cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return '<button type="button" onclick="pickNotebookRetry(\'' + m.uid + '\', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 max-w-full ' + (m.mastered ? 'border-emerald-200 opacity-85' : 'border-rose-200') + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">' + m.lessonTag + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">' + m.tag + '</span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleMistakeMastered(\'' + m.uid + '\')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ' + (m.mastered ? 'pill-gray' : 'pill-blue') + '">' + (m.mastered ? 'Mastered' : 'Mark Mastered') + '</button>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line break-words">' + escHtml(m.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          '<div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-xs text-slate-700 break-words"><strong>💡 Explanation: </strong>' + m.exp + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function copyReport(btn) {
+      var pCnt = state.passed.filter(Boolean).length;
+      var ansCnt = Object.keys(state.answers).length;
+      var coreRight = 0, coreTotal = 0, basicRight = 0, basicTotal = 0;
+      var wrongs = [];
+
+      examQuestions.forEach(function (q) {
+        if (q.weight === 'Core High-Frequency') coreTotal++;
+        else basicTotal++;
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.weight === 'Core High-Frequency') coreRight++;
+            else basicRight++;
+          } else {
+            wrongs.push('Q' + q.id + '(' + q.tag + ')');
+          }
+        }
+      });
+
+      var right = coreRight + basicRight;
+      var acc = ansCnt === 0 ? 0 : Math.round((right / ansCnt) * 100);
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      var report = [
+        '📊 [Dedicated Software Engineering Mentor · Lesson 5 Study Report]',
+        'Student: Learner | Lesson: Lesson 5: Arrays & Batch List Management',
+        '💻 Practice Steps Completed: ' + pCnt + ' / 4 Steps',
+        '📝 Practice Exam Score: ' + right + ' / 20 Questions (Answered ' + ansCnt + ', Accuracy ' + acc + '%)',
+        '   - Core High-Frequency: ' + coreRight + ' / ' + coreTotal + ' ｜ Foundational Concepts: ' + basicRight + ' / ' + basicTotal,
+        '📕 Missed Questions: ' + (wrongs.length > 0 ? wrongs.join(', ') : 'None (100% Score!)'),
+        '📚 Mistake Notebook Remaining: ' + remain + ' item(s)',
+        '💻 Step 4 Practice Code:\n' + ((state.drafts[3] || '').trim() || '(Not filled yet)'),
+        'Ready for mentor feedback and Lesson 6!'
+      ].join('\n');
+
+      var pre = document.getElementById('report-preview');
+      pre.textContent = report;
+      pre.classList.remove('hidden');
+
+      var ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✅ Study Report Copied! Paste it into the main chat';
+        btn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md';
+      } catch (e) {
+        btn.textContent = 'Report generated — long-press the text below to copy';
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 9. Centered Instant Class TA Modal ====================
+    function openAssistModal() {
+      document.getElementById('assist-modal').classList.remove('hidden');
+    }
+
+    function closeAssistModal() {
+      document.getElementById('assist-modal').classList.add('hidden');
+    }
+
+    function appendAssistMsg(role, text) {
+      var log = document.getElementById('assist-chat-log');
+      var div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = '<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = '<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function quickAssist(btn, type) {
+      setPillClicked(btn);
+      var code = (document.getElementById('practice-code-area').value || '').trim();
+      if (type === 'inspect') {
+        appendAssistMsg('user', 'Inspect My Editor Code');
+        if (!code) appendAssistMsg('bot', 'Your practice editor is currently empty! Switch to "2. Practice" to type your code, or click "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，【】［］]/.test(code)) appendAssistMsg('bot', '🔍 Found [Non-ASCII / Full-Width Punctuation] (such as “” or ；). Replace them with standard ASCII characters and run again!');
+        else if (/\.length\s*\(/.test(code)) appendAssistMsg('bot', '⚠️ .length is an array property—do not add parentheses () after it. Write words.length instead!');
+        else appendAssistMsg('bot', '🔍 Your editor code syntax looks clean:\n' + code + '\n\nClick "Close" and press the green "▶ Run Code & Auto-Grade" button!');
+      } else {
+        appendAssistMsg('user', 'Why is the 1st item [0]?');
+        appendAssistMsg('bot', 'The number inside square brackets represents "how many steps away from the starting line" an item sits:\n1. The 1st item sits right at the start (0 steps away), so its index is words[0];\n2. The 2nd item is 1 step away, so its index is words[1];\n3. The last item is always at words[words.length - 1]!');
+      }
+    }
+
+    function sendAssistMsg() {
+      var inp = document.getElementById('assist-input');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendAssistMsg('user', txt);
+      if (txt.indexOf('push') !== -1 || txt.indexOf('pop') !== -1) {
+        appendAssistMsg('bot', '• .push(newItem): Appends newItem to the very end of the array and increases length by 1;\n• .pop(): Removes and returns the last element from the end of the array (takes no arguments).');
+      } else {
+        appendAssistMsg('bot', 'Got your question: "' + txt + '"! Feel free to paste your code or question into the main chat if you want a deeper walkthrough.');
+      }
+    }
+
+    // ==================== 10. Immediate Startup Initialization ====================
+    loadSavedNotebook();
+    renderAccordions();
+    renderMicroscope();
+    renderSyntaxChips();
+    selectPracticeStep(state.stepIdx || 0, true);
+    refreshQuizMetrics();
+    renderExam();
+    renderNotebook();
+    switchTab(state.tab || 'learn');
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
