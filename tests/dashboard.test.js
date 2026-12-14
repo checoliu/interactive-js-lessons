@@ -103,6 +103,8 @@ describe("owner dashboard", () => {
     assert.match(html, /abcdef1/);
     assert.match(html, /PR #11 已合并/);
     assert.match(html, /当前环境没有可以读取流量的令牌/);
+    assert.equal(html.includes("含自动程序"), false);
+    assert.equal(html.includes("机器噪声和打开页面"), false);
     assert.doesNotMatch(html, /(?:^|[^a-z])t\.co(?:[^a-z]|$)/i);
     assert.equal(html.includes("310"), false);
     assert.equal(html.includes("hidden@example.com"), false);
@@ -112,6 +114,49 @@ describe("owner dashboard", () => {
     assert.equal(github.forks, 0);
     assert.equal(github.watchers, 1);
     assert.equal(github.lessons["/lessons/06-function-encapsulation-and-modular-reuse/"].pr, 11);
+  });
+
+  it("separates clone noise from page opens without inventing a real-visitor split", () => {
+    const github = fixtureGithub();
+    github.traffic = {
+      available: true,
+      clones: 310,
+      cloneUniques: 140,
+      views: 4,
+      viewUniques: 2,
+      range: { start: "11/28", end: "12/11" },
+      referrersRead: true,
+      referrers: [{ name: "t.co", count: 1, uniques: 1 }],
+      pathsRead: true,
+      paths: [
+        { title: "Overview", path: "/checoliu/interactive-js-lessons", count: 2, uniques: 2 },
+        { title: "README", path: "/checoliu/interactive-js-lessons/README.md", count: 1, uniques: 1 },
+      ],
+    };
+    const html = renderDashboard({
+      total: 26,
+      pages: [{ path: "/", label: "首页", detail: "", visits: 26 }],
+      lessons: [],
+    }, "/dev-owner", github);
+    assert.match(html, /class="kind noise"/);
+    assert.match(html, /class="kind open"/);
+    assert.match(html, /含自动程序/);
+    assert.match(html, /打开页面/);
+    assert.match(html, /课程网站/);
+    assert.match(html, /本站合计/);
+    assert.match(html, /class="side-num noise">310<small>克隆/);
+    assert.match(html, /class="side-num reach">4<small>浏览/);
+    assert.match(html, /class="fig course"[\s\S]*?<b class="reach">26<\/b>/);
+    const termAt = html.indexOf("机器噪声和打开页面");
+    assert.notEqual(termAt, -1);
+    const termButton = html.slice(Math.max(0, termAt - 280), termAt);
+    assert.match(termButton, /aria-expanded="false"/);
+    assert.match(html.slice(termAt, termAt + 500), /<dd id="gt\d+" hidden>/);
+    assert.match(html, /不拆出真人次数/);
+    assert.match(html, /也不写比例/);
+    assert.equal(html.includes("45.2"), false);
+    assert.equal(html.includes("45.1"), false);
+    assert.doesNotMatch(html, /真实访客/);
   });
 
   it("explains a visible zero instead of treating it as unread", () => {
