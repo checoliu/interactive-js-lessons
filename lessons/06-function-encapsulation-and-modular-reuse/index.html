@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive JS Lessons · Lesson 6: Function Encapsulation &amp; Modular Reuse</title>
+  <meta name="description" content="Lesson 6: Function Encapsulation &amp; Modular Reuse — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/06-function-encapsulation-and-modular-reuse/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 6: Function Encapsulation &amp; Modular Reuse" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on function encapsulation and modular reuse: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/06-function-encapsulation-and-modular-reuse/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-6.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 6 — Function Encapsulation &amp; Modular Reuse" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 6: Function Encapsulation &amp; Modular Reuse" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on function encapsulation and modular reuse: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-6.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 6 — Function Encapsulation &amp; Modular Reuse" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Globally disable font ligatures so ===, =>, !==, >= always render as distinct characters */
+    * {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    code, pre, textarea, .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-slate-800 pb-12 overflow-x-hidden antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Sticky Centered Dark Glassmorphic Pill Navigation Bar (3 Equal Columns) -->
+  <header id="top-nav-header" class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5 w-full">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="tab-btn-learn" type="button" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        2. Practice (<span id="top-practice-cnt">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        3. Exam (<span id="top-quiz-cnt">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Classroom View (Vertical Flow, Zero Horizontal Scroll) ==================== -->
+  <main id="main-classroom-view" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4 w-full">
+
+    <!-- ==================== TAB 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Intro Welcome Banner -->
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+          👋 <strong class="text-slate-900">Welcome, Learner!</strong> Today we master one of software engineering's most foundational modular patterns—<strong class="text-blue-700">Function Encapsulation (<code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">function</code>, parameters, <code class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 font-mono-code text-xs font-semibold">return</code>, and arrow functions <code class="px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-100 font-mono-code text-xs font-semibold">() =&gt; {}</code>)</strong>. Guided by the <strong class="text-slate-900">DRY ("Don't Repeat Yourself")</strong> engineering principle, utilities like accuracy calculators and flashcard formatters can be written once and reused anywhere!
+        </p>
+      </div>
+
+      <!-- Section I: Four Core Pillars of Functions (Beginner Essentials) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Core Pillars of Functions (Beginner Essentials)</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to expand</span>
+        </div>
+        <div id="accordion-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Section II: Line-by-Line & Token-by-Token Code Microscope -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line &amp; Token-by-Token Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugMode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            🔍 Compare Common Bugs
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <!-- High-Contrast White Code Block -->
+          <div class="rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200 rounded-t-xl">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="code-title-label" class="ml-1.5 text-xs font-mono-code font-bold text-slate-800 truncate">wordHelper.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium shrink-0">👆 Click any line to inspect</span>
+            </div>
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm bg-white rounded-b-xl"></div>
+          </div>
+
+          <!-- Selected Line Explanation Box -->
+          <div id="line-explain-box" class="rounded-xl bg-blue-50/75 border border-blue-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+
+          <!-- 7 Interactive Syntax Token Chips (flex-wrap, no horizontal scroll) -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Token-by-Token Breakdown (Tap a token to inspect)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens</span>
+            </div>
+            <div id="syntax-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="syntax-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed break-words">
+              Tap any syntax token above (such as <code class="font-mono-code text-blue-700 font-bold">function</code>, <code class="font-mono-code text-emerald-700 font-bold">return</code>, or <code class="font-mono-code text-purple-700 font-bold">=&gt;</code>) to view its role and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section III: Core Syntax Quick Reference (Responsive 3-Column Table) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Mobile-friendly layout</span>
+        </div>
+
+        <div class="premium-card">
+          <table class="table-fixed w-full border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                <th class="w-[26%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tl-2xl">Syntax Pattern</th>
+                <th class="w-[38%] py-2.5 px-2 text-left break-words whitespace-normal">Code Example</th>
+                <th class="w-[36%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tr-2xl">How JS Executes It</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-[26%] py-2.5 px-2 font-semibold text-blue-700 align-top break-words whitespace-normal">Function Declaration</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">function sayHi() { ... }</code>
+                </td>
+                <td class="w-[36%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Packages steps into a reusable tool; <strong>does not run automatically</strong> until invoked
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[26%] py-2.5 px-2 font-semibold text-indigo-700 align-top break-words whitespace-normal">Multi-Parameter Passing</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">function calc(a, b)</code>
+                </td>
+                <td class="w-[36%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Separates inputs with commas; arguments match left-to-right order when called
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[26%] py-2.5 px-2 font-semibold text-emerald-700 align-top break-words whitespace-normal">return Output</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">return a + b;</code>
+                </td>
+                <td class="w-[36%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Sends the result back to the caller and <strong>immediately exits</strong> the function
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[26%] py-2.5 px-2 font-semibold text-purple-700 align-top break-words whitespace-normal">Arrow Function Shorthand</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">const fn = (x) =&gt; x * 2;</code>
+                </td>
+                <td class="w-[36%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Concise ES6 syntax; omitting curly braces automatically <code class="font-mono-code text-slate-800">return</code>s the expression
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[26%] py-2.5 px-2 font-semibold text-rose-600 align-top break-words whitespace-normal">Common Pitfall</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-rose-600 break-words whitespace-normal">Missing return statement</code>
+                </td>
+                <td class="w-[36%] py-2.5 px-2 text-rose-700 font-medium align-top break-words whitespace-normal leading-relaxed">
+                  Using only <code class="font-mono-code">console.log</code> without <code class="font-mono-code">return</code> hands <strong class="text-slate-900">undefined</strong> to the caller!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Blue CTA Button -->
+      <div class="pt-1">
+        <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20">
+          Got it! Enter "2. Practice" Sandbox →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 2. Practice (0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Practice Challenges (Complete all 4 steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <span id="practice-step-badge" class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold">
+            Step 1 of 4 · Parameterless Welcome Function
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            💡 Fill Reference Solution
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug break-words"></h2>
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+      </div>
+
+      <!-- Dark Code Editor Terminal -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 rounded-t-2xl">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="ml-1.5 text-xs font-mono-code text-slate-300 truncate">wordHelper.js</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resetStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Insert Token Bar (flex-wrap, zero horizontal scroll) -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-400">Quick Tokens:</span>
+          <button type="button" onclick="insertToken('function ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono-code text-xs border border-slate-700">function </button>
+          <button type="button" onclick="insertToken('()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-indigo-300 font-mono-code text-xs border border-slate-700">()</button>
+          <button type="button" onclick="insertToken('{\n  \n}')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-xs border border-slate-700">{}</button>
+          <button type="button" onclick="insertToken('return ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono-code text-xs border border-slate-700">return </button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono-code text-xs border border-slate-700">console.log()</button>
+          <button type="button" onclick="insertToken(';')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-xs border border-slate-700">;</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-gutter" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea
+            id="practice-code-area"
+            rows="7"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="onEditorInput()"
+            placeholder="// Write your JavaScript function code here..."
+            class="flex-1 min-w-0 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"
+          ></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGrade()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1 rounded-b-2xl">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-badge">Ready</span>
+          </div>
+          <pre id="terminal-output" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Waiting to run code...</pre>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 3. Exam (0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <!-- Top Score & Accuracy Card -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 6 Practice Exam (Weighted Selection)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple Choice + 6 True/False · 20 Questions Total</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="quiz-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="quiz-acc-num" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">16 Function Core · 4 Lesson 5 Array Review</span>
+          <button id="btn-only-mistakes" type="button" onclick="toggleWrongFilter(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            📕 Mistakes Only (<span id="quiz-wrong-num">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 20 Exam Questions Container -->
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <!-- Bottom Score Report Card -->
+      <div class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Score Report (Share with Mentor or Study Log)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed break-words">Click the button below to summarize your practice steps completed, exam accuracy, section breakdown, missed questions, and Step 4 code, then paste it into your study notes or chat.</p>
+        </div>
+        <button id="btn-copy-report" type="button" onclick="copyReport(this)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md">
+          📋 Generate &amp; Copy Score Report
+        </button>
+        <pre id="report-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono-code text-[11px] text-slate-300 whitespace-pre-wrap break-words leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Standalone Full-Screen Mistake Notebook View ==================== -->
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-12 space-y-3.5 w-full">
+    <div class="flex items-center justify-between whitespace-nowrap bg-white p-3 rounded-2xl shadow-xs border border-slate-200 sticky top-2.5 z-30">
+      <button type="button" onclick="closeNotebookView()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap shrink-0">📕 Mistake Notebook</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap shrink-0">
+        To Master <span id="notebook-remain-num">0</span>
+      </span>
+    </div>
+
+    <div id="notebook-items-container" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== Bottom-Left Floating Circular Mistake Notebook Button (w-12 h-12 bottom-4 left-4) ==================== -->
+  <button
+    id="fab-notebook-btn"
+    type="button"
+    onclick="openNotebookView()"
+    aria-label="Open Mistake Notebook"
+    class="fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-50"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-notebook-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ==================== Bottom-Right Floating Circular Study Assistant Button (w-12 h-12 bottom-4 right-4) ==================== -->
+  <button
+    id="fab-assist-btn"
+    type="button"
+    onclick="openAssistModal()"
+    aria-label="Open Study Assistant"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 text-white border-2 border-white shadow-lg flex items-center justify-center hover:bg-blue-500"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Centered Instant Study Assistant Modal ==================== -->
+  <div id="assist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 p-4 flex items-center justify-center" onclick="if(event.target===this) closeAssistModal()">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[82vh]">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">TA</div>
+          <h3 class="text-sm font-bold text-slate-900 truncate">Study Assistant · Function &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistModal()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+          Close
+        </button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="quickAssist(this, 'inspect')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          🔍 Inspect my current editor code
+        </button>
+        <button type="button" onclick="quickAssist(this, 'return_diff')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          ❓ What's the difference between return and console.log?
+        </button>
+      </div>
+
+      <div id="assist-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] break-words">
+            Hi Learner! If your function returns <code class="font-mono-code text-rose-600 font-semibold">undefined</code> or prints nothing because you forgot to invoke it, tap a <strong>blue diagnostic pill</strong> above to inspect your editor code, or ask any question below.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <input
+          id="assist-input"
+          type="text"
+          placeholder="Ask a question about functions..."
+          onkeydown="if(event.key==='Enter') sendAssistMsg()"
+          class="flex-1 min-w-0 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+        <button type="button" onclick="sendAssistMsg()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    var NOTEBOOK_STORAGE_KEY = 'ijsl_lesson6_notebook_v1';
+
+    function notebookPersistsHere(hostname) {
+      return hostname === 'checoliu.github.io';
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retries) {
+      return {
+        items: mistakes.map(function (m) {
+          var item = { uid: m.uid, done: m.mastered === true };
+          if (Number.isInteger(retries[m.uid])) item.retry = retries[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== 'string' || !raw) return null;
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      var mistakes = [];
+      var retries = {};
+      var seen = {};
+      data.items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var match = typeof item.uid === 'string' && /^L6_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        var id = Number(match[1]);
+        var q = questions.find(function (question) { return question.id === id; });
+        if (!q) return;
+        var uid = 'L6_' + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid: uid,
+          lessonTag: 'Lesson 6 · Q' + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          mastered: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes: mistakes, retries: retries };
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      var raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === '') return;
+      var parsed = readNotebookRecord(raw, examQuestions);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(function (uid) { retryPick[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryPick)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function setPillClicked(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 2. Lecture Data ====================
+    var foundationItems = [
+      {
+        id: 'f1',
+        title: '① What is a function & why encapsulate reusable modules?',
+        html: '<p><strong class="text-slate-900">Plain-English Analogy:</strong> Think of a function as a dedicated <strong>espresso machine</strong>—you package "grind, tamp, brew" into one self-contained unit and label it (e.g., <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700 font-bold">calcAccuracy</code>). Whenever any screen needs a calculation, you just press the button instead of rewriting the entire recipe.</p><p><strong class="text-slate-900">Real-World Engineering:</strong> In a study tracker or flashcard app, pronunciation playback, mastery rate calculation, and card formatting are separated into independent utility functions—making your codebase clean, testable, and easy to maintain.</p>'
+      },
+      {
+        id: 'f2',
+        title: '② Parameters vs. Arguments: Feeding Inputs in Order',
+        html: '<p><strong class="text-slate-900">Plain-English Analogy:</strong> The placeholder names inside parentheses when defining a function, such as <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-indigo-700 font-bold">(correct, total)</code>, are <strong>Parameters</strong> (the machine\'s input hoppers). The actual values you pass in when calling it, like <code class="font-mono-code font-bold">(17, 20)</code>, are <strong>Arguments</strong>.</p><p><strong class="text-slate-900">Positional Matching:</strong> Multiple parameters are separated by commas <code class="font-mono-code font-bold">,</code> and receive values strictly in left-to-right order.</p>'
+      },
+      {
+        id: 'f3',
+        title: '③ Return Values: return vs. console.log (Plus Early-Exit Behavior)',
+        html: '<p><strong class="text-slate-900">Key Distinction:</strong> <code class="font-mono-code text-amber-700 font-bold">console.log()</code> only prints a value to the screen for humans to inspect (like a printed receipt—you cannot do math on paper), whereas <code class="px-1.5 py-0.5 rounded bg-emerald-50 font-mono-code text-emerald-700 font-bold">return</code> actually hands the finished product back to the caller so a variable can store or reuse it!</p><p><strong class="text-slate-900">Immediate Brake:</strong> The moment execution hits <code class="font-mono-code font-bold">return</code>, the function delivers its output and <strong>terminates immediately</strong>—any code written below <code class="font-mono-code font-bold">return</code> in that block is never executed.</p>'
+      },
+      {
+        id: 'f4',
+        title: '④ Local Scope & Modern Arrow Function Shorthand () => {}',
+        html: '<p><strong class="text-slate-900">Local Scope:</strong> Variables declared inside a function\'s curly braces <code class="font-mono-code font-bold">{}</code> (like <code class="font-mono-code">const label = ...</code>) are private to that function. Outside code cannot peek at them directly—they must be exported via <code class="font-mono-code font-bold">return</code>.</p><p><strong class="text-slate-900">Arrow Function Shorthand:</strong> Modern JavaScript codebases frequently write <code class="font-mono-code">function double(x) { return x * 2; }</code> as <code class="px-1.5 py-0.5 rounded bg-purple-50 font-mono-code text-purple-700 font-bold">const double = (x) =&gt; x * 2;</code>. Both work identically!</p>'
+      }
+    ];
+
+    var normalLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">function</span> <span class="text-indigo-700 font-bold">formatWord</span>(<span class="text-slate-900">word</span>, <span class="text-slate-900">count</span>) {',
+        exp: '<strong>Line 1 (Function Declaration &amp; Parameters):</strong> Declares <code class="font-mono-code text-indigo-700 font-bold">formatWord</code> using the <code class="font-mono-code text-blue-700 font-bold">function</code> keyword and defines two parameter slots: <code class="font-mono-code font-bold">word</code> and <code class="font-mono-code font-bold">count</code>.'
+      },
+      {
+        num: 2,
+        html: '&nbsp;&nbsp;<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900">label</span> = <span class="text-slate-900">word</span> + <span class="text-amber-700">" reviewed "</span> + <span class="text-slate-900">count</span> + <span class="text-amber-700">" times"</span>;',
+        exp: '<strong>Line 2 (Local Scope Processing):</strong> Combines the inputs into a formatted summary string stored in local variable <code class="font-mono-code font-bold">label</code> (visible only inside these curly braces).'
+      },
+      {
+        num: 3,
+        html: '&nbsp;&nbsp;<span class="text-emerald-700 font-bold">return</span> <span class="text-slate-900">label</span>;',
+        exp: '<strong>Line 3 (Return Result &amp; Exit):</strong> Uses <code class="font-mono-code text-emerald-700 font-bold">return</code> to hand the formatted string back to whoever called the function, immediately ending execution.'
+      },
+      {
+        num: 4,
+        html: '}',
+        exp: '<strong>Line 4 (Function Body Closing Brace):</strong> Marks the end of the <code class="font-mono-code font-bold">formatWord</code> function block.'
+      },
+      {
+        num: 5,
+        html: '<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900 font-semibold">cardText</span> = <span class="text-indigo-700 font-bold">formatWord</span>(<span class="text-emerald-700">"resilient"</span>, <span class="text-amber-700 font-semibold">3</span>);',
+        exp: '<strong>Line 5 (Invoke Function with Arguments):</strong> Passes arguments <code class="font-mono-code font-bold">"resilient"</code> and <code class="font-mono-code font-bold">3</code> to run the function and captures its returned string in <code class="font-mono-code font-bold">cardText</code>.'
+      },
+      {
+        num: 6,
+        html: '<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-slate-900">cardText</span>);',
+        exp: '<strong>Line 6 (Verify Output in Terminal):</strong> Prints <code class="font-mono-code text-emerald-700 font-bold">resilient reviewed 3 times</code>.'
+      }
+    ];
+
+    var bugLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">function</span> <span class="text-indigo-700 font-bold">add</span>(a, b) { <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">console.log(a + b);</span> } <span class="text-slate-500">// Missing return</span>',
+        exp: '<strong>❌ Common Bug 1 (Missing return causes undefined):</strong> Logging inside the function without <code class="font-mono-code text-emerald-700 font-bold">return</code> means <code class="font-mono-code">const sum = add(3, 5);</code> assigns <code class="font-mono-code text-rose-700 font-bold">undefined</code> to <code class="font-mono-code font-bold">sum</code>!'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">function</span> <span class="text-indigo-700 font-bold">sayHi</span>() { console.log("Hi"); } <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">// Never called with sayHi();</span>',
+        exp: '<strong>❌ Common Bug 2 (Declaring without calling):</strong> Defining <code class="font-mono-code">function sayHi()</code> only stores the blueprint; without calling <code class="font-mono-code text-emerald-700 font-bold">sayHi();</code>, nothing runs!'
+      },
+      {
+        num: 3,
+        html: '<span class="text-blue-700 font-semibold">function</span> <span class="text-indigo-700 font-bold">test</span>() { <span class="text-emerald-700 font-bold">return</span> 10; <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">console.log("Unreachable");</span> }',
+        exp: '<strong>❌ Common Bug 3 (Unreachable code after return):</strong> <code class="font-mono-code font-bold">return</code> exits the function immediately, so any statement placed after it is completely ignored!'
+      },
+      {
+        num: 4,
+        html: '<span class="text-blue-700 font-semibold">const</span> res = <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">formatWord</span>; <span class="text-slate-500">// Omitted () when calling</span>',
+        exp: '<strong>❌ Common Bug 4 (Omitting parentheses () on call):</strong> Without <code class="font-mono-code">()</code>, you only copy a reference to the function itself rather than executing it!'
+      }
+    ];
+
+    var syntaxParts = [
+      { sym: 'function', cls: 'bg-sky-50 text-sky-700 border-sky-200', title: 'function (Declaration Keyword)', desc: 'Tells JavaScript you are packaging a reusable function block. Must always be lowercase.' },
+      { sym: '()', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: '() (Parameter & Invocation Parentheses)', desc: 'Holds parameter names during declaration (e.g., (a, b)) and triggers execution with arguments when calling (e.g., calc(17, 20)).' },
+      { sym: '{}', cls: 'bg-amber-50 text-amber-800 border-amber-200', title: '{} (Function Body Block)', desc: 'Wraps all statements belonging to the function. Variables declared inside stay in local scope.' },
+      { sym: 'return', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: 'return (Output & Exit Keyword)', desc: 'Sends the final result back to the caller and immediately halts further execution inside the function.' },
+      { sym: '=>', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '=> (Arrow Function Operator)', desc: 'Concise ES6 function syntax, such as const add = (a, b) => a + b;, widely used in modern UI components.' },
+      { sym: ',', cls: 'bg-cyan-50 text-cyan-800 border-cyan-200', title: ', (Parameter Comma Separator)', desc: 'Separates multiple parameters inside parentheses (e.g., (word, count)). Must be a standard ASCII comma.' },
+      { sym: ';', cls: 'bg-slate-100 text-slate-700 border-slate-300', title: '; (Statement Semicolon)', desc: 'Terminates statements inside the function or function call lines. Do not put a semicolon after a function declaration\'s closing }.' }
+    ];
+
+    // ==================== 3. 4 Progressive Practice Challenges ====================
+    var practiceSteps = [
+      {
+        badge: 'Step 1 of 4 · Parameterless Welcome Function',
+        title: 'Define parameterless sayWelcome() to log "Welcome to JS Lab!" and call it',
+        init: '// 1. Define function sayWelcome() that logs "Welcome to JS Lab!"\n\n// 2. Call sayWelcome(); below\n',
+        ref: 'function sayWelcome() {\n  console.log("Welcome to JS Lab!");\n}\n\nsayWelcome();',
+        guide: [
+          '<p>1️⃣ Declare a parameterless function: <code class="font-mono-code font-bold text-slate-900">function sayWelcome() { console.log("Welcome to JS Lab!"); }</code>.</p>',
+          '<p>2️⃣ Below the closing brace, write <code class="font-mono-code font-bold text-blue-700">sayWelcome();</code> to execute it.</p>',
+          '<p>3️⃣ Click the green Run button—printing <code class="font-mono-code font-bold text-emerald-700">Welcome to JS Lab!</code> unlocks Step 2!</p>'
+        ],
+        check: function (code, logs) {
+          if (code.indexOf('function') === -1 || code.indexOf('sayWelcome') === -1) {
+            return { pass: false, msg: 'Please define a function named sayWelcome and invoke it!' };
+          }
+          if (logs.join(' ').indexOf('Welcome to JS Lab') !== -1) {
+            return { pass: true, msg: 'Awesome! You declared sayWelcome() and invoked it with sayWelcome();. Step 2 is unlocked!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (logs.join(' ') || 'empty') + '". Did you remember to call sayWelcome(); below the function?' };
+        }
+      },
+      {
+        badge: 'Step 2 of 4 · Multi-Parameter Calculation & Return',
+        title: 'Implement calcAccuracy(correct, total) returning percentage integer and log calcAccuracy(17, 20)',
+        init: 'function calcAccuracy(correct, total) {\n  // Return Math.round((correct / total) * 100);\n  \n}\n\nconsole.log(calcAccuracy(17, 20));\n',
+        ref: 'function calcAccuracy(correct, total) {\n  return Math.round((correct / total) * 100);\n}\n\nconsole.log(calcAccuracy(17, 20));',
+        guide: [
+          '<p>1️⃣ Inside <code class="font-mono-code font-bold text-slate-900">calcAccuracy(correct, total)</code>, write: <code class="font-mono-code font-bold text-emerald-700">return Math.round((correct / total) * 100);</code>.</p>',
+          '<p>2️⃣ Line 6 already calls <code class="font-mono-code">console.log(calcAccuracy(17, 20));</code>—run the code to output <code class="font-mono-code font-bold text-emerald-700">85</code>!</p>'
+        ],
+        check: function (code, logs) {
+          if (code.indexOf('return') === -1) {
+            return { pass: false, msg: 'Your function is missing a return statement! Use return to hand the calculated number back.' };
+          }
+          if (logs.some(function (l) { return l.trim() === '85'; })) {
+            return { pass: true, msg: 'Clean work! You mastered multi-parameter inputs and returning computed results.' };
+          }
+          return { pass: false, msg: 'Current output is "' + (logs.join(' ') || 'empty') + '". Make sure you return Math.round((correct / total) * 100) to output 85.' };
+        }
+      },
+      {
+        badge: 'Step 3 of 4 · Conditional Branching Inside Functions',
+        title: 'Implement checkPass(score): return "Mastered" if score >= 80, else "Needs Review"',
+        init: 'function checkPass(score) {\n  // Return "Mastered" when score >= 80, otherwise return "Needs Review"\n  \n}\n\nconsole.log(checkPass(85));\nconsole.log(checkPass(65));\n',
+        ref: 'function checkPass(score) {\n  if (score >= 80) {\n    return "Mastered";\n  }\n  return "Needs Review";\n}\n\nconsole.log(checkPass(85));\nconsole.log(checkPass(65));',
+        guide: [
+          '<p>1️⃣ Inside <code class="font-mono-code font-bold text-slate-900">checkPass(score)</code>, write: <code class="font-mono-code font-bold text-blue-700">if (score &gt;= 80) return "Mastered"; return "Needs Review";</code>.</p>',
+          '<p>2️⃣ Run the code to print <code class="font-mono-code font-bold text-emerald-700">Mastered</code> and <code class="font-mono-code font-bold text-emerald-700">Needs Review</code> on two lines!</p>'
+        ],
+        check: function (code, logs) {
+          var valid = logs.map(function (l) { return l.trim(); }).filter(Boolean);
+          if (code.indexOf('return') === -1) {
+            return { pass: false, msg: 'Use return inside checkPass(score) to return the status string!' };
+          }
+          if (valid.indexOf('Mastered') !== -1 && valid.indexOf('Needs Review') !== -1) {
+            return { pass: true, msg: 'Spot on! Encapsulating if/else logic inside a function lets any study tracker classify scores automatically!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (valid.join(', ') || 'empty') + '". Expected both "Mastered" and "Needs Review".' };
+        }
+      },
+      {
+        badge: 'Step 4 of 4 · Modular Card Formatter Capstone',
+        title: 'Implement formatWord(word, count) returning formatted record and log formatWord("resilient", 3)',
+        init: '// 1. Define function formatWord(word, count) returning word + " reviewed " + count + " times"\n\n// 2. Call and log console.log(formatWord("resilient", 3));\n',
+        ref: 'function formatWord(word, count) {\n  return word + " reviewed " + count + " times";\n}\n\nconsole.log(formatWord("resilient", 3));',
+        guide: [
+          '<p>1️⃣ Define <code class="font-mono-code font-bold text-slate-900">function formatWord(word, count)</code> and return <code class="font-mono-code font-bold text-emerald-700">word + " reviewed " + count + " times"</code>.</p>',
+          '<p>2️⃣ Below it, call <code class="font-mono-code font-bold text-blue-700">console.log(formatWord("resilient", 3));</code> to output <code class="font-mono-code font-bold text-emerald-700">resilient reviewed 3 times</code>!</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('formatWord') === -1 || code.indexOf('return') === -1) {
+            return { pass: false, msg: 'Please define function formatWord(word, count) and use return to return the formatted string!' };
+          }
+          if (joined.indexOf('resilient') !== -1 && joined.indexOf('reviewed') !== -1 && joined.indexOf('3') !== -1) {
+            return { pass: true, msg: '🎉 Congratulations on completing all 4 practice steps! You now command "write once, reuse anywhere" modular design. Head to "3. Exam" to test your skills!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (joined || 'empty') + '". Make sure it prints: resilient reviewed 3 times' };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Exam Questions (Shuffled Answers, 14 MCQ + 6 True/False) ====================
+    // MCQ (1-14) answer indices: C(2), A(0), D(3), B(1), C(2), A(0), D(3), B(1), A(0), C(2), D(3), B(1), C(2), A(0)
+    // T/F (15-20) answer indices: False(1), True(0), False(1), True(0), False(1), True(0)
+    var examQuestions = [
+      { id: 1, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'return vs console.log', q: 'The following function only logs a value and has no return statement:\nfunction doubleNum(n) {\n  console.log(n * 2);\n}\nconst result = doubleNum(6);\nWhat value is stored inside result?', opts: ['A. 12', 'B. "12"', 'C. undefined (Without a return statement, a function returns undefined by default)', 'D. 6'], ans: 2, exp: 'C is correct. console.log only prints to the terminal; without return, the function evaluates to undefined.' },
+      { id: 2, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Declaration vs Invocation', q: 'Suppose a script contains ONLY this code and nothing else:\nfunction welcome() {\n  console.log("Welcome to JS Lab");\n}\nWhat appears in the console when it runs?', opts: ['A. Nothing at all—the console stays blank because welcome() was declared but never called', 'B. Welcome to JS Lab', 'C. undefined', 'D. SyntaxError'], ans: 0, exp: 'A is correct. Declaring a function packages the instructions; you must call welcome(); to run them.' },
+      { id: 3, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'return Early-Exit Behavior', q: 'What does this code print to the console?\nfunction demo() {\n  return "Step 1 complete";\n  console.log("Step 2 running");\n}\nconsole.log(demo());', opts: ['A. Both lines print', 'B. "Step 2 running" then "Step 1 complete"', 'C. Runtime error', 'D. Only "Step 1 complete" (return exits the function immediately; subsequent lines never run)'], ans: 3, exp: 'D is correct. return hands back the output and immediately terminates the function.' },
+      { id: 4, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Positional Parameter Order', q: 'Given function minus(a, b) { return a - b; }, what do minus(10, 3) and minus(3, 10) return respectively?', opts: ['A. Both return 7', 'B. 7 and -7 respectively (Arguments map to parameters strictly in left-to-right order)', 'C. Both return -7', 'D. SyntaxError'], ans: 1, exp: 'B is correct. Arguments are matched positionally from left to right into parameters a and b.' },
+      { id: 5, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Omitting () on Function Call', q: 'Given function sayHello() { return "Hello"; }, if you write const msg = sayHello; (forgetting parentheses ()), what is msg?', opts: ['A. "Hello"', 'B. undefined', 'C. A reference to the function itself (without (), the function is never executed)', 'D. TypeError'], ans: 2, exp: 'C is correct. Parentheses () are required to invoke a function; omitting them copies the function reference.' },
+      { id: 6, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Using Return Values in Math', q: 'Given function getBase() { return 50; }, what does console.log(getBase() + 30); output?', opts: ['A. 80 (getBase() evaluates to 50, which is added to 30 to produce 80)', 'B. "5030"', 'C. getBase() + 30', 'D. undefined'], ans: 0, exp: 'A is correct. Function calls that return numbers can be used directly inside arithmetic expressions.' },
+      { id: 7, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Arrow Function Implicit Return', q: 'What does the concise arrow function const triple = (x) => x * 3; return when called as triple(4)?', opts: ['A. undefined', 'B. "4 * 3"', 'C. SyntaxError', 'D. 12 (Single-expression arrow functions without curly braces implicitly return the expression)'], ans: 3, exp: 'D is correct. Single-line arrow functions () => expr automatically return the evaluated expression.' },
+      { id: 8, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Local Function Scope', q: 'If you declare const secret = 123; inside a function, what happens when outside code runs console.log(secret);?', opts: ['A. Prints 123 normally', 'B. Throws ReferenceError: secret is not defined (Variables inside {} are scoped locally to the function)', 'C. Prints undefined', 'D. Automatically promotes it to a global variable'], ans: 1, exp: 'B is correct. Variables declared inside a function are private to its local scope and must be returned to share.' },
+      { id: 9, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'camelCase Naming Convention', q: 'Which function name follows standard JavaScript camelCase naming rules for calculating a word score?', opts: ['A. calcWordScore() (Starts lowercase, capitalizes subsequent words, no spaces or reserved keywords)', 'B. 123score()', 'C. function()', 'D. calc word score()'], ans: 0, exp: 'A is correct. Identifiers cannot start with digits, contain spaces, or reuse reserved words like function.' },
+      { id: 10, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Default Parameter Protection', q: 'Given function greet(name = "Learner") { return "Hi, " + name; }, what does greet() return when called with no arguments?', opts: ['A. "Hi, undefined"', 'B. ReferenceError', 'C. "Hi, Learner" (Default parameter value is used whenever an argument is omitted)', 'D. "Hi, "'], ans: 2, exp: 'C is correct. Default parameters prevent undefined when a caller omits optional arguments.' },
+      { id: 11, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 5 Review · Last Array Item', q: '[Lesson 5 Review] Inside a function receiving a non-empty array words, how do you return its [last element]?', opts: ['A. return words[words.length];', 'B. return words[-1];', 'C. return words[0];', 'D. return words[words.length - 1];'], ans: 3, exp: 'D is correct. Zero-based indexing means the final item is always at .length - 1.' },
+      { id: 12, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 5 Review · Appending to Array', q: '[Lesson 5 Review] Inside addWord(list, newWord), which method appends newWord to the end of array list?', opts: ['A. list.pop(newWord);', 'B. list.push(newWord);', 'C. list.includes(newWord);', 'D. list.length(newWord);'], ans: 1, exp: 'B is correct. .push() appends new elements to the end of an array.' },
+      { id: 13, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Lesson 5 Review · Loop Bounds', q: '[Lesson 5 Review] When looping over array arr inside a function, which condition prevents going out of bounds to undefined?', opts: ['A. i <= arr.length', 'B. i > arr.length', 'C. i < arr.length', 'D. i === arr.length'], ans: 2, exp: 'C is correct. Starting at i = 0 with strict i < arr.length visits indices 0 through length - 1.' },
+      { id: 14, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'DRY Modular Reuse Value', q: 'What is the primary engineering advantage of encapsulating a reusable calculation into calcHumanAge(petAge)?', opts: ['A. Any screen or module can call the exact same logic, and updates only need to happen in one place', 'B. It increases bundle file size', 'C. It prevents the computer from using RAM', 'D. It eliminates the need for parentheses'], ans: 0, exp: 'A is correct. Following DRY ("Don\'t Repeat Yourself") eliminates duplicate logic and simplifies maintenance.' },
+
+      // --- 6 True/False Questions (Answer indices: 1, 0, 1, 0, 1, 0) ---
+      { id: 15, weight: 'Core High-Frequency', type: 'True/False', tag: 'Statements After return', q: 'Inside the same execution path of a function, a console.log() written after a return statement will still execute normally.', opts: ['True', 'False'], ans: 1, exp: 'False! Execution exits the function immediately upon hitting return, skipping any lines after it.' },
+      { id: 16, weight: 'Foundational Concept', type: 'True/False', tag: 'Parameterless Parentheses', q: 'Even when a function takes zero parameters, empty parentheses () are still required in both declaration and invocation (e.g., function initApp() {}).', opts: ['True', 'False'], ans: 0, exp: 'True! Parentheses () are mandatory syntax for every function declaration and invocation.' },
+      { id: 17, weight: 'Core High-Frequency', type: 'True/False', tag: 'Multiple Function Calls', q: 'A declared function can only be invoked once in a program; calling it a second time throws a duplicate-execution error.', opts: ['True', 'False'], ans: 1, exp: 'False! Functions are built to be called as many times as needed with different arguments.' },
+      { id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'Lesson 5 Review · .length Property', q: '[Lesson 5 Review] Array length is accessed via words.length without parentheses (), because .length is a property rather than a method.', opts: ['True', 'False'], ans: 0, exp: 'True! Adding parentheses as words.length() throws TypeError: words.length is not a function.' },
+      { id: 19, weight: 'Foundational Concept', type: 'True/False', tag: 'ASCII Punctuation Rule', q: 'Full-width or non-ASCII commas and parentheses can be used when separating function parameters.', opts: ['True', 'False'], ans: 1, exp: 'False! All JavaScript syntax punctuation (parentheses, commas, semicolons, quotes) must be standard ASCII characters.' },
+      { id: 20, weight: 'Foundational Concept', type: 'True/False', tag: 'Single Responsibility Principle', q: 'In professional software engineering, keeping each function focused on one clear job (such as calculating vs. formatting) makes code easier to debug and reuse.', opts: ['True', 'False'], ans: 0, exp: 'True! The Single Responsibility Principle is a cornerstone of clean modular architecture.' }
+    ];
+
+    // ==================== 5. State Management (Mistake Notebook Starts Empty at 0) ====================
+    var state = {
+      tab: 'learn',
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(function (s) { return s.init; }),
+      answers: {},
+      onlyWrong: false,
+      mistakes: []
+    };
+    var bugMode = false;
+    var activeLineIdx = 0;
+    var retryPick = {};
+
+    function saveState() {
+      saveNotebook();
+    }
+
+    // ==================== 6. View Rendering & Interactions ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      var section = tab === 'learn' ? 'lecture' : tab === 'practice' ? 'practice' : tab === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tab === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tab === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(function (name) {
+        var v = document.getElementById('view-' + name);
+        var b = document.getElementById('tab-btn-' + name);
+        if (name === tab) {
+          v.classList.remove('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center';
+        } else {
+          v.classList.add('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center';
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function renderAccordions() {
+      document.getElementById('accordion-list').innerHTML = foundationItems.map(function (item) {
+        return '<div class="premium-card">' +
+          '<button type="button" onclick="toggleAcc(\'' + item.id + '\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 rounded-2xl">' +
+            '<span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">' + item.title + '</span>' +
+            '<span id="acc-arrow-' + item.id + '" class="text-blue-600 text-xs shrink-0 inline-block select-none transition-transform duration-150">▼</span>' +
+          '</button>' +
+          '<div id="acc-body-' + item.id + '" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed break-words">' +
+            item.html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function toggleAcc(id) {
+      var body = document.getElementById('acc-body-' + id);
+      var arrow = document.getElementById('acc-arrow-' + id);
+      var isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderMicroscope() {
+      var list = bugMode ? bugLines : normalLines;
+      document.getElementById('microscope-lines').innerHTML = list.map(function (line, idx) {
+        var cls = idx === activeLineIdx ? 'bg-blue-50 ring-1 ring-blue-400' : 'hover:bg-slate-50';
+        return '<div onclick="pickCodeLine(' + idx + ')" class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer ' + cls + '">' +
+          '<span class="text-slate-400 select-none w-4 text-right shrink-0">' + line.num + '</span>' +
+          '<div class="break-words whitespace-normal leading-relaxed min-w-0 flex-1">' + line.html + '</div>' +
+        '</div>';
+      }).join('');
+      document.getElementById('line-explain-box').innerHTML = list[activeLineIdx].exp;
+    }
+
+    function pickCodeLine(idx) {
+      activeLineIdx = idx;
+      renderMicroscope();
+    }
+
+    function toggleBugMode(btn) {
+      bugMode = !bugMode;
+      activeLineIdx = 0;
+      document.getElementById('code-title-label').textContent = bugMode ? 'commonBugs.js' : 'wordHelper.js';
+      setPillClicked(btn, bugMode ? '✨ Back to Clean Code (Active)' : '🔍 Compare Common Bugs (Active)');
+      renderMicroscope();
+    }
+
+    function renderSyntaxChips() {
+      document.getElementById('syntax-chips-box').innerHTML = syntaxParts.map(function (item, idx) {
+        return '<button type="button" onclick="pickSyntaxChip(' + idx + ')" class="font-mono-code text-xs font-bold px-3 py-1.5 rounded-xl border ' + item.cls + '">' +
+          escHtml(item.sym) +
+        '</button>';
+      }).join('');
+    }
+
+    function pickSyntaxChip(idx) {
+      var item = syntaxParts[idx];
+      document.getElementById('syntax-detail-box').innerHTML =
+        '<div class="font-bold text-slate-900 mb-0.5">' + escHtml(item.title) + '</div>' +
+        '<p class="text-slate-600 leading-relaxed break-words">' + item.desc + '</p>';
+    }
+
+    // ==================== 7. Sandbox Logic (With > 600 Iteration Infinite-Loop Guard) ====================
+    function updateGutter() {
+      var ta = document.getElementById('practice-code-area');
+      var lines = Math.max(1, ta.value.split('\n').length);
+      var arr = [];
+      for (var i = 1; i <= lines; i++) arr.push(i);
+      document.getElementById('editor-gutter').innerHTML = arr.join('<br>');
+    }
+
+    function onEditorInput() {
+      state.drafts[state.stepIdx] = document.getElementById('practice-code-area').value;
+      saveState();
+      updateGutter();
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practice-step-tabs').innerHTML = practiceSteps.map(function (_, idx) {
+        var cur = idx === state.stepIdx;
+        var ok = state.passed[idx];
+        var cls = 'whitespace-nowrap px-1 py-2 text-[11px] sm:text-xs font-semibold rounded-xl border flex items-center justify-center gap-0.5 ';
+        if (cur) cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20';
+        else if (ok) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return '<button type="button" onclick="selectPracticeStep(' + idx + ')" class="' + cls + '"><span class="whitespace-nowrap">Step ' + (idx + 1) + '</span><span class="shrink-0">' + (ok ? '✅' : '⏳') + '</span></button>';
+      }).join('');
+      document.getElementById('top-practice-cnt').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectPracticeStep(idx, skipSave) {
+      var ta = document.getElementById('practice-code-area');
+      if (!skipSave && ta) {
+        state.drafts[state.stepIdx] = ta.value;
+      }
+      state.stepIdx = idx;
+      saveState();
+
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
+
+      var task = practiceSteps[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.guide.join('');
+      ta.value = state.drafts[idx] !== undefined ? state.drafts[idx] : task.init;
+      updateGutter();
+
+      var hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-gray');
+      hintBtn.classList.add('pill-blue');
+      hintBtn.textContent = '💡 Fill Reference Solution';
+
+      document.getElementById('terminal-output').textContent = 'Waiting to run code...';
+      document.getElementById('terminal-output').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-badge').textContent = 'Ready';
+      document.getElementById('terminal-badge').className = 'text-slate-500';
+      document.getElementById('practice-feedback').classList.add('hidden');
+      renderPracticeTabs();
+    }
+
+    function fillRefCode(btn) {
+      var ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('practice-code-area').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      saveState();
+      updateGutter();
+      setPillClicked(btn, '✓ Reference Solution Filled');
+    }
+
+    function resetStepCode() {
+      var init = practiceSteps[state.stepIdx].init;
+      document.getElementById('practice-code-area').value = init;
+      state.drafts[state.stepIdx] = init;
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function clearStepCode() {
+      document.getElementById('practice-code-area').value = '';
+      state.drafts[state.stepIdx] = '';
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function insertToken(tok) {
+      var ta = document.getElementById('practice-code-area');
+      var start = ta.selectionStart || 0;
+      var end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + tok + ta.value.slice(end);
+      var pos = start + tok.length;
+      if (tok === '()') pos = start + 1;
+      else if (tok === '{\n  \n}') pos = start + 4;
+      else if (tok === 'console.log()') pos = start + 12;
+      ta.focus();
+      ta.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function guardInfiniteLoops(rawCode) {
+      var head = 'var __loopGuard = 0; function __tick() { if (++__loopGuard > 600) { throw new Error("INFINITE_LOOP_DETECTED"); } }\n';
+      return head + rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, function (_, kw, cond) {
+        return kw + ' (' + cond + ') { __tick();';
+      });
+    }
+
+    function explainError(err, code) {
+      var msg = String(err.message || err);
+      if (msg.indexOf('INFINITE_LOOP_DETECTED') !== -1) {
+        return 'Detected an [Infinite Loop]! Check your loop header to make sure an update step is advancing toward the exit condition.';
+      }
+      if (/[“”‘’（）；，【】［］]/.test(code)) {
+        return 'Detected [Non-ASCII / Full-Width Punctuation] (such as “” or ；). Replace all punctuation with standard ASCII symbols and run again!';
+      }
+      if (msg.indexOf('is not a function') !== -1) {
+        return 'Function name typo or calling something that is not a function—check your function spelling and casing against the task guide!';
+      }
+      if (msg.indexOf('is not defined') !== -1) {
+        var name = msg.split(' ')[0];
+        return 'ReferenceError "' + name + ' is not defined": Verify that variable/parameter names match, or wrap plain-text strings in quotes ""!';
+      }
+      return 'Runtime issue: ' + msg + '. Review the step instructions above and check that curly braces {} and parentheses () are paired properly.';
+    }
+
+    function runAndGrade() {
+      var code = document.getElementById('practice-code-area').value;
+      state.drafts[state.stepIdx] = code;
+      saveState();
+
+      var outEl = document.getElementById('terminal-output');
+      var badgeEl = document.getElementById('terminal-badge');
+      var fbEl = document.getElementById('practice-feedback');
+      var logs = [];
+
+      var fakeConsole = {
+        log: function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            var v = arguments[i];
+            parts.push(typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+          }
+          logs.push(parts.join(' '));
+        }
+      };
+
+      try {
+        var fn = new Function('console', guardInfiniteLoops(code));
+        fn(fakeConsole);
+
+        badgeEl.textContent = 'Success';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran cleanly with no console output — did you remember to invoke the function?)';
+
+        var res = practiceSteps[state.stepIdx].check(code, logs);
+        fbEl.classList.remove('hidden');
+
+        if (res.pass) {
+          state.passed[state.stepIdx] = true;
+          saveState();
+          renderPracticeTabs();
+          reportLesson({ event: 'practice_step_pass', step: state.stepIdx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+
+          var hasNext = state.stepIdx < practiceSteps.length - 1;
+          fbEl.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbEl.innerHTML = '<div class="text-emerald-800 font-bold text-sm">🎉 Mentor Auto-Grade: Passed!</div>' +
+            '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed break-words">' + res.msg + '</p>' +
+            (hasNext
+              ? '<button type="button" onclick="selectPracticeStep(' + (state.stepIdx + 1) + ')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Proceed to Step ' + (state.stepIdx + 2) + ' →</button>'
+              : '<button type="button" onclick="switchTab(\'quiz\')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Go to "3. Exam" →</button>');
+        } else {
+          fbEl.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbEl.innerHTML = '<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>' +
+            '<p class="text-xs sm:text-sm text-amber-900 leading-relaxed break-words">' + res.msg + '</p>';
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax / Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = String(err.message).indexOf('INFINITE_LOOP_DETECTED') !== -1
+          ? '🛑 Infinite Loop Circuit Breaker Triggered (Automatically halted loop after > 600 iterations)'
+          : '❌ Error: ' + err.message;
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbEl.innerHTML = '<div class="text-rose-800 font-bold text-sm">🛠️ Mentor Debugging Diagnosis:</div>' +
+          '<p class="text-xs sm:text-sm text-rose-900 leading-relaxed break-words">' + explainError(err, code) + '</p>';
+      }
+    }
+
+    // ==================== 8. Exam & Standalone Mistake Notebook Sync ====================
+    function toggleWrongFilter(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      saveState();
+      setPillClicked(btn);
+      renderExam();
+    }
+
+    function renderExam() {
+      var list = state.onlyWrong
+        ? examQuestions.filter(function (q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; })
+        : examQuestions;
+
+      var box = document.getElementById('quiz-list-container');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">No mistakes recorded yet! Tap the filter button above to view all 20 questions.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (q) {
+        var chosen = state.answers[q.id];
+        var done = chosen !== undefined;
+        var isRight = chosen === q.ans;
+        var wCls = q.weight === 'Core High-Frequency'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        var optsHtml = q.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            tag = '<span class="text-rose-600 font-bold shrink-0">✕ Your Pick</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+          return '<button type="button" onclick="pickExamOption(' + q.id + ', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q' + q.id + ' · ' + q.type + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ' + wCls + '">' + q.weight + '</span>' +
+            '</div>' +
+            '<span class="text-[11px] text-slate-400 shrink-0">' + q.tag + '</span>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line break-words">' + escHtml(q.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          (done ? '<div class="rounded-xl p-3 text-xs leading-relaxed break-words ' + (isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80') + '"><strong>' + (isRight ? '✅ Explanation: ' : '💡 Mistake Review (Added to Mistake Notebook): ') + '</strong>' + q.exp + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+
+      var q = examQuestions.find(function (item) { return item.id === qId; });
+      if (q && optIdx !== q.ans) {
+        var uid = 'L6_' + qId;
+        var existIdx = state.mistakes.findIndex(function (m) { return m.uid === uid; });
+        var rec = {
+          uid: uid,
+          lessonTag: 'Lesson 6 · Q' + qId,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts,
+          ans: q.ans,
+          exp: q.exp,
+          mastered: false
+        };
+        if (existIdx === -1) state.mistakes.unshift(rec);
+        else state.mistakes[existIdx] = rec;
+      }
+
+      saveState();
+      refreshQuizMetrics();
+      renderExam();
+      renderNotebook();
+    }
+
+    function refreshQuizMetrics() {
+      var keys = Object.keys(state.answers);
+      var right = 0;
+      var wrong = 0;
+      examQuestions.forEach(function (q) {
+        var u = state.answers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-quiz-cnt').textContent = keys.length;
+      document.getElementById('quiz-score-num').textContent = right;
+      document.getElementById('quiz-wrong-num').textContent = wrong;
+      document.getElementById('quiz-acc-num').textContent = (keys.length === 0 ? 0 : Math.round((right / keys.length) * 100)) + '%';
+      if (keys.length === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: examQuestions.length });
+      }
+    }
+
+    function openNotebookView() {
+      document.getElementById('top-nav-header').classList.add('hidden');
+      document.getElementById('main-classroom-view').classList.add('hidden');
+      document.getElementById('fab-notebook-btn').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      renderNotebook();
+      window.scrollTo(0, 0);
+    }
+
+    function closeNotebookView() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMistakeMastered(uid) {
+      var m = state.mistakes.find(function (item) { return item.uid === uid; });
+      if (m) {
+        m.mastered = !m.mastered;
+        saveState();
+        renderNotebook();
+      }
+    }
+
+    function pickNotebookRetry(uid, idx) {
+      retryPick[uid] = idx;
+      saveNotebook();
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      document.getElementById('notebook-remain-num').textContent = remain;
+      var badge = document.getElementById('fab-notebook-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      var box = document.getElementById('notebook-items-container');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="premium-card p-8 text-center space-y-2">' +
+          '<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto text-lg font-bold">✓</div>' +
+          '<p class="text-xs sm:text-sm font-semibold text-slate-700">Your Mistake Notebook is clear — zero items to master!</p>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(function (m) {
+        var chosen = retryPick[m.uid];
+        var done = chosen !== undefined;
+        var optsHtml = m.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) cls += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800 cursor-pointer';
+          else if (idx === m.ans) { cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (idx === chosen) { cls += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Missed</span>'; }
+          else cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return '<button type="button" onclick="pickNotebookRetry(\'' + m.uid + '\', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 ' + (m.mastered ? 'border-emerald-200 opacity-85' : 'border-rose-200') + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">' + m.lessonTag + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">' + m.tag + '</span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleMistakeMastered(\'' + m.uid + '\')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ' + (m.mastered ? 'pill-gray' : 'pill-blue') + '">' + (m.mastered ? '✅ Mastered' : '✅ Mark Mastered') + '</button>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line break-words">' + escHtml(m.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          '<div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-xs text-slate-700 break-words"><strong>💡 Explanation: </strong>' + m.exp + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function copyReport(btn) {
+      var pCnt = state.passed.filter(Boolean).length;
+      var ansCnt = Object.keys(state.answers).length;
+      var coreRight = 0, coreTotal = 0, basicRight = 0, basicTotal = 0;
+      var wrongs = [];
+
+      examQuestions.forEach(function (q) {
+        if (q.weight === 'Core High-Frequency') coreTotal++;
+        else basicTotal++;
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.weight === 'Core High-Frequency') coreRight++;
+            else basicRight++;
+          } else {
+            wrongs.push('Q' + q.id + '(' + q.tag + ')');
+          }
+        }
+      });
+
+      var right = coreRight + basicRight;
+      var acc = ansCnt === 0 ? 0 : Math.round((right / ansCnt) * 100);
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      var report = [
+        '📊 [Interactive Software Engineering Tutor · Lesson 6 Score Report]',
+        'Student: Learner | Lesson: Lesson 6: Function Encapsulation & Modular Reuse',
+        '💻 Practice Steps Completed: ' + pCnt + ' / 4 Steps',
+        '📝 Practice Exam Score: ' + right + ' / 20 Questions (Answered ' + ansCnt + ', Accuracy ' + acc + '%)',
+        '   - Core High-Frequency: ' + coreRight + ' / ' + coreTotal + ' ｜ Foundational Concepts: ' + basicRight + ' / ' + basicTotal,
+        '📕 Missed Questions: ' + (wrongs.length > 0 ? wrongs.join(', ') : 'None (100% Score!)'),
+        '📚 Mistake Notebook Pending: ' + remain + ' item(s)',
+        '💻 Step 4 Practice Code:\n' + ((state.drafts[3] || '').trim() || '(Not filled yet)'),
+        'Ready for review and Lesson 7!'
+      ].join('\n');
+
+      var pre = document.getElementById('report-preview');
+      pre.textContent = report;
+      pre.classList.remove('hidden');
+
+      var ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✅ Score Report Copied! Paste it into your notes or chat';
+        btn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md';
+      } catch (e) {
+        btn.textContent = 'Report generated — long-press the text below to copy';
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 9. Centered Instant Study Assistant Modal ====================
+    function openAssistModal() {
+      document.getElementById('assist-modal').classList.remove('hidden');
+    }
+
+    function closeAssistModal() {
+      document.getElementById('assist-modal').classList.add('hidden');
+    }
+
+    function appendAssistMsg(role, text) {
+      var log = document.getElementById('assist-chat-log');
+      var div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = '<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = '<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">TA</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function quickAssist(btn, type) {
+      setPillClicked(btn);
+      var code = (document.getElementById('practice-code-area').value || '').trim();
+      if (type === 'inspect') {
+        appendAssistMsg('user', 'Inspect my current editor code');
+        if (!code) appendAssistMsg('bot', 'Your practice editor is currently empty! Switch to "2. Practice" to write code, or click "💡 Fill Reference Solution".');
+        else if (/[“”‘’（）；，【】［］]/.test(code)) appendAssistMsg('bot', '🔍 Found [Non-ASCII / Full-Width Punctuation] (such as “” or ；). Replace them with standard ASCII characters and run again!');
+        else if (state.stepIdx > 0 && code.indexOf('return') === -1) appendAssistMsg('bot', '⚠️ Your function is missing a return statement! Remember to use return so the caller receives the output instead of undefined.');
+        else appendAssistMsg('bot', '🔍 Your editor code syntax looks clean:\n' + code + '\n\nClick "Close" and press the green "▶ Run Code & Auto-Grade" button!');
+      } else {
+        appendAssistMsg('user', 'What\'s the difference between return and console.log?');
+        appendAssistMsg('bot', 'Here is an easy way to remember:\n1. console.log() only prints a value to the screen for humans to read (like a paper receipt—you cannot reuse it in math or variables);\n2. return hands the finished value back to whoever called the function so it can be stored in a variable or passed into other functions, and immediately exits the function!');
+      }
+    }
+
+    function sendAssistMsg() {
+      var inp = document.getElementById('assist-input');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendAssistMsg('user', txt);
+      if (txt.indexOf('return') !== -1 || txt.indexOf('undefined') !== -1) {
+        appendAssistMsg('bot', 'Forgetting a return statement inside a function—or forgetting parentheses () when calling it—will prevent you from getting your expected result. Always return the output at the end and invoke with functionName(args)!');
+      } else {
+        appendAssistMsg('bot', 'Got your question: "' + txt + '"! Feel free to paste your code or question into your study chat anytime if you want a deeper walkthrough.');
+      }
+    }
+
+    // ==================== 10. Immediate Startup Initialization ====================
+    loadSavedNotebook();
+    renderAccordions();
+    renderMicroscope();
+    renderSyntaxChips();
+    selectPracticeStep(state.stepIdx || 0, true);
+    refreshQuizMetrics();
+    renderExam();
+    renderNotebook();
+    switchTab(state.tab || 'learn');
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
