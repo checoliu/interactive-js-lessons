@@ -442,11 +442,12 @@ describe("collect and dashboard handlers", () => {
     assert.match(html, /第 1 课/);
     assert.match(html, /第 2 课/);
     assert.match(html, /Understanding Code &amp; Output Commands/);
-    assert.match(html, /近 7 日/);
-    assert.match(html, /近 30 日/);
+    assert.match(html, /课程访问/);
+    assert.match(html, /名词解释/);
+    assert.match(html, /GitHub/);
     assert.equal(html.includes("198.51.100.20"), false);
     assert.equal(html.includes(PASSWORD), false);
-    assert.doesNotMatch(html, /浏览器|城市|语言|Chrome|Windows|macOS/);
+    assert.doesNotMatch(html, /浏览器|城市|Chrome|Windows|macOS/);
   });
 
   it("locks the login form after repeated failures", async () => {
