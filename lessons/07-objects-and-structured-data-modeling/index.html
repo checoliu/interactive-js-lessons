@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive JS Lessons · Lesson 7: Objects &amp; Structured Data Modeling</title>
+  <meta name="description" content="Lesson 7: Objects &amp; Structured Data Modeling — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/07-objects-and-structured-data-modeling/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 7: Objects &amp; Structured Data Modeling" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on objects and structured data modeling: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/07-objects-and-structured-data-modeling/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-7.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 7 — Objects &amp; Structured Data Modeling" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 7: Objects &amp; Structured Data Modeling" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on objects and structured data modeling: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-7.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 7 — Objects &amp; Structured Data Modeling" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Globally disable programming font ligatures so ===, !==, =>, ++, <= always render as distinct symbols */
+    * {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    code, pre, textarea, .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #64748B;
+      box-shadow: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-slate-800 pb-12 overflow-x-hidden antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Dark Frosted Glass Pill Navigation Bar (Symmetrical 3 Equal Columns) -->
+  <header id="top-nav-header" class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5 w-full">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1.5 grid grid-cols-3 gap-1.5" role="tablist">
+      <button id="tab-btn-learn" type="button" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        2. Practice (<span id="top-practice-count">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center">
+        3. Exam (<span id="top-quiz-count">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Learning View (Vertical Document Flow, Zero Horizontal Scroll) ==================== -->
+  <main id="main-classroom-view" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4 w-full">
+
+    <!-- ==================== TAB 1: 1. Lecture ==================== -->
+    <section id="view-learn" class="space-y-4">
+      <!-- Intro Welcome Card -->
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+          👋 <strong class="text-slate-900">Welcome, Learner!</strong> In Lesson 5, arrays (<code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono-code text-xs font-semibold">[]</code>) stored ordered lists of similar items; in Lesson 7, <strong class="text-blue-700">Objects (<code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">{ key: value }</code>)</strong> bundle multiple attributes of a single entity into one structured record—such as a vocabulary flashcard (<code class="font-mono-code text-xs text-slate-800">{ word: "focus", meaning: "concentration", level: 3 }</code>) or a pet profile (<code class="font-mono-code text-xs text-slate-800">{ name: "Pudding", age: 2, isVaccinated: true }</code>)!
+        </p>
+      </div>
+
+      <!-- I. Four Core Foundations of Objects -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Core Foundations of Objects (Beginner Essentials)</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to expand</span>
+        </div>
+        <div id="accordion-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- II. Line-by-Line + Token-by-Token Code Microscope -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Token-by-Token Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugMode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            🔍 Compare Common Bugs
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <!-- High-Contrast Pure White Code Block -->
+          <div class="rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200 rounded-t-xl">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="code-title-label" class="ml-1.5 text-xs font-mono-code font-bold text-slate-800 truncate">wordCard.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium shrink-0">👆 Click any line to explain</span>
+            </div>
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm bg-white rounded-b-xl"></div>
+          </div>
+
+          <!-- Active Line Detailed Explanation -->
+          <div id="line-explain-box" class="rounded-xl bg-blue-50/75 border border-blue-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+
+          <!-- 7 Syntax Parts Breakdown (flex-wrap, no horizontal scroll) -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">🧩 Token-by-Token Breakdown (Click a token to inspect)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens</span>
+            </div>
+            <div id="syntax-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="syntax-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed break-words">
+              Click any syntax token above (such as <code class="font-mono-code text-blue-700 font-bold">{}</code>, <code class="font-mono-code text-emerald-700 font-bold">:</code>, or <code class="font-mono-code text-purple-700 font-bold">.</code>) to see its meaning and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- III. Core Syntax Quick Reference (Responsive 3-Column Table) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Mobile-friendly layout</span>
+        </div>
+
+        <div class="premium-card">
+          <table class="table-fixed w-full border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                <th class="w-[25%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tl-2xl">Syntax Category</th>
+                <th class="w-[38%] py-2.5 px-2 text-left break-words whitespace-normal">Code Example</th>
+                <th class="w-[37%] py-2.5 px-2 text-left break-words whitespace-normal rounded-tr-2xl">How JS Handles It</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-blue-700 align-top break-words whitespace-normal">Dot notation read</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">card.word</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Directly retrieves the matching property value by exact key name (case-sensitive)
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-emerald-700 align-top break-words whitespace-normal">Update / add property</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">card.level = 3;</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Overwrites existing key if present, or dynamically attaches a new key (works even with <code class="font-mono-code text-slate-800">const</code>)
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-purple-700 align-top break-words whitespace-normal">Array of objects</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">wordList[0].word</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  First accesses the 1st object via <code class="font-mono-code text-slate-800">[0]</code>, then reads its field via <code class="font-mono-code text-slate-800">.word</code>
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-amber-700 align-top break-words whitespace-normal">Missing property</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-slate-800 break-words whitespace-normal">card.author</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 align-top break-words whitespace-normal leading-relaxed">
+                  Does not throw an error; silently returns <strong class="text-slate-900">undefined</strong> (helpful for spotting typos)
+                </td>
+              </tr>
+              <tr>
+                <td class="w-[25%] py-2.5 px-2 font-semibold text-rose-600 align-top break-words whitespace-normal">Common bug: = inside object</td>
+                <td class="w-[38%] py-2.5 px-2 align-top break-words whitespace-normal">
+                  <code class="font-mono-code text-[11px] text-rose-600 break-words whitespace-normal">{ word = "hi" }</code>
+                </td>
+                <td class="w-[37%] py-2.5 px-2 text-rose-700 font-medium align-top break-words whitespace-normal leading-relaxed">
+                  Throws <code class="font-mono-code">SyntaxError</code>! Object literals must use a colon <code class="font-mono-code">:</code> between key and value
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom CTA Button -->
+      <div class="pt-1">
+        <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20">
+          Got it! Enter "2. Practice" Sandbox →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 2. Practice (0/4) ==================== -->
+    <section id="view-practice" class="hidden space-y-3.5">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Practice Tasks (Complete all 4 steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <span id="practice-step-badge" class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold">
+            Step 1 of 4 · Create a Pet Object
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug break-words"></h2>
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+      </div>
+
+      <!-- Dark Code Editor Sandbox -->
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 rounded-t-2xl">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="ml-1.5 text-xs font-mono-code text-slate-300 truncate">dataModel.js</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resetStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Token Toolbar (flex-wrap, no horizontal scroll) -->
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-400">Quick Tokens:</span>
+          <button type="button" onclick="insertToken('{}')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono-code text-xs border border-slate-700">{}</button>
+          <button type="button" onclick="insertToken(': ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono-code text-xs border border-slate-700">:</button>
+          <button type="button" onclick="insertToken(', ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-xs border border-slate-700">,</button>
+          <button type="button" onclick="insertToken('.')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-indigo-300 font-mono-code text-xs border border-slate-700">.</button>
+          <button type="button" onclick="insertToken('[]')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-purple-300 font-mono-code text-xs border border-slate-700">[]</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono-code text-xs border border-slate-700">console.log()</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-gutter" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-4 shrink-0">1</div>
+          <textarea
+            id="practice-code-area"
+            rows="7"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="onEditorInput()"
+            placeholder="// Write your JavaScript object modeling code here..."
+            class="flex-1 min-w-0 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-600"
+          ></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGrade()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1 rounded-b-2xl">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-badge">Ready</span>
+          </div>
+          <pre id="terminal-output" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Click Run to execute your code...</pre>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 3. Exam (0/20) ==================== -->
+    <section id="view-quiz" class="hidden space-y-3.5">
+      <!-- Score & Accuracy Header Card -->
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 7 Practice Exam (Weighted Selection)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple Choice + 6 True/False · 20 Questions Total</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600"><span id="quiz-score-num">0</span><span class="text-xs font-normal text-slate-400"> / 20</span></div>
+            <div class="text-[11px] text-slate-500">Accuracy <span id="quiz-acc-num" class="font-semibold text-slate-700">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-500">16 Object Core · 4 Lesson 6 Review</span>
+          <button id="btn-only-mistakes" type="button" onclick="toggleWrongFilter(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            📕 Mistakes Only (<span id="mistake-filter-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- 20 Exam Questions List Container -->
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <!-- Study Report Card -->
+      <div class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">📊 Study Report (Share Upon Completion)</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed break-words">Click the button below to summarize your passed practice steps, exam accuracy, category breakdown, missed questions, and Step 4 code, then copy and share your progress.</p>
+        </div>
+        <button id="btn-copy-report" type="button" onclick="copyReport(this)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-md">
+          📋 Generate &amp; Copy Study Report
+        </button>
+        <pre id="report-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono-code text-[11px] text-slate-300 whitespace-pre-wrap break-words leading-relaxed"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== Full-Screen Mistake Notebook View ==================== -->
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-12 space-y-3.5 w-full">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-xs border border-slate-200 sticky top-2.5 z-30">
+      <button type="button" onclick="closeNotebookView()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap shrink-0">📕 Mistake Notebook</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap shrink-0">
+        Pending <span id="nb-pending-count">0</span>
+      </span>
+    </div>
+
+    <div id="notebook-items-container" class="space-y-3"></div>
+  </section>
+
+  <!-- ==================== Bottom-Left Floating Circular Mistake Notebook Button (48px x 48px) ==================== -->
+  <button
+    id="fab-notebook-btn"
+    type="button"
+    onclick="openNotebookView()"
+    aria-label="Open Mistake Notebook"
+    class="fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-white border-2 border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-50"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-notebook-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ==================== Bottom-Right Floating Circular Study Assistant Button (48px x 48px) ==================== -->
+  <button
+    id="fab-assist-btn"
+    type="button"
+    onclick="openAssistModal()"
+    aria-label="Open Study Assistant"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 border-2 border-white text-white shadow-lg flex items-center justify-center hover:bg-blue-500"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <!-- ==================== Centered Instant Study Assistant Modal ==================== -->
+  <div id="assist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 p-4 flex items-center justify-center" onclick="if(event.target===this) closeAssistModal()">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[82vh]">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">AI</div>
+          <h3 class="text-sm font-bold text-slate-900 truncate">Study Assistant · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistModal()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+          Close
+        </button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="quickAssist(this, 'inspect')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          🔍 Inspect my current sandbox code
+        </button>
+        <button type="button" onclick="quickAssist(this, 'dot_vs_bracket')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          ❓ When to use dot . vs brackets []?
+        </button>
+        <label class="pill-blue rounded-full px-3 py-1 text-xs font-medium cursor-pointer inline-flex items-center gap-1">
+          <span>🖼️ Upload error screenshot</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleAssistImage(this)" />
+        </label>
+      </div>
+
+      <div id="assist-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] break-words">
+            Hello! If you run into a <code class="font-mono-code text-rose-600 font-semibold">SyntaxError</code> while writing objects (such as using <code class="font-mono-code">=</code> instead of <code class="font-mono-code">:</code> inside <code class="font-mono-code">{}</code> or missing a comma) or get <code class="font-mono-code text-rose-600 font-semibold">undefined</code>, tap a <strong>blue diagnostic button</strong> above or upload an error screenshot!
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <input
+          id="assist-input"
+          type="text"
+          placeholder="Ask a question..."
+          onkeydown="if(event.key==='Enter') sendAssistMsg()"
+          class="flex-1 min-w-0 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+        <button type="button" onclick="sendAssistMsg()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    var NOTEBOOK_STORAGE_KEY = 'ijsl_lesson7_notebook_v1';
+
+    function notebookPersistsHere(hostname) {
+      return hostname === 'checoliu.github.io';
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retries) {
+      return {
+        items: mistakes.map(function (m) {
+          var item = { uid: m.uid, done: m.mastered === true };
+          if (Number.isInteger(retries[m.uid])) item.retry = retries[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== 'string' || !raw) return null;
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      var mistakes = [];
+      var retries = {};
+      var seen = {};
+      data.items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var match = typeof item.uid === 'string' && /^L7_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        var id = Number(match[1]);
+        var q = questions.find(function (question) { return question.id === id; });
+        if (!q) return;
+        var uid = 'L7_' + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid: uid,
+          lessonTag: 'Lesson 7 · Q' + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          mastered: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes: mistakes, retries: retries };
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      var raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === '') return;
+      var parsed = readNotebookRecord(raw, examQuestions);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(function (uid) { retryPick[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryPick)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function setPillClicked(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 2. Lecture Data ====================
+    var foundationItems = [
+      {
+        id: 'f1',
+        title: '① What is an Object & Key-Value Pairs (key: value)?',
+        html: '<p><strong class="text-slate-900">Plain-English Analogy:</strong> An array (<code class="font-mono-code">[]</code>) is like a row of lockers identified only by index numbers (0, 1, 2); an <strong class="text-blue-700">Object</strong> is a labeled profile card wrapped in curly braces <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700 font-bold">{}</code>, where each entry is a <strong>key + colon (:) + value</strong> pair separated by commas <code class="font-mono-code font-bold">,</code>.</p><p><strong class="text-slate-900">Real-World Data Modeling:</strong> A vocabulary flashcard can be modeled as <code class="font-mono-code text-slate-900">{ word: "focus", meaning: "concentration", level: 3 }</code>, and a pet profile can be modeled as <code class="font-mono-code text-slate-900">{ name: "Pudding", age: 2, isVaccinated: true }</code>.</p>'
+      },
+      {
+        id: 'f2',
+        title: '② Dot Notation (obj.key) & Modifying / Adding Properties',
+        html: '<p><strong class="text-slate-900">Reading with Dot Notation:</strong> Place a dot after the object name followed by the exact property key to read its value—for example, <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700 font-bold">wordCard.word</code> evaluates to <code class="font-mono-code">"focus"</code> (property names are strictly case-sensitive).</p><p><strong class="text-slate-900">Updating &amp; Adding Properties:</strong> Use <code class="font-mono-code">=</code> to update an existing property (<code class="font-mono-code text-emerald-700 font-bold">wordCard.level = 4;</code>), or assign to a brand-new key (<code class="font-mono-code text-emerald-700 font-bold">wordCard.isMastered = true;</code>) to attach it dynamically. Even objects declared with <code class="font-mono-code">const</code> allow mutating and adding properties.</p>'
+      },
+      {
+        id: 'f3',
+        title: '③ Bracket Notation (obj["key"]): When Is It Required?',
+        html: '<p><strong class="text-slate-900">Two Scenarios Where Brackets Are Mandatory:</strong></p><p>1️⃣ <strong>Dynamic property names stored in a variable</strong>: Given <code class="font-mono-code text-slate-900">const fieldName = "meaning";</code>, writing <code class="font-mono-code text-rose-600">wordCard.fieldName</code> looks literally for a key named <code class="font-mono-code">fieldName</code> (returning <code class="font-mono-code">undefined</code>). You must write <code class="px-1.5 py-0.5 rounded bg-purple-50 font-mono-code text-purple-700 font-bold">wordCard[fieldName]</code> (without quotes) so JS resolves the variable to <code class="font-mono-code">"meaning"</code>!</p><p>2️⃣ <strong>Keys containing spaces or hyphens</strong>: Keys like <code class="font-mono-code">pet["last-check"]</code> can only be read using bracket notation with quotes.</p>'
+      },
+      {
+        id: 'f4',
+        title: '④ The Power Duo: Array of Objects',
+        html: '<p><strong class="text-slate-900">Production Data Structure:</strong> Almost every list in real applications combines an <strong>outer array + inner objects</strong>! For example, a flashcard deck looks like:<br><code class="block mt-1.5 p-2 rounded-lg bg-slate-100 font-mono-code text-xs text-slate-800 break-words">const wordList = [<br>&nbsp;&nbsp;{ word: "focus", score: 90 },<br>&nbsp;&nbsp;{ word: "habit", score: 65 }<br>];</code></p><p class="mt-1.5"><strong class="text-slate-900">Two-Step Chained Access:</strong> First index the array with <code class="font-mono-code text-blue-700 font-bold">wordList[0]</code> to grab the first object, then chain <code class="font-mono-code text-emerald-700 font-bold">.word</code>—writing <code class="px-1.5 py-0.5 rounded bg-blue-50 font-mono-code text-blue-700 font-bold">wordList[0].word</code>—to read <code class="font-mono-code">"focus"</code>!</p>'
+      }
+    ];
+
+    var normalLines = [
+      {
+        num: 1,
+        html: '<span class="text-slate-400">// Vocabulary flashcard data model</span>',
+        exp: '<strong>Line 1 (Comment):</strong> Lines starting with <code class="font-mono-code font-bold">//</code> are comments ignored by JavaScript, documenting that this object models a vocabulary flashcard.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900 font-semibold">card</span> = { <span class="text-purple-700">word</span>: <span class="text-emerald-700">"focus"</span>, <span class="text-purple-700">level</span>: <span class="text-amber-700 font-semibold">2</span>, <span class="text-purple-700">mastered</span>: <span class="text-blue-700 font-semibold">false</span> };',
+        exp: '<strong>Line 2 (Create Object):</strong> Uses curly braces <code class="font-mono-code text-blue-700 font-bold">{}</code> to create an object with 3 key-value pairs, connecting each key and value with a colon <code class="font-mono-code font-bold">:</code> and separating entries with commas <code class="font-mono-code font-bold">,</code>.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-slate-900">card</span>.<span class="text-purple-700">level</span> = <span class="text-amber-700 font-semibold">3</span>;',
+        exp: '<strong>Line 3 (Update Existing Property):</strong> Uses dot notation <code class="font-mono-code text-blue-700 font-bold">card.level = 3;</code> to update the proficiency level from 2 to 3 (assignment outside <code class="font-mono-code">{}</code> uses <code class="font-mono-code">=</code>).'
+      },
+      {
+        num: 4,
+        html: '<span class="text-slate-900">card</span>.<span class="text-purple-700">mastered</span> = <span class="text-blue-700 font-semibold">true</span>;',
+        exp: '<strong>Line 4 (Update Boolean Flag):</strong> Sets the <code class="font-mono-code font-bold">mastered</code> property to boolean <code class="font-mono-code font-bold">true</code>.'
+      },
+      {
+        num: 5,
+        html: '<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-slate-900">card</span>.<span class="text-purple-700">word</span>, <span class="text-slate-900">card</span>.<span class="text-purple-700">level</span>);',
+        exp: '<strong>Line 5 (Read Multiple Properties via Dot Notation):</strong> Reads and prints <code class="font-mono-code font-bold">card.word</code> and <code class="font-mono-code font-bold">card.level</code>, outputting <code class="font-mono-code text-emerald-700 font-bold">focus 3</code>.'
+      }
+    ];
+
+    var bugLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">const</span> card = { <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">word = "focus"</span>, level: 2 };',
+        exp: '<strong>❌ Common Bug 1 (Using = instead of : inside {}):</strong> Inside object curly braces <code class="font-mono-code">{}</code>, keys and values must be separated by a colon <code class="font-mono-code text-emerald-700 font-bold">word: "focus"</code>. Using <code class="font-mono-code">=</code> immediately throws a <code class="font-mono-code">SyntaxError</code>!'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">const</span> pet = { <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">name: "Pudding" age: 2</span> };',
+        exp: '<strong>❌ Common Bug 2 (Missing comma between properties):</strong> Without a comma <code class="font-mono-code text-emerald-700 font-bold">,</code> between <code class="font-mono-code">"Pudding"</code> and <code class="font-mono-code">age: 2</code>, JavaScript cannot separate the two properties and throws a syntax error!'
+      },
+      {
+        num: 3,
+        html: '<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">card.Level</span>); <span class="text-slate-500">// original key is lowercase level</span>',
+        exp: '<strong>❌ Common Bug 3 (Case mismatch returns undefined):</strong> JavaScript is strictly case-sensitive. Because the key is lowercase <code class="font-mono-code">level</code>, reading <code class="font-mono-code">card.Level</code> evaluates to <code class="font-mono-code text-rose-700 font-bold">undefined</code>!'
+      }
+    ];
+
+    var syntaxParts = [
+      { sym: '{}', cls: 'bg-sky-50 text-sky-700 border-sky-200', title: '{} (Object Literal Braces)', desc: 'Creates an object container that groups multiple "key: value" pairs into a single structured entity.' },
+      { sym: ':', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: ': (Key-Value Colon)', desc: 'Used inside object curly braces to bind a property name (key) on the left to its value on the right.' },
+      { sym: ',', cls: 'bg-amber-50 text-amber-800 border-amber-200', title: ', (Property Comma Separator)', desc: 'Separates multiple key-value pairs inside an object, as well as multiple objects inside an array.' },
+      { sym: '.', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: '. (Dot Member Access Operator)', desc: 'The cleanest way to read or update a known, fixed property name (e.g., card.word or card.level = 3).' },
+      { sym: '[]', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '[] (Bracket Dynamic Access Operator)', desc: 'Required when the property name is stored inside a variable (e.g., user[key]) or contains hyphens/spaces.' },
+      { sym: 'const', cls: 'bg-cyan-50 text-cyan-800 border-cyan-200', title: 'const (Object Binding Keyword)', desc: 'Best practice for declaring objects: it prevents reassigning the variable itself while still allowing property edits and additions.' },
+      { sym: 'undefined', cls: 'bg-rose-50 text-rose-700 border-rose-200', title: 'undefined (Missing Property Result)', desc: 'Returned whenever you access a property name that does not exist on the object (or has a capitalization typo).' }
+    ];
+
+    // ==================== 3. Four Progressive Practice Steps ====================
+    var practiceSteps = [
+      {
+        badge: 'Step 1 of 4 · Create a Pet Object',
+        title: 'Create const pet = { name: "Pudding", age: 2 }; and log pet.name',
+        init: '// 1. Create the object const pet = { name: "Pudding", age: 2 };\n\n// 2. Print the pet\'s name using console.log(pet.name);\n',
+        ref: 'const pet = { name: "Pudding", age: 2 };\nconsole.log(pet.name);',
+        guide: [
+          '<p>1️⃣ Define a structured pet record: <code class="font-mono-code font-bold text-slate-900">const pet = { name: "Pudding", age: 2 };</code> (make sure to use <code class="font-mono-code">:</code> and <code class="font-mono-code">,</code>).</p>',
+          '<p>2️⃣ Below it, write <code class="font-mono-code font-bold text-blue-700">console.log(pet.name);</code> and click Run to output <code class="font-mono-code font-bold text-emerald-700">Pudding</code>!</p>'
+        ],
+        check: function (code, logs) {
+          if (code.indexOf('{') === -1 || code.indexOf(':') === -1 || code.indexOf('.name') === -1) {
+            return { pass: false, msg: 'Use curly braces {} and a colon : to create an object with a name property, then read it via pet.name!' };
+          }
+          if (logs.join(' ').indexOf('Pudding') !== -1) {
+            return { pass: true, msg: 'Awesome! You created your first structured object and accessed its property with dot notation. Step 2 is now unlocked!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (logs.join(' ') || 'empty') + '". Make sure your code prints Pudding!' };
+        }
+      },
+      {
+        badge: 'Step 2 of 4 · Update & Add Properties',
+        title: 'Update card.score to 95, add card.passed = true, and print both',
+        init: 'const card = { word: "focus", score: 60 };\n// 1. Update card.score to 95\n// 2. Add a new property card.passed = true;\n// 3. Log both card.score and card.passed\n',
+        ref: 'const card = { word: "focus", score: 60 };\ncard.score = 95;\ncard.passed = true;\nconsole.log(card.score, card.passed);',
+        guide: [
+          '<p>1️⃣ Write <code class="font-mono-code font-bold text-blue-700">card.score = 95;</code> to overwrite the initial score of 60.</p>',
+          '<p>2️⃣ Write <code class="font-mono-code font-bold text-blue-700">card.passed = true;</code> to dynamically attach a new boolean property.</p>',
+          '<p>3️⃣ Print both values using <code class="font-mono-code font-bold text-slate-900">console.log(card.score, card.passed);</code> so the terminal outputs <code class="font-mono-code font-bold text-emerald-700">95</code> and <code class="font-mono-code font-bold text-emerald-700">true</code>!</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('card.score') === -1 || code.indexOf('card.passed') === -1) {
+            return { pass: false, msg: 'Make sure you both update card.score and add card.passed before logging!' };
+          }
+          if (joined.indexOf('95') !== -1 && joined.indexOf('true') !== -1) {
+            return { pass: true, msg: 'Great job! You now know how to mutate existing properties and dynamically attach new ones to an object.' };
+          }
+          return { pass: false, msg: 'Current output is "' + (joined || 'empty') + '". Both 95 and true must be printed.' };
+        }
+      },
+      {
+        badge: 'Step 3 of 4 · Dynamic Bracket Access',
+        title: 'Use bracket notation user[key] to dynamically read and print "Lead"',
+        init: 'const user = { city: "Seattle", role: "Lead" };\nconst key = "role";\n// Use console.log(user[key]); to dynamically read and print "Lead"\n',
+        ref: 'const user = { city: "Seattle", role: "Lead" };\nconst key = "role";\nconsole.log(user[key]);',
+        guide: [
+          '<p>1️⃣ The variable <code class="font-mono-code font-bold text-slate-900">key</code> holds the string <code class="font-mono-code">"role"</code>.</p>',
+          '<p>2️⃣ Write <code class="font-mono-code font-bold text-blue-700">console.log(user[key]);</code> (do not put quotes around <code class="font-mono-code">key</code> inside the brackets) to print <code class="font-mono-code font-bold text-emerald-700">Lead</code>!</p>'
+        ],
+        check: function (code, logs) {
+          if (code.indexOf('user[key]') === -1) {
+            return { pass: false, msg: 'Use bracket notation user[key] to read the property dynamically (do not hardcode user.role)!' };
+          }
+          if (logs.join(' ').indexOf('Lead') !== -1) {
+            return { pass: true, msg: 'Spot on! Whenever a property name lives inside a variable, bracket notation user[key] is the way to go.' };
+          }
+          return { pass: false, msg: 'Current output is "' + (logs.join(' ') || 'empty') + '". Check that key inside user[key] does not have quotes around it.' };
+        }
+      },
+      {
+        badge: 'Step 4 of 4 · Array of Objects Capstone',
+        title: 'Print the 2nd task\'s title (tasks[1].title) and total task count (tasks.length)',
+        init: 'const tasks = [\n  { title: "Review vocab", done: true },\n  { title: "Write code", done: false }\n];\n// Print the 2nd task\'s title tasks[1].title and total count tasks.length below\n',
+        ref: 'const tasks = [\n  { title: "Review vocab", done: true },\n  { title: "Write code", done: false }\n];\nconsole.log(tasks[1].title);\nconsole.log(tasks.length);',
+        guide: [
+          '<p>1️⃣ Since array indices start at 0, the 2nd task object is <code class="font-mono-code font-bold text-slate-900">tasks[1]</code>, and its title is <code class="font-mono-code font-bold text-blue-700">tasks[1].title</code>.</p>',
+          '<p>2️⃣ Also log <code class="font-mono-code font-bold text-blue-700">tasks.length</code> so the terminal outputs <code class="font-mono-code font-bold text-emerald-700">Write code</code> and <code class="font-mono-code font-bold text-emerald-700">2</code>!</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('[1]') === -1 || code.indexOf('.title') === -1 || code.indexOf('.length') === -1) {
+            return { pass: false, msg: 'Use tasks[1].title to read the 2nd task title and tasks.length to read the array length!' };
+          }
+          if (joined.indexOf('Write code') !== -1 && joined.indexOf('2') !== -1) {
+            return { pass: true, msg: '🎉 Congratulations on completing all 4 practice steps! You have mastered the Array of Objects pattern used across real-world apps. Head to "3. Exam" next!' };
+          }
+          return { pass: false, msg: 'Current output is "' + (joined || 'empty') + '". Make sure it prints both Write code and 2.' };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Practice Exam Questions (Exact Shuffled Answer Indices) ====================
+    // MCQ (1-14) answer indices: [2, 0, 3, 1, 0, 2, 1, 3, 2, 0, 1, 3, 0, 2]
+    // T/F (15-20) answer indices: [1, 0, 1, 0, 0, 1]
+    var examQuestions = [
+      { id: 1, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Object Literal Syntax', q: 'When creating an object in JavaScript, which symbol connects a property key and its value inside curly braces {}?', opts: ['A. Equals sign =', 'B. Semicolon ;', 'C. Colon : (for example, { word: "focus", level: 2 })', 'D. Arrow =>'], ans: 2, exp: 'C is correct. Inside object curly braces, a colon : connects each key and value, and commas , separate multiple properties.' },
+      { id: 2, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Dot Notation Read', q: 'Given const pet = { name: "Mochi", age: 3, breed: "Shorthair" };, what is the cleanest way to read the pet\'s age (3)?', opts: ['A. pet.age', 'B. pet[1]', 'C. pet(age)', 'D. pet->age'], ans: 0, exp: 'A is correct. Objects are keyed by property names rather than numeric indices, so pet.age directly retrieves 3.' },
+      { id: 3, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Accessing Missing Property', q: 'Given const card = { word: "habit", level: 2 };, what does console.log(card.Level); (capital L instead of lowercase l) output?', opts: ['A. 2', 'B. "level"', 'C. 0', 'D. undefined (JavaScript is strictly case-sensitive and returns undefined when Level is not found)'], ans: 3, exp: 'D is correct. Accessing a nonexistent key or mistyping its capitalization does not crash—it returns undefined.' },
+      { id: 4, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Bracket Dynamic Access', q: 'Given const user = { city: "Austin", role: "Student" }; and const prop = "city";, which expression evaluates to "Austin"?', opts: ['A. user.prop', 'B. user[prop] (No quotes inside brackets allows JS to resolve the variable prop to "city")', 'C. user["prop"]', 'D. user(prop)'], ans: 1, exp: 'B is correct. Both user.prop and user["prop"] look for a literal key named "prop"; only user[prop] reads the variable\'s value.' },
+      { id: 5, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Mutating const Objects', q: 'What does the following code print to the console?\nconst book = { title: "JS Basics", pages: 100 };\nbook.pages = 120;\nconsole.log(book.pages);', opts: ['A. 120 (const locks the variable binding, while properties inside the object remain mutable)', 'B. 100', 'C. undefined', 'D. TypeError'], ans: 0, exp: 'A is correct. Objects declared with const allow modifying or adding properties; only reassigning book = {} is forbidden.' },
+      { id: 6, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Array of Objects Access', q: 'Given a flashcard list:\nconst list = [\n  { word: "focus", score: 90 },\n  { word: "review", score: 75 }\n];\nHow do you retrieve the second word\'s score (75)?', opts: ['A. list[2].score', 'B. list.score[1]', 'C. list[1].score (Index [1] selects the 2nd object, and .score reads its property)', 'D. list[0].score'], ans: 2, exp: 'C is correct. Array indexing starts at 0, so list[1] accesses the second object and .score reads 75.' },
+      { id: 7, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Adding New Properties', q: 'Given const task = { title: "Study 20 words" };, what happens after running task.done = false;?', opts: ['A. Throws an error because done did not exist initially', 'B. { title: "Study 20 words", done: false } (The new done property is dynamically added)', 'C. { done: false }', 'D. The object remains unchanged'], ans: 1, exp: 'B is correct. Assigning to a nonexistent property key automatically attaches that key-value pair to the object.' },
+      { id: 8, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Deleting Object Properties', q: 'Which syntax permanently removes property b from const item = { a: 1, b: 2 };?', opts: ['A. item.pop("b");', 'B. remove item.b;', 'C. item.b = delete;', 'D. delete item.b;'], ans: 3, exp: 'D is correct. JavaScript uses the delete operator (delete item.b;) to remove a property from an object.' },
+      { id: 9, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Missing Comma SyntaxError', q: 'Which object declaration immediately throws a SyntaxError?', opts: ['A. const a = { x: 1, y: 2 };', 'B. const a = {};', 'C. const a = { x: 1 y: 2 }; (Missing comma between the two key-value pairs)', 'D. const a = { name: "App" };'], ans: 2, exp: 'C is correct. Multiple key-value pairs inside an object literal must be separated by commas.' },
+      { id: 10, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Passing Objects to Functions', q: '[Lesson 6 Review] What does calling printPet({ name: "Mochi", age: 1 }) print?\nfunction printPet(petObj) {\n  console.log(petObj.name + " is " + petObj.age + " year old");\n}', opts: ['A. Mochi is 1 year old', 'B. petObj.name is petObj.age year old', 'C. undefined is undefined year old', 'D. ReferenceError'], ans: 0, exp: 'A is correct. Passing an entire object as an argument allows the function to read petObj.name and petObj.age cleanly.' },
+      { id: 11, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Returning Objects from Functions', q: '[Lesson 6 Review] Consider this factory function:\nfunction createCard(w) {\n  return { word: w, count: 0 };\n}\nAfter const c = createCard("resilient");, what is c.count?', opts: ['A. undefined', 'B. 0 (The function returns a newly constructed object with count initialized to 0)', 'C. "resilient"', 'D. SyntaxError'], ans: 1, exp: 'B is correct. Functions can return freshly built objects directly, a core pattern in data modeling.' },
+      { id: 12, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Looping Over Object Arrays', q: 'Given an array words containing 10 word objects, how should you log each object\'s word property inside a standard for loop?', opts: ['A. console.log(words.word);', 'B. console.log(words[0].word);', 'C. console.log(i.word);', 'D. console.log(words[i].word);'], ans: 3, exp: 'D is correct. Each iteration accesses the i-th object via words[i] and reads its .word property.' },
+      { id: 13, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Choosing Data Structures', q: 'If you need to store a single pet\'s name, weight, birthday, and vaccination status together, which data structure is best?', opts: ['A. An Object { name: "...", weight: 4.5, ... } (Descriptive keys clearly label each attribute)', 'B. Four unrelated standalone variables', 'C. A single boolean true', 'D. A single number'], ans: 0, exp: 'A is correct. Grouping multiple distinct fields of a single entity into an Object keeps related data cohesive and readable.' },
+      { id: 14, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Lesson 6 Review · Guard Clauses', q: '[Lesson 6 Review] Consider this safe accessor function:\nfunction getWord(card) {\n  if (!card) return "Empty card";\n  return card.word;\n}\nWhat does getWord(null) return?', opts: ['A. Throws Cannot read properties of null', 'B. undefined', 'C. "Empty card" (The early-return guard clause safely intercepts null before property access)', 'D. null'], ans: 2, exp: 'C is correct. Checking if (!card) return "Empty card"; is a classic guard clause that prevents runtime errors on null/undefined objects.' },
+
+      // --- 6 True/False Questions (Answer indices: [1, 0, 1, 0, 0, 1]) ---
+      { id: 15, weight: 'Core High-Frequency', type: 'True/False', tag: 'Numeric Indexing on Objects', q: 'Just like arrays, objects must be read using numeric index brackets such as pet[0] and pet[1] for their first and second properties.', opts: ['True', 'False'], ans: 1, exp: 'False! Objects store unordered key-value pairs and are accessed by property keys (such as pet.name), not numeric indices.' },
+      { id: 16, weight: 'Foundational Concept', type: 'True/False', tag: 'Empty Object Initialization', q: 'Writing const profile = {}; creates a valid empty object to which properties like profile.nickname = "Alex" can be added later.', opts: ['True', 'False'], ans: 0, exp: 'True! Empty curly braces {} create an empty object ready for dynamic property assignment.' },
+      { id: 17, weight: 'Core High-Frequency', type: 'True/False', tag: 'Dot Notation with Variables', q: 'Given const key = "name"; and const pet = { name: "Pudding" };, writing pet.key evaluates to "Pudding".', opts: ['True', 'False'], ans: 1, exp: 'False! pet.key looks for a literal property named "key" (returning undefined); you must use bracket notation pet[key].' },
+      { id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'Diverse Property Value Types', q: 'Different properties within the same object can hold strings, numbers, booleans, arrays, or even nested objects.', opts: ['True', 'False'], ans: 0, exp: 'True! An object\'s property values can be any valid JavaScript data type.' },
+      { id: 19, weight: 'Foundational Concept', type: 'True/False', tag: 'Role of Object Arrays', q: 'Storing multiple similarly structured objects inside an array (an Array of Objects) is the standard data format for rendering lists in frontend apps.', opts: ['True', 'False'], ans: 0, exp: 'True! Vocabulary decks, task lists, and activity feeds are all modeled as arrays of objects.' },
+      { id: 20, weight: 'Foundational Concept', type: 'True/False', tag: 'Lesson 6 Review · Arrow Function Braces', q: '[Lesson 6 Review] In const getAge = (pet) => { pet.age }; (curly braces included without return), calling getAge({ age: 2 }) still returns 2.', opts: ['True', 'False'], ans: 1, exp: 'False! Once an arrow function uses curly braces {}, you must write an explicit return pet.age; or it returns undefined.' }
+    ];
+
+    // ==================== 5. State Management (Mistake Notebook Starts Empty at 0) ====================
+    var state = {
+      tab: 'learn',
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(function (s) { return s.init; }),
+      answers: {},
+      onlyWrong: false,
+      mistakes: []
+    };
+    var bugMode = false;
+    var activeLineIdx = 0;
+    var retryPick = {};
+
+    function saveState() {
+      saveNotebook();
+    }
+
+    // ==================== 6. View Rendering & Interactions ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      var section = tab === 'learn' ? 'lecture' : tab === 'practice' ? 'practice' : tab === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tab === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tab === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(function (name) {
+        var v = document.getElementById('view-' + name);
+        var b = document.getElementById('tab-btn-' + name);
+        if (name === tab) {
+          v.classList.remove('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center';
+        } else {
+          v.classList.add('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center';
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function renderAccordions() {
+      document.getElementById('accordion-list').innerHTML = foundationItems.map(function (item) {
+        return '<div class="premium-card">' +
+          '<button type="button" onclick="toggleAcc(\'' + item.id + '\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 rounded-2xl">' +
+            '<span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">' + item.title + '</span>' +
+            '<span id="acc-arrow-' + item.id + '" class="text-blue-600 text-xs shrink-0 inline-block select-none transition-transform duration-150">▼</span>' +
+          '</button>' +
+          '<div id="acc-body-' + item.id + '" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed break-words">' +
+            item.html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function toggleAcc(id) {
+      var body = document.getElementById('acc-body-' + id);
+      var arrow = document.getElementById('acc-arrow-' + id);
+      var isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderMicroscope() {
+      var list = bugMode ? bugLines : normalLines;
+      document.getElementById('microscope-lines').innerHTML = list.map(function (line, idx) {
+        var cls = idx === activeLineIdx ? 'bg-blue-50 ring-1 ring-blue-400' : 'hover:bg-slate-50';
+        return '<div onclick="pickCodeLine(' + idx + ')" class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer ' + cls + '">' +
+          '<span class="text-slate-400 select-none w-4 text-right shrink-0">' + line.num + '</span>' +
+          '<div class="break-words whitespace-normal leading-relaxed min-w-0 flex-1">' + line.html + '</div>' +
+        '</div>';
+      }).join('');
+      document.getElementById('line-explain-box').innerHTML = list[activeLineIdx].exp;
+    }
+
+    function pickCodeLine(idx) {
+      activeLineIdx = idx;
+      renderMicroscope();
+    }
+
+    function toggleBugMode(btn) {
+      bugMode = !bugMode;
+      activeLineIdx = 0;
+      document.getElementById('code-title-label').textContent = bugMode ? 'common_errors.js' : 'wordCard.js';
+      setPillClicked(btn, bugMode ? '✨ Back to Valid Code (Clicked)' : '🔍 Compare Common Bugs (Clicked)');
+      renderMicroscope();
+    }
+
+    function renderSyntaxChips() {
+      document.getElementById('syntax-chips-box').innerHTML = syntaxParts.map(function (item, idx) {
+        return '<button type="button" onclick="pickSyntaxChip(' + idx + ')" class="font-mono-code text-xs font-bold px-3 py-1.5 rounded-xl border ' + item.cls + '">' +
+          escHtml(item.sym) +
+        '</button>';
+      }).join('');
+    }
+
+    function pickSyntaxChip(idx) {
+      var item = syntaxParts[idx];
+      document.getElementById('syntax-detail-box').innerHTML =
+        '<div class="font-bold text-slate-900 mb-0.5">' + escHtml(item.title) + '</div>' +
+        '<p class="text-slate-600 leading-relaxed break-words">' + item.desc + '</p>';
+    }
+
+    // ==================== 7. Sandbox Logic (With Infinite-Loop Guard) ====================
+    function updateGutter() {
+      var ta = document.getElementById('practice-code-area');
+      var lines = Math.max(1, ta.value.split('\n').length);
+      var arr = [];
+      for (var i = 1; i <= lines; i++) arr.push(i);
+      document.getElementById('editor-gutter').innerHTML = arr.join('<br>');
+    }
+
+    function onEditorInput() {
+      state.drafts[state.stepIdx] = document.getElementById('practice-code-area').value;
+      saveState();
+      updateGutter();
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practice-step-tabs').innerHTML = practiceSteps.map(function (_, idx) {
+        var cur = idx === state.stepIdx;
+        var ok = state.passed[idx];
+        var cls = 'whitespace-nowrap px-1 py-2 text-[11px] sm:text-xs font-semibold rounded-xl border flex items-center justify-center gap-0.5 ';
+        if (cur) cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20';
+        else if (ok) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return '<button type="button" onclick="selectPracticeStep(' + idx + ')" class="' + cls + '"><span class="whitespace-nowrap">Step ' + (idx + 1) + '</span><span class="shrink-0">' + (ok ? '✅' : '⏳') + '</span></button>';
+      }).join('');
+      document.getElementById('top-practice-count').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectPracticeStep(idx, skipSave) {
+      var ta = document.getElementById('practice-code-area');
+      if (!skipSave && ta) {
+        state.drafts[state.stepIdx] = ta.value;
+      }
+      state.stepIdx = idx;
+      saveState();
+
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
+
+      var task = practiceSteps[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.guide.join('');
+      ta.value = state.drafts[idx] !== undefined ? state.drafts[idx] : task.init;
+      updateGutter();
+
+      var hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-gray');
+      hintBtn.classList.add('pill-blue');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output').textContent = 'Click Run to execute your code...';
+      document.getElementById('terminal-output').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-badge').textContent = 'Ready';
+      document.getElementById('terminal-badge').className = 'text-slate-500';
+      document.getElementById('practice-feedback').classList.add('hidden');
+      renderPracticeTabs();
+    }
+
+    function fillRefCode(btn) {
+      var ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('practice-code-area').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      saveState();
+      updateGutter();
+      setPillClicked(btn, '✓ Reference Answer Filled');
+    }
+
+    function resetStepCode() {
+      var init = practiceSteps[state.stepIdx].init;
+      document.getElementById('practice-code-area').value = init;
+      state.drafts[state.stepIdx] = init;
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function clearStepCode() {
+      document.getElementById('practice-code-area').value = '';
+      state.drafts[state.stepIdx] = '';
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+    }
+
+    function insertToken(tok) {
+      var ta = document.getElementById('practice-code-area');
+      var start = ta.selectionStart || 0;
+      var end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + tok + ta.value.slice(end);
+      var pos = start + tok.length;
+      if (tok === '{}' || tok === '[]') pos = start + 1;
+      else if (tok === 'console.log()') pos = start + 12;
+      ta.focus();
+      ta.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function guardInfiniteLoops(rawCode) {
+      var head = 'var __loopGuard = 0; function __tick() { if (++__loopGuard > 600) { throw new Error("INFINITE_LOOP_DETECTED"); } }\n';
+      return head + rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, function (_, kw, cond) {
+        return kw + ' (' + cond + ') { __tick();';
+      });
+    }
+
+    function explainError(err, code) {
+      var msg = String(err.message || err);
+      if (msg.indexOf('INFINITE_LOOP_DETECTED') !== -1) {
+        return 'Detected an [Infinite Loop]! Check your loop header to make sure the counter updates toward a valid exit condition.';
+      }
+      if (/[“”‘’（）；，：【】［］]/.test(code)) {
+        return 'Detected [Full-Width / Non-ASCII Punctuation] (such as ： “” ； ， 【】). Colons, commas, braces, and quotes in JavaScript must be standard ASCII characters!';
+      }
+      if (msg.indexOf('Invalid shorthand property initializer') !== -1) {
+        return 'Detected [= used instead of : inside object braces {}]! When defining properties inside {}, replace = with a colon : (e.g., { name: "Pudding" }).';
+      }
+      if (msg.indexOf('Unexpected identifier') !== -1) {
+        return 'Syntax separator error: you likely missed a comma , between two properties inside {}. Check that every property line except the last ends with a comma!';
+      }
+      if (msg.indexOf('is not defined') !== -1) {
+        var name = msg.split(' ')[0];
+        return 'Error "' + name + ' is not defined": Remember to wrap text string values inside quotes ""!';
+      }
+      return 'Runtime issue: ' + msg + '. Check the step instructions above and verify that colons :, commas ,, and curly braces {} are properly paired.';
+    }
+
+    function runAndGrade() {
+      var code = document.getElementById('practice-code-area').value;
+      state.drafts[state.stepIdx] = code;
+      saveState();
+
+      var outEl = document.getElementById('terminal-output');
+      var badgeEl = document.getElementById('terminal-badge');
+      var fbEl = document.getElementById('practice-feedback');
+      var logs = [];
+
+      var fakeConsole = {
+        log: function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            var v = arguments[i];
+            parts.push(typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+          }
+          logs.push(parts.join(' '));
+        }
+      };
+
+      try {
+        var fn = new Function('console', guardInfiniteLoops(code));
+        fn(fakeConsole);
+
+        badgeEl.textContent = 'Run Succeeded';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran cleanly with no console output)';
+
+        var res = practiceSteps[state.stepIdx].check(code, logs);
+        fbEl.classList.remove('hidden');
+
+        if (res.pass) {
+          state.passed[state.stepIdx] = true;
+          saveState();
+          renderPracticeTabs();
+          reportLesson({ event: 'practice_step_pass', step: state.stepIdx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+
+          var hasNext = state.stepIdx < practiceSteps.length - 1;
+          fbEl.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbEl.innerHTML = '<div class="text-emerald-800 font-bold text-sm">🎉 Auto-Grade Passed!</div>' +
+            '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed break-words">' + res.msg + '</p>' +
+            (hasNext
+              ? '<button type="button" onclick="selectPracticeStep(' + (state.stepIdx + 1) + ')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Continue to Step ' + (state.stepIdx + 2) + ' →</button>'
+              : '<button type="button" onclick="switchTab(\'quiz\')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Go to "3. Exam" →</button>');
+        } else {
+          fbEl.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbEl.innerHTML = '<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>' +
+            '<p class="text-xs sm:text-sm text-amber-900 leading-relaxed break-words">' + res.msg + '</p>';
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax / Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = String(err.message).indexOf('INFINITE_LOOP_DETECTED') !== -1
+          ? '🛑 Infinite loop protection triggered (automatically stopped loop exceeding 600 iterations)'
+          : '❌ Error: ' + err.message;
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbEl.innerHTML = '<div class="text-rose-800 font-bold text-sm">🛠️ Debugging Diagnosis:</div>' +
+          '<p class="text-xs sm:text-sm text-rose-900 leading-relaxed break-words">' + explainError(err, code) + '</p>';
+      }
+    }
+
+    // ==================== 8. Exam & Standalone Mistake Notebook Sync ====================
+    function toggleWrongFilter(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      saveState();
+      setPillClicked(btn);
+      renderExam();
+    }
+
+    function renderExam() {
+      var list = state.onlyWrong
+        ? examQuestions.filter(function (q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; })
+        : examQuestions;
+
+      var box = document.getElementById('quiz-list-container');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">No mistakes recorded yet! Click the filter button above to view all 20 questions.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (q) {
+        var chosen = state.answers[q.id];
+        var done = chosen !== undefined;
+        var isRight = chosen === q.ans;
+        var wCls = q.weight === 'Core High-Frequency'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        var optsHtml = q.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            tag = '<span class="text-rose-600 font-bold shrink-0">✕ Your Pick</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+          return '<button type="button" onclick="pickExamOption(' + q.id + ', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q' + q.id + ' · ' + q.type + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ' + wCls + '">' + q.weight + '</span>' +
+            '</div>' +
+            '<span class="text-[11px] text-slate-400 shrink-0">' + q.tag + '</span>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line break-words">' + escHtml(q.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          (done ? '<div class="rounded-xl p-3 text-xs leading-relaxed break-words ' + (isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80') + '"><strong>' + (isRight ? '✅ Explanation: ' : '💡 Mistake Explanation (Saved to Mistake Notebook): ') + '</strong>' + q.exp + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+
+      var q = examQuestions.find(function (item) { return item.id === qId; });
+      if (q && optIdx !== q.ans) {
+        var uid = 'L7_' + qId;
+        var existIdx = state.mistakes.findIndex(function (m) { return m.uid === uid; });
+        var rec = {
+          uid: uid,
+          lessonTag: 'Lesson 7 · Q' + qId,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts,
+          ans: q.ans,
+          exp: q.exp,
+          mastered: false
+        };
+        if (existIdx === -1) state.mistakes.unshift(rec);
+        else state.mistakes[existIdx] = rec;
+      }
+
+      saveState();
+      refreshQuizMetrics();
+      renderExam();
+      renderNotebook();
+    }
+
+    function refreshQuizMetrics() {
+      var keys = Object.keys(state.answers);
+      var right = 0;
+      var wrong = 0;
+      examQuestions.forEach(function (q) {
+        var u = state.answers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-quiz-count').textContent = keys.length;
+      document.getElementById('quiz-score-num').textContent = right;
+      document.getElementById('mistake-filter-count').textContent = wrong;
+      document.getElementById('quiz-acc-num').textContent = (keys.length === 0 ? 0 : Math.round((right / keys.length) * 100)) + '%';
+      if (keys.length === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: examQuestions.length });
+      }
+    }
+
+    function openNotebookView() {
+      document.getElementById('top-nav-header').classList.add('hidden');
+      document.getElementById('main-classroom-view').classList.add('hidden');
+      document.getElementById('fab-notebook-btn').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      renderNotebook();
+      window.scrollTo(0, 0);
+    }
+
+    function closeNotebookView() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMistakeMastered(uid) {
+      var m = state.mistakes.find(function (item) { return item.uid === uid; });
+      if (m) {
+        m.mastered = !m.mastered;
+        saveState();
+        renderNotebook();
+      }
+    }
+
+    function pickNotebookRetry(uid, idx) {
+      retryPick[uid] = idx;
+      saveNotebook();
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      document.getElementById('nb-pending-count').textContent = remain;
+      var badge = document.getElementById('fab-notebook-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      var box = document.getElementById('notebook-items-container');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="premium-card p-8 text-center space-y-2">' +
+          '<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto text-lg font-bold">✓</div>' +
+          '<p class="text-xs sm:text-sm font-semibold text-slate-700">Mistake Notebook is empty — no pending mistakes to review</p>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(function (m) {
+        var chosen = retryPick[m.uid];
+        var done = chosen !== undefined;
+        var optsHtml = m.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) cls += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800 cursor-pointer';
+          else if (idx === m.ans) { cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (idx === chosen) { cls += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Missed</span>'; }
+          else cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return '<button type="button" onclick="pickNotebookRetry(\'' + m.uid + '\', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 ' + (m.mastered ? 'border-emerald-200 opacity-85' : 'border-rose-200') + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">' + m.lessonTag + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">' + m.tag + '</span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleMistakeMastered(\'' + m.uid + '\')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ' + (m.mastered ? 'pill-gray' : 'pill-blue') + '">' + (m.mastered ? 'Mastered' : 'Mark Mastered') + '</button>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line break-words">' + escHtml(m.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          '<div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-xs text-slate-700 break-words"><strong>💡 Explanation: </strong>' + m.exp + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function copyReport(btn) {
+      var pCnt = state.passed.filter(Boolean).length;
+      var ansCnt = Object.keys(state.answers).length;
+      var coreRight = 0, coreTotal = 0, basicRight = 0, basicTotal = 0;
+      var wrongs = [];
+
+      examQuestions.forEach(function (q) {
+        if (q.weight === 'Core High-Frequency') coreTotal++;
+        else basicTotal++;
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.weight === 'Core High-Frequency') coreRight++;
+            else basicRight++;
+          } else {
+            wrongs.push('Q' + q.id + ' (' + q.tag + ')');
+          }
+        }
+      });
+
+      var right = coreRight + basicRight;
+      var acc = ansCnt === 0 ? 0 : Math.round((right / ansCnt) * 100);
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      var report = [
+        '📊 [Interactive JS Tutor · Lesson 7 Study Report]',
+        'Student: Learner | Course: Lesson 7: Objects & Structured Data Modeling',
+        '💻 Sandbox Practice Completed: ' + pCnt + ' / 4 steps',
+        '📝 Practice Exam Score: ' + right + ' / 20 questions (Answered ' + ansCnt + ', Accuracy ' + acc + '%)',
+        '   - Core High-Frequency: ' + coreRight + ' / ' + coreTotal + ' ｜ Foundational Concepts: ' + basicRight + ' / ' + basicTotal,
+        '📕 Missed Questions: ' + (wrongs.length > 0 ? wrongs.join(', ') : 'None (100% Perfect!)'),
+        '📚 Mistake Notebook Pending: ' + remain + ' item(s)',
+        '💻 Step 4 Sandbox Code:\n' + ((state.drafts[3] || '').trim() || '(Not filled yet)'),
+        'Ready for review and Lesson 8!'
+      ].join('\n');
+
+      var pre = document.getElementById('report-preview');
+      pre.textContent = report;
+      pre.classList.remove('hidden');
+
+      var ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = '✅ Study Report Copied! Paste it into your notes or chat';
+        btn.className = 'w-full py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md';
+      } catch (e) {
+        btn.textContent = 'Report generated — long-press the text below to copy';
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 9. Centered Instant Study Assistant Modal ====================
+    function openAssistModal() {
+      document.getElementById('assist-modal').classList.remove('hidden');
+    }
+
+    function closeAssistModal() {
+      document.getElementById('assist-modal').classList.add('hidden');
+    }
+
+    function appendAssistMsg(role, text, imgUrl) {
+      var log = document.getElementById('assist-chat-log');
+      var div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        var imgHtml = imgUrl ? '<img src="' + imgUrl + '" alt="Error screenshot" class="max-h-40 rounded-lg mb-1.5 border border-blue-400/50" />' : '';
+        div.innerHTML = '<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] whitespace-pre-wrap break-words">' + imgHtml + escHtml(text) + '</div>';
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = '<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleAssistImage(inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var objUrl = URL.createObjectURL(file);
+      appendAssistMsg('user', 'Uploaded a code error screenshot—please help me spot the issue', objUrl);
+      appendAssistMsg('bot', 'Screenshot received! Here are the 3 most common causes of object syntax and runtime bugs:\n1. Using = instead of a colon : inside curly braces {};\n2. Forgetting a comma , between two properties;\n3. Using dot notation with a variable name (e.g., user.key instead of bracket notation user[key]).\n\nCheck those three items, and feel free to paste the exact error message if you need more help!');
+      inputEl.value = '';
+    }
+
+    function quickAssist(btn, type) {
+      setPillClicked(btn);
+      var code = (document.getElementById('practice-code-area').value || '').trim();
+      if (type === 'inspect') {
+        appendAssistMsg('user', 'Inspect my current sandbox code');
+        if (!code) appendAssistMsg('bot', 'Your sandbox editor is currently empty! Switch to "2. Practice" to type your code, or click "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，：【】［］]/.test(code)) appendAssistMsg('bot', '🔍 Found [Full-Width / Non-ASCII Punctuation] (such as ： “” ； ， 【】). Replace them with standard ASCII symbols and run again!');
+        else if (/\{[^}]*=[^}]*\}/.test(code)) appendAssistMsg('bot', '⚠️ It looks like there is an equals sign = inside your object braces {}! Inside {}, properties must use a colon : (e.g., { name: "Pudding" }).');
+        else appendAssistMsg('bot', '🔍 Your current sandbox code syntax looks clean:\n' + code + '\n\nClick "Close" and press the green "▶ Run Code & Auto-Grade" button!');
+      } else {
+        appendAssistMsg('user', 'When to use dot . vs brackets []?');
+        appendAssistMsg('bot', 'One golden rule makes it crystal clear:\n1. When you know the exact property name upfront, use [Dot Notation .], e.g., pet.name or card.score;\n2. When the property name is stored inside a variable (e.g., const key = "role"), you must use [Bracket Notation [] without quotes], e.g., user[key]!');
+      }
+    }
+
+    function sendAssistMsg() {
+      var inp = document.getElementById('assist-input');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendAssistMsg('user', txt);
+      if (txt.indexOf('undefined') !== -1) {
+        appendAssistMsg('bot', 'Two common reasons an object lookup returns undefined:\n1. A capitalization typo in the key name (e.g., writing Level instead of level);\n2. Using dot notation with a variable key (obj.key instead of obj[key]).');
+      } else {
+        appendAssistMsg('bot', 'Got your question: "' + txt + '"! If you want a deeper walkthrough of any concept from Lesson 7, feel free to share your code snippet anytime.');
+      }
+    }
+
+    // ==================== 10. Immediate Startup Initialization ====================
+    loadSavedNotebook();
+    renderAccordions();
+    renderMicroscope();
+    renderSyntaxChips();
+    selectPracticeStep(state.stepIdx || 0, true);
+    refreshQuizMetrics();
+    renderExam();
+    renderNotebook();
+    switchTab(state.tab || 'learn');
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
