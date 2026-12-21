@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive JS Lessons · Lesson 8: Higher-Order Array Methods &amp; Data Pipelines</title>
+  <meta name="description" content="Lesson 8: Higher-Order Array Methods &amp; Data Pipelines — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/08-higher-order-array-methods-and-data-pipelines/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 8: Higher-Order Array Methods &amp; Data Pipelines" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on higher-order array methods and data pipelines: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/08-higher-order-array-methods-and-data-pipelines/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-8.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 8 — Higher-Order Array Methods &amp; Data Pipelines" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 8: Higher-Order Array Methods &amp; Data Pipelines" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on higher-order array methods and data pipelines: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-8.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 8 — Higher-Order Array Methods &amp; Data Pipelines" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    code, pre, textarea, .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #475569;
+      box-shadow: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media print {
+      body { background: #fff !important; color: #0F172A !important; padding: 0 !important; }
+      #top-nav-header,
+      #fab-notebook-btn,
+      #fab-assist-btn,
+      #assist-modal,
+      #view-learn,
+      #view-practice,
+      #quiz-list-container,
+      #btn-generate-result,
+      #btn-copy-summary,
+      #btn-print-summary,
+      .no-print { display: none !important; }
+      #view-quiz { display: block !important; }
+      #learning-summary-card {
+        background: #fff !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      #learning-summary-card * { color: inherit; }
+      #result-panel .report-muted { color: #334155 !important; }
+      #result-panel pre { background: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-slate-800 pb-20 overflow-x-hidden antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <header id="top-nav-header" class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5 w-full">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1 grid grid-cols-3 gap-1" role="tablist" aria-label="Lesson sections">
+      <button id="tab-btn-learn" type="button" role="tab" aria-selected="true" aria-controls="view-learn" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center px-1">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" role="tab" aria-selected="false" aria-controls="view-practice" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1">
+        2. Practice (<span id="top-practice-count">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" role="tab" aria-selected="false" aria-controls="view-quiz" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1">
+        3. Exam (<span id="top-quiz-count">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-classroom-view" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4 w-full">
+
+    <section id="view-learn" class="space-y-4" role="tabpanel">
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+          👋 <strong class="text-slate-900">Welcome, Learner!</strong> In Lesson 8 you will learn how real-world JavaScript apps filter, transform, and search lists cleanly using <code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">.filter()</code>, <code class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 font-mono-code text-xs font-semibold">.map()</code>, <code class="px-1.5 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100 font-mono-code text-xs font-semibold">.find()</code>, and arrow functions <code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono-code text-xs font-semibold">=&gt;</code>.
+        </p>
+      </div>
+
+      <div id="lecture-foundations" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1 gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Pipeline Foundations</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to expand</span>
+        </div>
+        <div id="accordion-list" class="space-y-2.5"></div>
+      </div>
+
+      <div id="lecture-microscope" class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Token-by-Token Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugMode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            🔍 Compare Common Bugs
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <div class="rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200 rounded-t-xl gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="code-title-label" class="ml-1.5 text-xs font-mono-code font-bold text-slate-800 truncate">dataPipeline.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium shrink-0">👆 Click any line to explain</span>
+            </div>
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm bg-white rounded-b-xl"></div>
+          </div>
+
+          <div id="line-explain-box" class="rounded-xl bg-blue-50/75 border border-blue-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800">🧩 Token-by-Token Breakdown (Click a token to inspect)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens</span>
+            </div>
+            <div id="syntax-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="syntax-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed break-words">
+              Click any syntax token above (such as <code class="font-mono-code text-indigo-700 font-bold">=&gt;</code>, <code class="font-mono-code text-blue-700 font-bold">.filter()</code>, or <code class="font-mono-code text-emerald-700 font-bold">.map()</code>) to see its meaning and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lecture-reference" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1 gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Mobile-friendly layout</span>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <div id="pipeline-seg-tabs" class="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="tablist" aria-label="Pipeline stages"></div>
+          <div id="pipeline-stage-box" class="space-y-2.5"></div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800">Quick Comparison Table</span>
+            </div>
+            <div class="sm:hidden space-y-2">
+              <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+                <div class="font-mono-code text-xs font-bold text-blue-700">.filter()</div>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">Input → Output:</span> Array(N) → Array(≤N)</p>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">If No Match:</span> <code class="font-mono-code">[]</code></p>
+                <p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-800">Best For:</span> Keeping items that pass a test</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+                <div class="font-mono-code text-xs font-bold text-emerald-700">.map()</div>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">Input → Output:</span> Array(N) → Array(N)</p>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">If No Match:</span> N/A (always N)</p>
+                <p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-800">Best For:</span> 1-to-1 field extraction or formatting</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+                <div class="font-mono-code text-xs font-bold text-purple-700">.find()</div>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">Input → Output:</span> Array(N) → Single Item</p>
+                <p class="text-xs text-slate-700 leading-relaxed"><span class="font-semibold text-slate-800">If No Match:</span> <code class="font-mono-code text-rose-600 font-semibold">undefined</code></p>
+                <p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-800">Best For:</span> Looking up the first matching record</p>
+              </div>
+            </div>
+            <div class="hidden sm:block rounded-xl border border-slate-200 overflow-hidden">
+              <table class="table-fixed w-full border-collapse text-xs">
+                <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                  <tr>
+                    <th class="w-[22%] px-2 py-2 font-bold text-left">Method</th>
+                    <th class="w-[28%] px-2 py-2 font-bold text-left">Input → Output</th>
+                    <th class="w-[22%] px-2 py-2 font-bold text-left">If No Match</th>
+                    <th class="w-[28%] px-2 py-2 font-bold text-left">Best For</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                  <tr>
+                    <td class="px-2 py-2.5 font-mono-code font-bold text-blue-700 align-top">.filter()</td>
+                    <td class="px-2 py-2.5 text-slate-700 align-top">Array(N) → Array(≤N)</td>
+                    <td class="px-2 py-2.5 font-mono-code text-slate-700 align-top">[]</td>
+                    <td class="px-2 py-2.5 text-slate-600 align-top">Keeping items that pass a test</td>
+                  </tr>
+                  <tr>
+                    <td class="px-2 py-2.5 font-mono-code font-bold text-emerald-700 align-top">.map()</td>
+                    <td class="px-2 py-2.5 text-slate-700 align-top">Array(N) → Array(N)</td>
+                    <td class="px-2 py-2.5 font-mono-code text-slate-700 align-top">N/A (always N)</td>
+                    <td class="px-2 py-2.5 text-slate-600 align-top">1-to-1 field extraction or formatting</td>
+                  </tr>
+                  <tr>
+                    <td class="px-2 py-2.5 font-mono-code font-bold text-purple-700 align-top">.find()</td>
+                    <td class="px-2 py-2.5 text-slate-700 align-top">Array(N) → Single Item</td>
+                    <td class="px-2 py-2.5 font-mono-code text-rose-600 font-semibold align-top">undefined</td>
+                    <td class="px-2 py-2.5 text-slate-600 align-top">Looking up the first matching record</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 px-3 py-2 text-xs text-amber-900 leading-relaxed break-words">
+              <strong>Golden Rule:</strong> Always chain <code class="font-mono-code font-bold">.filter()</code> first to narrow objects, then <code class="font-mono-code font-bold">.map()</code> to extract fields.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20">
+          Got it! Enter "2. Practice" Sandbox →
+        </button>
+      </div>
+    </section>
+
+    <section id="view-practice" class="hidden space-y-3.5" role="tabpanel">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Practice Tasks (Complete all 4 steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <span id="practice-step-badge" class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold">
+            Step 1 of 4 · .filter()
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug break-words"></h2>
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+      </div>
+
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 rounded-t-2xl gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="ml-1.5 text-xs font-mono-code text-slate-300 truncate">pipelinePractice.js</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resetStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-400">Quick Tokens:</span>
+          <button type="button" onclick="insertToken(' => ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono-code text-xs border border-slate-700">=&gt;</button>
+          <button type="button" onclick="insertToken('.filter()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono-code text-xs border border-slate-700">.filter()</button>
+          <button type="button" onclick="insertToken('.map()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-xs border border-slate-700">.map()</button>
+          <button type="button" onclick="insertToken('.find()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-purple-300 font-mono-code text-xs border border-slate-700">.find()</button>
+          <button type="button" onclick="insertToken('return ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-indigo-300 font-mono-code text-xs border border-slate-700">return</button>
+          <button type="button" onclick="insertToken(' === ')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono-code text-xs border border-slate-700">===</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-xs border border-slate-700">console.log()</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-gutter" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-5 shrink-0">1</div>
+          <textarea
+            id="practice-code-area"
+            rows="8"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="onEditorInput()"
+            placeholder="// Write your JavaScript array pipeline here..."
+            class="flex-1 min-w-0 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-500"
+          ></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGrade()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1 rounded-b-2xl">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-badge">Ready</span>
+          </div>
+          <pre id="terminal-output" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Click Run to execute your code...</pre>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <section id="view-quiz" class="hidden space-y-3.5" role="tabpanel">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 8 Practice Exam</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple Choice + 6 True/False · <span id="quiz-completed-num">0</span> of 20 answered</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600 tabular-nums"><span id="quiz-score-num">0</span><span class="text-xs font-normal text-slate-500"> / 20</span></div>
+            <div class="text-xs text-slate-600">Exam score <span id="quiz-acc-num" class="font-semibold text-slate-800 tabular-nums">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs text-slate-600">16 Higher-Order Array Core · 4 Object Review</span>
+          <button id="btn-only-mistakes" type="button" onclick="toggleWrongFilter(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            📕 Mistakes Only (<span id="mistake-filter-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <div id="learning-summary-card" class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold">Lesson 8 Learning Summary</h3>
+            <p class="text-xs text-slate-200 mt-1 leading-relaxed break-words">See your practice progress, exam score out of 20, missed topics, and Step 4 code in one report card.</p>
+          </div>
+          <span id="result-status-chip" class="hidden px-2.5 py-1 rounded-full text-xs font-bold shrink-0"></span>
+        </div>
+        <button id="btn-generate-result" type="button" onclick="generateResult(true)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md">
+          Generate Learning Summary
+        </button>
+        <div id="result-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="result-panel" class="hidden space-y-3 pt-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-16 space-y-3.5 w-full">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-xs border border-slate-200 sticky top-2.5 z-30">
+      <button type="button" onclick="closeNotebookView()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap shrink-0">📕 Mistake Notebook</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap shrink-0">
+        Pending <span id="nb-pending-count">0</span>
+      </span>
+    </div>
+
+    <div id="notebook-items-container" class="space-y-3"></div>
+  </section>
+
+  <button
+    id="fab-notebook-btn"
+    type="button"
+    onclick="openNotebookView()"
+    aria-label="Open Mistake Notebook"
+    class="fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-white border-2 border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-50"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-notebook-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white flex items-center justify-center">0</span>
+  </button>
+
+  <button
+    id="fab-assist-btn"
+    type="button"
+    onclick="openAssistModal()"
+    aria-label="Open Study Assistant"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 border-2 border-white text-white shadow-lg flex items-center justify-center hover:bg-blue-500"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <div id="assist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 p-4 flex items-center justify-center" onclick="if(event.target===this) closeAssistModal()">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[82vh] overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="assist-title">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">AI</div>
+          <h3 id="assist-title" class="text-sm font-bold text-slate-900 leading-snug break-words">Study Assistant · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistModal()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+          Close
+        </button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="quickAssist(this, 'inspect')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          🔍 Inspect my current sandbox code
+        </button>
+        <button type="button" onclick="quickAssist(this, 'filter_vs_find')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          ❓ .filter() vs .find()?
+        </button>
+        <label class="pill-blue rounded-full px-3 py-1 text-xs font-medium cursor-pointer inline-flex items-center gap-1">
+          <span>🖼️ Upload error screenshot</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleAssistImage(this)" />
+        </label>
+      </div>
+
+      <div id="assist-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] break-words">
+            Hello! If a pipeline returns <code class="font-mono-code text-rose-600 font-semibold">[]</code>, <code class="font-mono-code text-rose-600 font-semibold">undefined</code>, or a <code class="font-mono-code text-rose-600 font-semibold">TypeError</code>, tap a <strong>blue diagnostic button</strong> above or upload an error screenshot. Common causes: curly braces without <code class="font-mono-code">return</code>, a single <code class="font-mono-code">=</code> instead of <code class="font-mono-code">===</code>, or chaining <code class="font-mono-code">.map()</code> before <code class="font-mono-code">.filter()</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <input
+          id="assist-input"
+          type="text"
+          placeholder="Ask about .filter(), .map(), .find(), or arrow functions..."
+          onkeydown="if(event.key==='Enter') sendAssistMsg()"
+          class="flex-1 min-w-0 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+        <button type="button" onclick="sendAssistMsg()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    var NOTEBOOK_STORAGE_KEY = 'ijsl_lesson8_notebook_v1';
+
+    function notebookPersistsHere(hostname) {
+      return hostname === 'checoliu.github.io';
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retries) {
+      return {
+        items: mistakes.map(function (m) {
+          var item = { uid: m.uid, done: m.mastered === true };
+          if (Number.isInteger(retries[m.uid])) item.retry = retries[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== 'string' || !raw) return null;
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      var mistakes = [];
+      var retries = {};
+      var seen = {};
+      data.items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var match = typeof item.uid === 'string' && /^L8_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        var id = Number(match[1]);
+        var q = questions.find(function (question) { return question.id === id; });
+        if (!q) return;
+        var uid = 'L8_' + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid: uid,
+          lessonTag: 'Lesson 8 · Q' + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          mastered: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes: mistakes, retries: retries };
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      var raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === '') return;
+      var parsed = readNotebookRecord(raw, examQuestions);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(function (uid) { retryPick[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryPick)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function setPillClicked(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 2. Lesson 8 Core Concept Data ====================
+    var foundationItems = [
+      {
+        id: 'f1',
+        title: '① Arrow Functions (=>)',
+        html: '<p><strong class="text-slate-900">Compact Syntax:</strong> Arrow functions give you a short way to pass a rule directly into array methods—for example <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono-code text-blue-700 font-bold">task =&gt; task.priority &lt; 3</code>.</p><p><strong class="text-slate-900">Implicit vs Explicit Return:</strong> A single-line arrow function without curly braces <code class="font-mono-code">{}</code> automatically returns the expression on the right. Once you add curly braces <code class="font-mono-code">{ return ...; }</code>, you must write <code class="font-mono-code font-bold">return</code> explicitly. With a single parameter, parentheses around the parameter are optional.</p>'
+      },
+      {
+        id: 'f2',
+        title: '② .filter(): Select Matching Elements',
+        html: '<p><strong class="text-slate-900">How It Works:</strong> Runs your test function on every item in the array. Items returning <code class="font-mono-code text-emerald-700 font-bold">true</code> are placed into a <strong>brand-new array</strong>; items returning <code class="font-mono-code text-rose-600 font-bold">false</code> are excluded.</p><p><strong class="text-slate-900">Key Guarantees:</strong> Always returns a new array (same length or shorter, or <code class="font-mono-code font-bold">[]</code> if nothing matches) and <strong>never mutates the original array</strong>.</p>'
+      },
+      {
+        id: 'f3',
+        title: '③ .map(): 1-to-1 Transformation',
+        html: '<p><strong class="text-slate-900">How It Works:</strong> Applies your callback to every element and collects each returned value into a new array—like an assembly line converting each input item into a new shape.</p><p><strong class="text-slate-900">Key Guarantee:</strong> Always returns a new array of the <strong>exact same length</strong> as the input array. Use <code class="font-mono-code">.filter()</code> when you want to remove items.</p>'
+      },
+      {
+        id: 'f4',
+        title: '④ .find(): First Matching Element',
+        html: '<p><strong class="text-slate-900">How It Works:</strong> Scans from index 0, stops immediately at the <strong>first</strong> element that passes your test, and returns <strong>that element itself</strong> (an object or primitive, NOT wrapped in an array).</p><p><strong class="text-slate-900">If Nothing Matches:</strong> Returns <code class="font-mono-code text-rose-600 font-bold">undefined</code>. Always check whether the result exists before reading properties on it.</p>'
+      }
+    ];
+
+    var normalLines = [
+      {
+        num: 1,
+        html: '<span class="text-slate-400">// Keep high-priority incomplete tasks and extract their titles</span>',
+        exp: '<strong>Line 1 (Comment):</strong> Explains the goal of the pipeline: filter urgent tasks first, then extract only their titles.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900 font-semibold">tasks</span> = [',
+        exp: '<strong>Line 2 (Array Declaration):</strong> Defines an array named <code class="font-mono-code font-bold">tasks</code> to hold task objects.'
+      },
+      {
+        num: 3,
+        html: '&nbsp;&nbsp;{ <span class="text-purple-700">title</span>: <span class="text-emerald-700">"Build header"</span>, <span class="text-purple-700">priority</span>: <span class="text-amber-700 font-semibold">2</span> },',
+        exp: '<strong>Line 3 (Task 1):</strong> Priority is 2 (less than 3), so this task will pass the filter.'
+      },
+      {
+        num: 4,
+        html: '&nbsp;&nbsp;{ <span class="text-purple-700">title</span>: <span class="text-emerald-700">"Write docs"</span>, <span class="text-purple-700">priority</span>: <span class="text-amber-700 font-semibold">4</span> },',
+        exp: '<strong>Line 4 (Task 2):</strong> Priority is 4 (not less than 3), so this task will be filtered out.'
+      },
+      {
+        num: 5,
+        html: '&nbsp;&nbsp;{ <span class="text-purple-700">title</span>: <span class="text-emerald-700">"Fix login bug"</span>, <span class="text-purple-700">priority</span>: <span class="text-amber-700 font-semibold">1</span> }',
+        exp: '<strong>Line 5 (Task 3):</strong> Priority is 1 (less than 3), so this task will pass the filter.'
+      },
+      {
+        num: 6,
+        html: '];',
+        exp: '<strong>Line 6 (Close Array):</strong> Completes the 3-element <code class="font-mono-code">tasks</code> array.'
+      },
+      {
+        num: 7,
+        html: '<span class="text-blue-700 font-semibold">const</span> <span class="text-slate-900 font-semibold">urgentTitles</span> = <span class="text-slate-900">tasks</span>.<span class="text-blue-700 font-bold">filter</span>(<span class="text-slate-900">t</span> <span class="text-indigo-700 font-bold">=&gt;</span> <span class="text-slate-900">t.priority</span> &lt; <span class="text-amber-700 font-semibold">3</span>).<span class="text-emerald-700 font-bold">map</span>(<span class="text-slate-900">t</span> <span class="text-indigo-700 font-bold">=&gt;</span> <span class="text-slate-900">t.title</span>);',
+        exp: '<strong>Line 7 (Chained Pipeline):</strong> <code class="font-mono-code text-blue-700 font-bold">.filter()</code> narrows the list to 2 urgent task objects, then <code class="font-mono-code text-emerald-700 font-bold">.map()</code> extracts their string titles.'
+      },
+      {
+        num: 8,
+        html: '<span class="text-slate-900">console</span>.<span class="text-amber-700 font-semibold">log</span>(<span class="text-slate-900">urgentTitles</span>); <span class="text-slate-400">// ["Build header", "Fix login bug"]</span>',
+        exp: '<strong>Line 8 (Output):</strong> Logs <code class="font-mono-code text-emerald-700 font-bold">["Build header", "Fix login bug"]</code> while leaving the original <code class="font-mono-code">tasks</code> array untouched.'
+      }
+    ];
+
+    var bugLines = [
+      {
+        num: 1,
+        html: '<span class="text-blue-700 font-semibold">const</span> list = items.<span class="text-blue-700 font-bold">filter</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">item =&gt; { item.price &gt; 20; }</span>); <span class="text-slate-500">// Always returns []</span>',
+        exp: '<strong>Bug 1 (Curly braces without return):</strong> Adding <code class="font-mono-code">{}</code> turns off implicit return. Without <code class="font-mono-code text-emerald-700 font-bold">return</code>, the callback returns <code class="font-mono-code">undefined</code> (falsy), so <code class="font-mono-code">.filter()</code> always returns <code class="font-mono-code">[]</code>.'
+      },
+      {
+        num: 2,
+        html: '<span class="text-blue-700 font-semibold">const</span> user = users.<span class="text-purple-700 font-bold">find</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">u =&gt; u.id = 2</span>); <span class="text-slate-500">// Assignment = mutates data</span>',
+        exp: '<strong>Bug 2 (Single = instead of ===):</strong> A single <code class="font-mono-code">=</code> assigns <code class="font-mono-code">2</code> to the first user\'s <code class="font-mono-code">id</code> and evaluates truthy, returning the wrong item. Always use strict equality <code class="font-mono-code text-emerald-700 font-bold">===</code>.'
+      },
+      {
+        num: 3,
+        html: '<span class="text-blue-700 font-semibold">const</span> found = users.<span class="text-purple-700 font-bold">find</span>(<span class="text-slate-900">u</span> <span class="text-indigo-700 font-bold">=&gt;</span> <span class="text-slate-900">u.name</span> === <span class="text-emerald-700">"Alex"</span>); <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">console.log(found.length);</span>',
+        exp: '<strong>Bug 3 (Treating .find() result as an array):</strong> <code class="font-mono-code">.find()</code> returns a single object (or <code class="font-mono-code">undefined</code>), not an array. Calling <code class="font-mono-code">found.length</code> prints <code class="font-mono-code">undefined</code> or throws a TypeError if <code class="font-mono-code">found</code> is <code class="font-mono-code">undefined</code>.'
+      }
+    ];
+
+    var syntaxParts = [
+      { sym: '=>', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: '=> · Arrow Function Operator', desc: 'Connects the parameter on the left (e.g., t) to the body on the right. Implicitly returns when {} is omitted; requires return when {} is used.' },
+      { sym: '.filter()', cls: 'bg-blue-50 text-blue-700 border-blue-200', title: '.filter() · Keep Matching Elements', desc: 'Tests each element and keeps those returning true in a new array. Always returns an array ([] when nothing matches).' },
+      { sym: '.map()', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: '.map() · Transform Every Element', desc: 'Transforms each element 1-to-1 and returns a new array of the exact same length. Use .filter() to remove elements.' },
+      { sym: '.find()', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: '.find() · Locate First Match', desc: 'Stops at the first matching element and returns that element itself, or undefined if no element matches.' },
+      { sym: 'return', cls: 'bg-amber-50 text-amber-800 border-amber-200', title: 'return · Explicit Return Statement', desc: 'Required inside a curly-brace block {} to send a value back from an arrow function callback.' },
+      { sym: '===', cls: 'bg-cyan-50 text-cyan-800 border-cyan-200', title: '=== · Strict Equality Operator', desc: 'Compares value and type without mutating data. Never replace === with a single = assignment in a condition.' },
+      { sym: '{ }', cls: 'bg-slate-100 text-slate-800 border-slate-300', title: '{ } · Block Statement / Object Literal', desc: 'Wraps multi-line function bodies or defines objects. To return an object literal directly from a one-line arrow function, wrap it in parentheses: x => ({ name: x }).' }
+    ];
+
+    var pipelineVisualizerTabs = [
+      {
+        label: '.filter()',
+        purpose: 'Keep every element matching a condition',
+        retBadge: 'Returns: New array (length <= original)',
+        retBadgeCls: 'bg-blue-50 text-blue-700 border-blue-200',
+        inputText: 'const orders = [{ id: 1, total: 18 }, { id: 2, total: 45 }];',
+        codeText: 'const bigOrders = orders.filter(o => o.total > 20);',
+        outputText: '[{ id: 2, total: 45 }]  // Returns [] if none match',
+        tip: 'Return true to keep an item, false to skip it. The original array is never mutated.',
+        pitfall: 'Do not confuse = (assignment) with === (comparison) inside your test condition.'
+      },
+      {
+        label: '.map()',
+        purpose: 'Transform every element 1-to-1',
+        retBadge: 'Returns: New array (length === original)',
+        retBadgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        inputText: 'const books = [{ title: "Clean Code", pages: 464 }, { title: "Eloquent JS", pages: 472 }];',
+        codeText: 'const titles = books.map(b => b.title);',
+        outputText: '["Clean Code", "Eloquent JS"]',
+        tip: 'Ideal for pulling one property from each object or formatting display strings.',
+        pitfall: 'Forgetting return inside {} turns every output element into undefined.'
+      },
+      {
+        label: '.find()',
+        purpose: 'Find the first matching element',
+        retBadge: 'Returns: Single element or undefined',
+        retBadgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
+        inputText: 'const users = [{ name: "Sam", role: "editor" }, { name: "Alex", role: "admin" }];',
+        codeText: 'const admin = users.find(u => u.role === "admin");',
+        outputText: '{ name: "Alex", role: "admin" }  // Returns undefined if not found',
+        tip: 'Stops scanning as soon as the first match is found and returns that object directly.',
+        pitfall: 'Do not read .length or [0] on a .find() result expecting an array.'
+      },
+      {
+        label: '=> Shorthand',
+        purpose: 'Implicit vs explicit return',
+        retBadge: 'Single-line omits {} and return',
+        retBadgeCls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        inputText: 'const prices = [10, 20, 30];',
+        codeText: 'prices.map(p => p * 2);  // Block form: prices.map(p => { return p * 2; })',
+        outputText: '[20, 40, 60]',
+        tip: 'Omit parentheses for a single parameter (p => ...); use () for zero or multiple parameters.',
+        pitfall: 'Adding braces {} without return silently yields undefined.'
+      },
+      {
+        label: 'Pitfalls',
+        purpose: 'Chaining order matters',
+        retBadge: 'Chain .filter() before .map()',
+        retBadgeCls: 'bg-amber-50 text-amber-800 border-amber-200',
+        inputText: 'const products = [{ name: "Mug", price: 12 }, { name: "Keyboard", price: 65 }];',
+        codeText: 'products.filter(p => p.price > 20).map(p => p.name);',
+        outputText: '["Keyboard"]',
+        tip: 'Filter objects while their properties are still accessible, then map to the final shape.',
+        pitfall: 'Calling .map(p => p.name) first produces strings that no longer have a .price property.'
+      }
+    ];
+
+    var activeSegIdx = 0;
+
+    // ==================== 3. Practice Steps ====================
+    var practiceSteps = [
+      {
+        badge: 'Step 1 of 4 · .filter()',
+        title: 'Filter tasks with level < 3 and print the count',
+        init: 'const tasks = [\n  { title: "Setup repo", level: 1 },\n  { title: "Deploy app", level: 4 },\n  { title: "Write tests", level: 2 }\n];\n// Filter tasks where level < 3 and print the filtered array length (expected: 2)\n',
+        ref: 'const tasks = [\n  { title: "Setup repo", level: 1 },\n  { title: "Deploy app", level: 4 },\n  { title: "Write tests", level: 2 }\n];\nconst easyTasks = tasks.filter(t => t.level < 3);\nconsole.log(easyTasks.length);',
+        guide: [
+          '<p>1. Use <code class="font-mono-code font-bold text-blue-700">tasks.filter(t =&gt; t.level &lt; 3)</code> to keep tasks with level below 3.</p>',
+          '<p>2. Print the count with <code class="font-mono-code font-bold text-slate-900">console.log(easyTasks.length);</code> (expected output: <code class="font-mono-code font-bold text-emerald-700">2</code>).</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ').trim();
+          if (code.indexOf('.filter') === -1 || code.indexOf('.length') === -1) {
+            return { pass: false, msg: 'Use .filter() to select tasks with level < 3 and .length to log the count.' };
+          }
+          if (joined.indexOf('2') !== -1 && joined.indexOf('3') === -1) {
+            return { pass: true, msg: 'Passed! You filtered the 2 tasks with level < 3 using .filter(). Step 2 is ready.' };
+          }
+          return { pass: false, msg: 'Output was "' + (joined || 'empty') + '". Make sure your condition is level < 3 and log the filtered .length (expected: 2).' };
+        }
+      },
+      {
+        badge: 'Step 2 of 4 · .map()',
+        title: 'Transform courses into an array of title strings',
+        init: 'const courses = [\n  { title: "HTML", hours: 3 },\n  { title: "CSS", hours: 4 },\n  { title: "JS", hours: 6 }\n];\n// Map courses to an array of title strings and log it\n',
+        ref: 'const courses = [\n  { title: "HTML", hours: 3 },\n  { title: "CSS", hours: 4 },\n  { title: "JS", hours: 6 }\n];\nconst titles = courses.map(c => c.title);\nconsole.log(titles);',
+        guide: [
+          '<p>1. Use <code class="font-mono-code font-bold text-emerald-700">courses.map(c =&gt; c.title)</code> to extract each title string.</p>',
+          '<p>2. Log the resulting array: expected output <code class="font-mono-code font-bold text-emerald-700">["HTML","CSS","JS"]</code>.</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('.map') === -1) {
+            return { pass: false, msg: 'Use .map() to transform each course object into its title string.' };
+          }
+          if (joined.indexOf('HTML') !== -1 && joined.indexOf('CSS') !== -1 && joined.indexOf('JS') !== -1 && joined.indexOf('hours') === -1) {
+            return { pass: true, msg: 'Passed! .map() converted the course objects into a clean array of title strings.' };
+          }
+          return { pass: false, msg: 'Output was "' + (joined || 'empty') + '". Log the mapped array containing only ["HTML","CSS","JS"].' };
+        }
+      },
+      {
+        badge: 'Step 3 of 4 · .find()',
+        title: 'Find the user named "Alex" and print their score',
+        init: 'const users = [\n  { name: "Sam", score: 85 },\n  { name: "Alex", score: 92 },\n  { name: "Maya", score: 88 }\n];\n// Find the user with name === "Alex" and print user.score (expected: 92)\n',
+        ref: 'const users = [\n  { name: "Sam", score: 85 },\n  { name: "Alex", score: 92 },\n  { name: "Maya", score: 88 }\n];\nconst user = users.find(u => u.name === "Alex");\nconsole.log(user.score);',
+        guide: [
+          '<p>1. Use <code class="font-mono-code font-bold text-purple-700">users.find(u =&gt; u.name === "Alex")</code> to locate the matching user object.</p>',
+          '<p>2. Log <code class="font-mono-code font-bold text-slate-900">user.score</code> (expected output: <code class="font-mono-code font-bold text-emerald-700">92</code>).</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ').trim();
+          if (code.indexOf('.find') === -1 || code.indexOf('.score') === -1) {
+            return { pass: false, msg: 'Use .find() with name === "Alex" and log the user\'s .score property.' };
+          }
+          if (joined.indexOf('92') !== -1 && joined.indexOf('85') === -1) {
+            return { pass: true, msg: 'Passed! .find() returned Alex\'s object directly so you could read .score.' };
+          }
+          return { pass: false, msg: 'Output was "' + (joined || 'empty') + '". Check your === "Alex" condition and log user.score (expected: 92).' };
+        }
+      },
+      {
+        badge: 'Step 4 of 4 · Chaining',
+        title: 'Chain .filter() and .map() on products to get names where price > 20',
+        init: 'const products = [\n  { name: "Mouse", price: 15 },\n  { name: "Keyboard", price: 65 },\n  { name: "Monitor", price: 220 }\n];\n// Chain .filter(p => p.price > 20).map(p => p.name) and log the result\n',
+        ref: 'const products = [\n  { name: "Mouse", price: 15 },\n  { name: "Keyboard", price: 65 },\n  { name: "Monitor", price: 220 }\n];\nconst result = products.filter(p => p.price > 20).map(p => p.name);\nconsole.log(result);',
+        guide: [
+          '<p>1. Chain <code class="font-mono-code font-bold text-blue-700">.filter(p =&gt; p.price &gt; 20)</code> first to keep products priced above 20.</p>',
+          '<p>2. Chain <code class="font-mono-code font-bold text-emerald-700">.map(p =&gt; p.name)</code> and log <code class="font-mono-code font-bold text-emerald-700">["Keyboard","Monitor"]</code>.</p>'
+        ],
+        check: function (code, logs) {
+          var joined = logs.join(' ');
+          if (code.indexOf('.filter') === -1 || code.indexOf('.map') === -1) {
+            return { pass: false, msg: 'Chain both .filter() and .map() in your solution.' };
+          }
+          if (joined.indexOf('Keyboard') !== -1 && joined.indexOf('Monitor') !== -1 && joined.indexOf('Mouse') === -1 && joined.indexOf('price') === -1) {
+            return { pass: true, msg: 'All 4 practice steps passed! Move on to "3. Exam" to test your mastery.' };
+          }
+          return { pass: false, msg: 'Output was "' + (joined || 'empty') + '". Filter price > 20 first, then map p => p.name and log the array.' };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Exam Questions (Balanced Answers) ====================
+    var examQuestions = [
+      { id: 1, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.filter() no match', q: 'Given const res = tasks.filter(t => t.priority > 10); where no task has priority > 10, what is res?', opts: ['A. undefined', 'B. null', 'C. [] (an empty array)', 'D. false'], ans: 2, exp: 'C is correct. .filter() always returns a new array—returning [] when zero items match.' },
+      { id: 2, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: 'Missing return with {}', q: 'What is names after running:\nconst items = [{ name: "Notebook" }, { name: "Coffee" }];\nconst names = items.map(item => { item.name });', opts: ['A. [undefined, undefined]', 'B. ["Notebook", "Coffee"]', 'C. "Notebook Coffee"', 'D. SyntaxError'], ans: 0, exp: 'A is correct. Curly braces {} disable implicit return, so without return each iteration yields undefined.' },
+      { id: 3, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.find() vs .filter()', q: 'Suppose users has one match for "Alex". Compare const a = users.filter(u => u.name === "Alex"); and const b = users.find(u => u.name === "Alex");.', opts: ['A. They return the exact same value', 'B. a throws an error, b does not', 'C. b is an array, a is an object', 'D. a is a 1-item array; b is the user object itself'], ans: 3, exp: 'D is correct. .filter() wraps matches in an array, while .find() returns the matching element directly.' },
+      { id: 4, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.map() length guarantee', q: 'If prices has 5 numbers, what is doubled.length after const doubled = prices.map(p => p * 2);?', opts: ['A. 0', 'B. 5', 'C. 10', 'D. undefined'], ans: 1, exp: 'B is correct. .map() transforms elements 1-to-1, so the output array always has the exact same length.' },
+      { id: 5, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.find() no match', q: 'What does books.find(b => b.title === "Missing Book") return when no book matches?', opts: ['A. undefined', 'B. []', 'C. -1', 'D. null'], ans: 0, exp: 'A is correct. .find() returns undefined if no element satisfies the callback condition.' },
+      { id: 6, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: 'Immutability', q: 'What is scores.length after:\nconst scores = [50, 75, 90, 95];\nconst passing = scores.filter(s => s >= 70);', opts: ['A. 3', 'B. 1', 'C. 4', 'D. 0'], ans: 2, exp: 'C is correct. .filter() does not mutate the original array, so scores still has 4 elements.' },
+      { id: 7, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: 'Chaining order', q: 'You want titles of orders where order.paid is true. Which chain is valid?', opts: ['A. orders.map(o => o.title).filter(o => o.paid)', 'B. orders.filter(o => o.paid).map(o => o.title)', 'C. orders.find(o => o.paid).map(o => o.title)', 'D. orders.push(o => o.paid)'], ans: 1, exp: 'B is correct. Filter objects first while .paid exists, then map to extract .title strings.' },
+      { id: 8, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '= vs === inside callback', q: 'What is the bug in orders.find(o => o.id = 3)?', opts: ['A. .find() cannot read numbers', 'B. Arrow functions require braces', 'C. Single = mutates o.id instead of comparing with ===', 'D. It returns an array instead of an object'], ans: 2, exp: 'C is correct. Assignment = overwrites the first item\'s id to 3 and evaluates truthy; always use ===.' },
+      { id: 9, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.forEach() vs .map()', q: 'What is the main difference between .forEach() and .map()?', opts: ['A. .map() returns a new transformed array; .forEach() returns undefined', 'B. .forEach() returns a shorter array', 'C. .map() cannot loop over objects', 'D. They have identical return values'], ans: 0, exp: 'A is correct. Use .map() to build a new array, and .forEach() only for side effects like logging.' },
+      { id: 10, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '1-to-1 formatting', q: 'Given const menu = [{ item: "Coffee", price: 4 }, { item: "Tea", price: 3 }];, what does menu.map(m => m.item + ":$" + m.price) return?', opts: ['A. "Coffee:$4"', 'B. [4, 3]', 'C. ["Coffee:$4", "Tea:$3"]', 'D. ["Coffee", "Tea"]'], ans: 2, exp: 'C is correct. Each object is mapped 1-to-1 into a formatted string.' },
+      { id: 11, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: 'Arrow implicit return', q: 'What does [1, 2, 3].map(n => n + 10) evaluate to?', opts: ['A. [10, 10, 10]', 'B. [11, 12, 13]', 'C. [undefined, undefined, undefined]', 'D. 36'], ans: 1, exp: 'B is correct. Without braces {}, n + 10 is implicitly returned for every element.' },
+      { id: 12, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.filter() boolean shorthand', q: 'If task.done is already a boolean, which .filter() call returns completed tasks cleanly?', opts: ['A. tasks.filter(task => task.done = true)', 'B. tasks.filter("done")', 'C. tasks.filter(done)', 'D. tasks.filter(task => task.done)'], ans: 3, exp: 'D is correct. Returning the boolean property directly is concise and avoids accidental assignment.' },
+      { id: 13, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: '.find() stops early', q: 'If 3 products match p.price < 20, calling products.find(p => p.price < 20) returns all 3 matching objects in an array.', opts: ['True', 'False'], ans: 1, exp: 'False. .find() stops at the very first matching element and returns that single object.' },
+      { id: 14, weight: 'Higher-Order Array Core', type: 'Multiple Choice', tag: 'Array immutability', q: 'Calling .filter() or .map() leaves the original array unchanged.', opts: ['True', 'False'], ans: 0, exp: 'True. Both methods always create and return a brand-new array.' },
+      { id: 15, weight: 'Higher-Order Array Core', type: 'True/False', tag: 'Chaining order', q: 'Writing .map(p => p.name).filter(p => p.price > 20) gives the same result as filtering first and mapping second.', opts: ['True', 'False'], ans: 1, exp: 'False. After .map(p => p.name), elements are strings with no .price property.' },
+      { id: 16, weight: 'Higher-Order Array Core', type: 'True/False', tag: 'Arrow function braces', q: 'Single-line arrow functions without curly braces {} automatically return the expression result.', opts: ['True', 'False'], ans: 0, exp: 'True. Implicit return is active whenever curly braces {} are omitted.' },
+      { id: 17, weight: 'Object Review', type: 'Multiple Choice', tag: 'Dot notation', q: '[Object Review] Given const user = { name: "Jordan", role: "admin" };, how do you read "Jordan"?', opts: ['A. user[0]', 'B. user.name', 'C. user->name', 'D. user(name)'], ans: 1, exp: 'B is correct. Use dot notation user.name to access a known property key.' },
+      { id: 18, weight: 'Object Review', type: 'Multiple Choice', tag: 'Missing property', q: '[Object Review] Given const product = { name: "Mug", price: 12 };, what does console.log(product.discount); output?', opts: ['A. 0', 'B. null', 'C. undefined', 'D. ReferenceError'], ans: 2, exp: 'C is correct. Reading a property that does not exist on an object evaluates to undefined.' },
+      { id: 19, weight: 'Object Review', type: 'True/False', tag: 'const object mutation', q: '[Object Review] You can update a property on a const object (e.g., user.score = 95), even though you cannot reassign the variable user itself.', opts: ['True', 'False'], ans: 0, exp: 'True. const prevents reassigning the variable binding, not mutating properties inside the object.' },
+      { id: 20, weight: 'Object Review', type: 'True/False', tag: 'Safe nested access', q: '[Object Review] Reading user.profile.city when user.profile is undefined will safely return undefined without throwing an error.', opts: ['True', 'False'], ans: 1, exp: 'False. Without optional chaining (user.profile?.city), reading .city on undefined throws a TypeError.' }
+    ];
+
+    // Convert Q13 and Q14 types cleanly to True/False for exact 14 MCQ + 6 T/F split
+    examQuestions[12].type = 'True/False';
+    examQuestions[13].type = 'True/False';
+
+
+    // ==================== 5. State Management (Mistake Notebook Starts Empty at 0) ====================
+    var state = {
+      tab: 'learn',
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(function (s) { return s.init; }),
+      answers: {},
+      onlyWrong: false,
+      mistakes: []
+    };
+    var bugMode = false;
+    var activeLineIdx = 0;
+    var retryPick = {};
+    var resultGenerated = false;
+    var lastSummaryText = '';
+
+    function saveState() {
+      saveNotebook();
+    }
+
+    function prefersReducedMotion() {
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // ==================== 6. View Rendering & Interactions ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      var section = tab === 'learn' ? 'lecture' : tab === 'practice' ? 'practice' : tab === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tab === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tab === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(function (name) {
+        var v = document.getElementById('view-' + name);
+        var b = document.getElementById('tab-btn-' + name);
+        var selected = name === tab;
+        b.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected) {
+          v.classList.remove('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center px-1';
+        } else {
+          v.classList.add('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1';
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function renderAccordions() {
+      document.getElementById('accordion-list').innerHTML = foundationItems.map(function (item) {
+        return '<div class="premium-card">' +
+          '<button type="button" onclick="toggleAcc(\'' + item.id + '\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 rounded-2xl">' +
+            '<span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">' + item.title + '</span>' +
+            '<span id="acc-arrow-' + item.id + '" class="text-blue-600 text-xs shrink-0 inline-block select-none transition-transform duration-150">▼</span>' +
+          '</button>' +
+          '<div id="acc-body-' + item.id + '" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed break-words">' +
+            item.html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function toggleAcc(id) {
+      var body = document.getElementById('acc-body-' + id);
+      var arrow = document.getElementById('acc-arrow-' + id);
+      var isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderMicroscope() {
+      var list = bugMode ? bugLines : normalLines;
+      document.getElementById('microscope-lines').innerHTML = list.map(function (line, idx) {
+        var cls = idx === activeLineIdx ? 'bg-blue-50 ring-1 ring-blue-400' : 'hover:bg-slate-50';
+        return '<div onclick="pickCodeLine(' + idx + ')" class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer ' + cls + '">' +
+          '<span class="text-slate-400 select-none w-4 text-right shrink-0">' + line.num + '</span>' +
+          '<div class="break-words whitespace-normal leading-relaxed min-w-0 flex-1">' + line.html + '</div>' +
+        '</div>';
+      }).join('');
+      document.getElementById('line-explain-box').innerHTML = list[activeLineIdx].exp;
+    }
+
+    function pickCodeLine(idx) {
+      activeLineIdx = idx;
+      renderMicroscope();
+    }
+
+    function toggleBugMode(btn) {
+      bugMode = !bugMode;
+      activeLineIdx = 0;
+      document.getElementById('code-title-label').textContent = bugMode ? 'common_errors.js' : 'dataPipeline.js';
+      setPillClicked(btn, bugMode ? '✨ Back to Valid Code (Clicked)' : '🔍 Compare Common Bugs (Clicked)');
+      renderMicroscope();
+    }
+
+    function renderSyntaxChips() {
+      document.getElementById('syntax-chips-box').innerHTML = syntaxParts.map(function (item, idx) {
+        return '<button type="button" onclick="pickSyntaxChip(' + idx + ')" class="font-mono-code text-xs font-bold px-3 py-1.5 rounded-xl border ' + item.cls + '">' +
+          escHtml(item.sym) +
+        '</button>';
+      }).join('');
+    }
+
+    function pickSyntaxChip(idx) {
+      var item = syntaxParts[idx];
+      document.getElementById('syntax-detail-box').innerHTML =
+        '<div class="font-bold text-slate-900 mb-0.5">' + escHtml(item.title) + '</div>' +
+        '<p class="text-slate-600 leading-relaxed break-words">' + escHtml(item.desc) + '</p>';
+    }
+
+    function renderPipelineVisualizer() {
+      var segBox = document.getElementById('pipeline-seg-tabs');
+      var stageBox = document.getElementById('pipeline-stage-box');
+      if (!segBox || !stageBox) return;
+
+      segBox.innerHTML = pipelineVisualizerTabs.map(function (tab, idx) {
+        var isCur = idx === activeSegIdx;
+        var cls = 'flex-1 min-w-[5.5rem] py-1.5 px-2 rounded-lg text-xs transition-all ';
+        cls += isCur ? 'bg-white text-blue-600 font-bold shadow-xs' : 'text-slate-600 font-medium hover:text-slate-900';
+        return '<button type="button" role="tab" aria-selected="' + (isCur ? 'true' : 'false') + '" onclick="pickPipelineSeg(' + idx + ')" class="' + cls + '">' + escHtml(tab.label) + '</button>';
+      }).join('');
+
+      var cur = pipelineVisualizerTabs[activeSegIdx];
+      stageBox.innerHTML =
+        '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+          '<span class="text-xs sm:text-sm font-bold text-slate-900">' + escHtml(cur.purpose) + '</span>' +
+          '<span class="px-2 py-0.5 rounded-md border text-xs font-semibold ' + cur.retBadgeCls + '">' + escHtml(cur.retBadge) + '</span>' +
+        '</div>' +
+        '<div class="space-y-1.5">' +
+          '<div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">' +
+            '<div class="text-xs font-semibold text-slate-600 mb-1">Input Array</div>' +
+            '<code class="block font-mono-code text-xs text-slate-700 leading-relaxed break-words whitespace-pre-wrap">' + escHtml(cur.inputText) + '</code>' +
+          '</div>' +
+          '<div class="rounded-xl bg-white border-2 border-blue-200 p-2.5">' +
+            '<div class="text-xs font-bold text-blue-700 mb-1">Pipeline Code</div>' +
+            '<code class="block font-mono-code text-xs sm:text-[13px] font-bold text-slate-900 leading-relaxed break-words whitespace-pre-wrap">' + escHtml(cur.codeText) + '</code>' +
+          '</div>' +
+          '<div class="rounded-xl bg-emerald-50/70 border border-emerald-200/90 p-2.5">' +
+            '<div class="text-xs font-semibold text-emerald-800 mb-1">Output Result</div>' +
+            '<code class="block font-mono-code text-xs font-semibold text-emerald-950 leading-relaxed break-words whitespace-pre-wrap">' + escHtml(cur.outputText) + '</code>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-1 gap-1.5 pt-0.5 text-xs leading-relaxed break-words">' +
+          '<div class="rounded-xl bg-blue-50/70 border border-blue-100 px-3 py-2 text-slate-700"><strong class="text-blue-700 font-semibold">Tip: </strong>' + escHtml(cur.tip) + '</div>' +
+          '<div class="rounded-xl bg-amber-50/80 border border-amber-200/70 px-3 py-2 text-slate-700"><strong class="text-amber-800 font-semibold">Pitfall: </strong>' + escHtml(cur.pitfall) + '</div>' +
+        '</div>';
+    }
+
+    function pickPipelineSeg(idx) {
+      activeSegIdx = idx;
+      renderPipelineVisualizer();
+    }
+
+    // ==================== 7. Practice Sandbox ====================
+    function updateGutter() {
+      var ta = document.getElementById('practice-code-area');
+      var lines = Math.max(1, ta.value.split('\n').length);
+      var arr = [];
+      for (var i = 1; i <= lines; i++) arr.push(i);
+      document.getElementById('editor-gutter').innerHTML = arr.join('<br>');
+    }
+
+    function onEditorInput() {
+      state.drafts[state.stepIdx] = document.getElementById('practice-code-area').value;
+      saveState();
+      updateGutter();
+      if (state.stepIdx === 3) refreshResultIfOpen();
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practice-step-tabs').innerHTML = practiceSteps.map(function (_, idx) {
+        var cur = idx === state.stepIdx;
+        var ok = state.passed[idx];
+        var cls = 'whitespace-nowrap px-1 py-2 text-[11px] sm:text-xs font-semibold rounded-xl border flex items-center justify-center gap-0.5 ';
+        if (cur) cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20';
+        else if (ok) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return '<button type="button" onclick="selectPracticeStep(' + idx + ')" class="' + cls + '"><span class="whitespace-nowrap">Step ' + (idx + 1) + '</span><span class="shrink-0">' + (ok ? '✅' : '⏳') + '</span></button>';
+      }).join('');
+      document.getElementById('top-practice-count').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectPracticeStep(idx, skipSave) {
+      var ta = document.getElementById('practice-code-area');
+      if (!skipSave && ta) {
+        state.drafts[state.stepIdx] = ta.value;
+      }
+      state.stepIdx = idx;
+      saveState();
+
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
+
+      var task = practiceSteps[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.guide.join('');
+      ta.value = state.drafts[idx] !== undefined ? state.drafts[idx] : task.init;
+      updateGutter();
+
+      var hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-gray');
+      hintBtn.classList.add('pill-blue');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output').textContent = 'Click Run to execute your code...';
+      document.getElementById('terminal-output').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-badge').textContent = 'Ready';
+      document.getElementById('terminal-badge').className = 'text-slate-400';
+      document.getElementById('practice-feedback').classList.add('hidden');
+      renderPracticeTabs();
+    }
+
+    function fillRefCode(btn) {
+      var ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('practice-code-area').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      saveState();
+      updateGutter();
+      setPillClicked(btn, '✓ Reference Answer Filled');
+      refreshResultIfOpen();
+    }
+
+    function resetStepCode() {
+      var init = practiceSteps[state.stepIdx].init;
+      document.getElementById('practice-code-area').value = init;
+      state.drafts[state.stepIdx] = init;
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+      refreshResultIfOpen();
+    }
+
+    function clearStepCode() {
+      document.getElementById('practice-code-area').value = '';
+      state.drafts[state.stepIdx] = '';
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+      refreshResultIfOpen();
+    }
+
+    function insertToken(tok) {
+      var ta = document.getElementById('practice-code-area');
+      var start = ta.selectionStart || 0;
+      var end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + tok + ta.value.slice(end);
+      var pos = start + tok.length;
+      if (tok === '.filter()') pos = start + 8;
+      else if (tok === '.map()') pos = start + 5;
+      else if (tok === '.find()') pos = start + 6;
+      else if (tok === 'console.log()') pos = start + 12;
+      ta.focus();
+      ta.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function guardInfiniteLoops(rawCode) {
+      var head = 'var __loopGuard = 0; function __tick() { if (++__loopGuard > 600) { throw new Error("INFINITE_LOOP_DETECTED"); } }\n';
+      return head + rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, function (_, kw, cond) {
+        return kw + ' (' + cond + ') { __tick();';
+      });
+    }
+
+    function explainError(err, code) {
+      var msg = String(err.message || err);
+      if (msg.indexOf('INFINITE_LOOP_DETECTED') !== -1) {
+        return 'Infinite loop detected! The circuit breaker stopped execution after 600 iterations.';
+      }
+      if (/[\u201c\u201d\u2018\u2019\uff08\uff09\uff1b\uff0c\uff1a\u3010\u3011\uff3b\uff3d]/.test(code)) {
+        return 'Full-width or curly punctuation detected. Replace it with standard ASCII punctuation and run again.';
+      }
+      if (/=>\s*\{[^}]*\}/.test(code) && code.indexOf('return') === -1) {
+        return 'Your arrow function uses curly braces {} without a return statement. Add return or remove the braces.';
+      }
+      if (/\.(filter|find)\([^)]*[^=!<>]=[^=][^)]*\)/.test(code)) {
+        return 'Found a single = assignment inside .filter() or .find(). Use strict equality === for comparisons.';
+      }
+      if (msg.indexOf('is not a function') !== -1) {
+        return 'Check method spelling (filter, map, find are lowercase) and make sure you are calling it on an array.';
+      }
+      return 'Syntax/Runtime error: ' + msg + '. Review your parentheses, arrow => syntax, and property names.';
+    }
+
+    function runAndGrade() {
+      var code = document.getElementById('practice-code-area').value;
+      state.drafts[state.stepIdx] = code;
+      saveState();
+
+      var outEl = document.getElementById('terminal-output');
+      var badgeEl = document.getElementById('terminal-badge');
+      var fbEl = document.getElementById('practice-feedback');
+      var logs = [];
+
+      var fakeConsole = {
+        log: function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            var v = arguments[i];
+            parts.push(typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+          }
+          logs.push(parts.join(' '));
+        }
+      };
+
+      try {
+        var fn = new Function('console', guardInfiniteLoops(code));
+        fn(fakeConsole);
+
+        badgeEl.textContent = 'Run Succeeded';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran cleanly with no console output)';
+
+        var res = practiceSteps[state.stepIdx].check(code, logs);
+        fbEl.classList.remove('hidden');
+
+        if (res.pass) {
+          state.passed[state.stepIdx] = true;
+          saveState();
+          renderPracticeTabs();
+          refreshResultIfOpen();
+          reportLesson({ event: 'practice_step_pass', step: state.stepIdx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+
+          var hasNext = state.stepIdx < practiceSteps.length - 1;
+          fbEl.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbEl.innerHTML = '<div class="text-emerald-800 font-bold text-sm">🎉 Auto-Grade Passed!</div>' +
+            '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed break-words">' + escHtml(res.msg) + '</p>' +
+            (hasNext
+              ? '<button type="button" onclick="selectPracticeStep(' + (state.stepIdx + 1) + ')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Continue to Step ' + (state.stepIdx + 2) + ' →</button>'
+              : '<button type="button" onclick="switchTab(\'quiz\')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Go to "3. Exam" →</button>');
+        } else {
+          fbEl.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbEl.innerHTML = '<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>' +
+            '<p class="text-xs sm:text-sm text-amber-900 leading-relaxed break-words">' + escHtml(res.msg) + '</p>';
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax / Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = String(err.message).indexOf('INFINITE_LOOP_DETECTED') !== -1
+          ? '🛑 Infinite loop protection triggered (automatically stopped loop exceeding 600 iterations)'
+          : '❌ Error: ' + err.message;
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbEl.innerHTML = '<div class="text-rose-800 font-bold text-sm">🛠️ Debugging Diagnosis:</div>' +
+          '<p class="text-xs sm:text-sm text-rose-900 leading-relaxed break-words">' + escHtml(explainError(err, code)) + '</p>';
+      }
+    }
+
+    // ==================== 8. Exam & Standalone Mistake Notebook Sync ====================
+    function toggleWrongFilter(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      saveState();
+      setPillClicked(btn);
+      renderExam();
+    }
+
+    function renderExam() {
+      var list = state.onlyWrong
+        ? examQuestions.filter(function (q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; })
+        : examQuestions;
+
+      var box = document.getElementById('quiz-list-container');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">No mistakes recorded yet! Click the filter button above to view all 20 questions.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (q) {
+        var chosen = state.answers[q.id];
+        var done = chosen !== undefined;
+        var isRight = chosen === q.ans;
+        var wCls = q.weight === 'Higher-Order Array Core'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        var optsHtml = q.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            tag = '<span class="text-rose-600 font-bold shrink-0">✕ Your Pick</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+          return '<button type="button" onclick="pickExamOption(' + q.id + ', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q' + q.id + ' · ' + q.type + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ' + wCls + '">' + q.weight + '</span>' +
+            '</div>' +
+            '<span class="text-[11px] text-slate-500">' + q.tag + '</span>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line break-words">' + escHtml(q.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          (done ? '<div class="rounded-xl p-3 text-xs leading-relaxed break-words ' + (isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80') + '"><strong>' + (isRight ? '✅ Explanation: ' : '💡 Mistake Explanation (Saved to Mistake Notebook): ') + '</strong>' + escHtml(q.exp) + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+
+      var q = examQuestions.find(function (item) { return item.id === qId; });
+      if (q && optIdx !== q.ans) {
+        var uid = 'L8_' + qId;
+        var existIdx = state.mistakes.findIndex(function (m) { return m.uid === uid; });
+        var rec = {
+          uid: uid,
+          lessonTag: 'Lesson 8 · Q' + qId,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts,
+          ans: q.ans,
+          exp: q.exp,
+          mastered: false
+        };
+        if (existIdx === -1) state.mistakes.unshift(rec);
+        else state.mistakes[existIdx] = rec;
+      }
+
+      saveState();
+      refreshQuizMetrics();
+      renderExam();
+      renderNotebook();
+      refreshResultIfOpen();
+    }
+
+    function refreshQuizMetrics() {
+      var keys = Object.keys(state.answers);
+      var right = 0;
+      var wrong = 0;
+      examQuestions.forEach(function (q) {
+        var u = state.answers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-quiz-count').textContent = keys.length;
+      document.getElementById('quiz-completed-num').textContent = keys.length;
+      document.getElementById('quiz-score-num').textContent = right;
+      document.getElementById('mistake-filter-count').textContent = wrong;
+      document.getElementById('quiz-acc-num').textContent = Math.round((right / examQuestions.length) * 100) + '%';
+      if (keys.length === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: examQuestions.length });
+      }
+    }
+
+    function openNotebookView() {
+      document.getElementById('top-nav-header').classList.add('hidden');
+      document.getElementById('main-classroom-view').classList.add('hidden');
+      document.getElementById('fab-notebook-btn').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      renderNotebook();
+      window.scrollTo(0, 0);
+    }
+
+    function closeNotebookView() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMistakeMastered(uid) {
+      var m = state.mistakes.find(function (item) { return item.uid === uid; });
+      if (m) {
+        m.mastered = !m.mastered;
+        saveState();
+        renderNotebook();
+        refreshResultIfOpen();
+      }
+    }
+
+    function pickNotebookRetry(uid, idx) {
+      retryPick[uid] = idx;
+      saveNotebook();
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      document.getElementById('nb-pending-count').textContent = remain;
+      var badge = document.getElementById('fab-notebook-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      var box = document.getElementById('notebook-items-container');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="premium-card p-8 text-center space-y-2">' +
+          '<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto text-lg font-bold">✓</div>' +
+          '<p class="text-xs sm:text-sm font-semibold text-slate-700">Mistake Notebook is empty — no pending mistakes to review</p>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(function (m) {
+        var chosen = retryPick[m.uid];
+        var done = chosen !== undefined;
+        var optsHtml = m.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) cls += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800 cursor-pointer';
+          else if (idx === m.ans) { cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (idx === chosen) { cls += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Missed</span>'; }
+          else cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return '<button type="button" onclick="pickNotebookRetry(\'' + m.uid + '\', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 ' + (m.mastered ? 'border-emerald-200 opacity-85' : 'border-rose-200') + '">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">' + m.lessonTag + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">' + m.tag + '</span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleMistakeMastered(\'' + m.uid + '\')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ' + (m.mastered ? 'pill-gray' : 'pill-blue') + '">' + (m.mastered ? 'Mastered' : 'Mark Mastered') + '</button>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line break-words">' + escHtml(m.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          '<div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-xs text-slate-700 break-words"><strong>💡 Explanation: </strong>' + escHtml(m.exp) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ==================== 9. Lesson 8 Learning Summary ====================
+    function formatTimestamp() {
+      try {
+        return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
+      } catch (err) {
+        return new Date().toLocaleString();
+      }
+    }
+
+    function lectureHintFor(tag, weight) {
+      var t = String(tag || '').toLowerCase();
+      if (weight === 'Object Review' || t.indexOf('dot notation') !== -1 || t.indexOf('missing property') !== -1 || t.indexOf('const object') !== -1 || t.indexOf('nested') !== -1) {
+        return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Object Review builds on Lesson 7. Re-read how objects store fields, then retry the missed question in the Mistake Notebook.' };
+      }
+      if (t.indexOf('chain') !== -1) {
+        return { section: 'III. Core Syntax Quick Reference', target: 'lecture-reference', hint: 'Open Lecture section III and re-read the Golden Rule: chain .filter() before .map().' };
+      }
+      if (t.indexOf('return') !== -1 || t.indexOf('arrow') !== -1 || t.indexOf('brace') !== -1) {
+        return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Open Lecture section I and review implicit vs explicit return in arrow functions.' };
+      }
+      if (t.indexOf('= vs') !== -1 || t.indexOf('===') !== -1) {
+        return { section: 'II. Line-by-Line + Token-by-Token Code Microscope', target: 'lecture-microscope', hint: 'Open Lecture section II, switch on Compare Common Bugs, and review why === is required.' };
+      }
+      if (t.indexOf('find') !== -1) {
+        return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Open Lecture section I and review .find(): it returns one item, or undefined if nothing matches.' };
+      }
+      if (t.indexOf('map') !== -1 || t.indexOf('forEach') !== -1 || t.indexOf('1-to-1') !== -1) {
+        return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Open Lecture section I and review .map(): it always returns a new array of the same length.' };
+      }
+      if (t.indexOf('filter') !== -1 || t.indexOf('immutab') !== -1 || t.indexOf('boolean') !== -1) {
+        return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Open Lecture section I and review .filter(): it returns a new array and never mutates the original.' };
+      }
+      return { section: 'I. Four Pipeline Foundations', target: 'lecture-foundations', hint: 'Re-read the matching Lecture section, then retry this topic in the Mistake Notebook.' };
+    }
+
+    function jumpToLecture(targetId) {
+      switchTab('learn');
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function progressBarHtml(label, value, max, colorClass) {
+      var pct = max === 0 ? 0 : Math.round((value / max) * 100);
+      return '<div class="space-y-1.5">' +
+        '<div class="flex justify-between gap-2 text-xs text-slate-200"><span>' + label + '</span><span class="font-mono-code tabular-nums">' + value + '/' + max + ' (' + pct + '%)</span></div>' +
+        '<div class="h-2 rounded-full bg-slate-700 overflow-hidden" role="progressbar" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + value + '">' +
+          '<div class="h-full rounded-full ' + colorClass + '" style="width:' + pct + '%"></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function collectSummary() {
+      var pCnt = state.passed.filter(Boolean).length;
+      var ansCnt = Object.keys(state.answers).length;
+      var coreRight = 0, objRight = 0;
+      var wrongs = [];
+      examQuestions.forEach(function (q) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (q.weight === 'Higher-Order Array Core') coreRight++;
+            else objRight++;
+          } else {
+            wrongs.push({ id: q.id, tag: q.tag, weight: q.weight });
+          }
+        }
+      });
+      var right = coreRight + objRight;
+      var complete = ansCnt === examQuestions.length;
+      var overallPct = Math.round((right / examQuestions.length) * 100);
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      var status = 'In Progress';
+      var icon = '⏳';
+      var guidance = ansCnt + ' of 20 answered. Finish the exam to receive a final Passed or Needs Review result. The score shown is out of 20, not out of the questions answered so far.';
+      if (complete && right >= 12) {
+        status = 'Passed';
+        icon = '✓';
+        guidance = right === 20
+          ? 'You answered every exam question correctly. Review any remaining practice steps if needed.'
+          : 'You reached a passing exam score. Review any missed topics below, then retry them in the Mistake Notebook.';
+      } else if (complete) {
+        status = 'Needs Review';
+        icon = '!';
+        guidance = 'Your exam score is below 12 / 20. Re-read the Lecture sections named below and retry each miss in the Mistake Notebook.';
+      }
+      return {
+        pCnt: pCnt,
+        ansCnt: ansCnt,
+        coreRight: coreRight,
+        objRight: objRight,
+        right: right,
+        complete: complete,
+        overallPct: overallPct,
+        remain: remain,
+        wrongs: wrongs,
+        status: status,
+        icon: icon,
+        guidance: guidance,
+        step4Code: (state.drafts[3] || '').trim(),
+        step4Passed: !!state.passed[3],
+        stamp: formatTimestamp()
+      };
+    }
+
+    function buildSummaryText(data) {
+      var missed = data.wrongs.length
+        ? data.wrongs.map(function (w) { return 'Q' + w.id + ' (' + w.tag + ')'; }).join(', ')
+        : (data.ansCnt === 0 ? 'None yet' : 'None so far');
+      return [
+        'Interactive JS Lessons · Lesson 8 Learning Summary',
+        'Course: Lesson 8: Higher-Order Array Methods & Data Pipelines',
+        'Status: ' + data.status,
+        'Exam score: ' + data.right + ' / 20 (' + data.overallPct + '%)',
+        'Answered: ' + data.ansCnt + ' of 20',
+        'Practice Sandbox: ' + data.pCnt + ' / 4',
+        'Higher-Order Array Core: ' + data.coreRight + ' / 16',
+        'Object Review: ' + data.objRight + ' / 4',
+        'Missed topics: ' + missed,
+        'Mistake Notebook pending: ' + data.remain,
+        'Step 4 code:',
+        data.step4Code || '(Not filled yet)',
+        'Generated: ' + data.stamp
+      ].join('\n');
+    }
+
+    function refreshResultIfOpen() {
+      if (resultGenerated) generateResult(false);
+    }
+
+    function generateResult(shouldScroll) {
+      resultGenerated = true;
+      var data = collectSummary();
+      lastSummaryText = buildSummaryText(data);
+
+      var statusCls = data.status === 'Passed'
+        ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/50'
+        : data.status === 'Needs Review'
+          ? 'bg-rose-500/20 text-rose-100 border border-rose-300/50'
+          : 'bg-sky-500/20 text-sky-100 border border-sky-300/50';
+
+      var wrongHtml;
+      if (data.ansCnt === 0) {
+        wrongHtml = '<p class="text-xs text-slate-200">No exam answers recorded yet.</p>';
+      } else if (data.wrongs.length === 0) {
+        wrongHtml = '<p class="text-xs text-emerald-200">No missed questions so far.</p>';
+      } else {
+        wrongHtml = '<ul class="space-y-2">' + data.wrongs.map(function (w) {
+          var hint = lectureHintFor(w.tag, w.weight);
+          return '<li class="rounded-xl border border-rose-300/40 bg-rose-500/10 p-2.5 space-y-1.5">' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              '<span class="px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-300/40 text-rose-100 text-xs font-medium break-words">Q' + w.id + ' · ' + escHtml(w.tag) + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-200 leading-relaxed break-words">' + escHtml(hint.hint) + '</p>' +
+            '<button type="button" onclick="jumpToLecture(\'' + hint.target + '\')" class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-xs font-semibold text-sky-100">Open ' + escHtml(hint.section) + '</button>' +
+          '</li>';
+        }).join('') + '</ul>';
+      }
+
+      var notebookBtnHtml = '<button type="button" onclick="openNotebookView()" class="px-3 py-2 min-h-[40px] rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/50 text-rose-100 text-xs font-semibold">Open Mistake Notebook' + (data.remain ? ' (' + data.remain + ')' : '') + '</button>';
+
+      var panel = document.getElementById('result-panel');
+      panel.innerHTML =
+        '<div class="rounded-2xl border border-slate-600 bg-slate-900/80 p-4 text-center space-y-2">' +
+          '<p class="text-xs font-semibold tracking-wide text-slate-200">Exam score</p>' +
+          '<p class="text-4xl sm:text-5xl font-bold tabular-nums leading-none">' + data.right + '<span class="text-xl text-slate-200 font-semibold"> / 20</span></p>' +
+          '<p class="text-lg font-semibold tabular-nums text-slate-100">' + data.overallPct + '%</p>' +
+          '<p class="text-xs text-slate-200">' + data.ansCnt + ' of 20 answered</p>' +
+          '<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold ' + statusCls + '"><span aria-hidden="true">' + data.icon + '</span><span>' + data.status + '</span></div>' +
+          '<p class="text-xs text-slate-200 leading-relaxed break-words">' + escHtml(data.guidance) + '</p>' +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-3">' +
+          progressBarHtml('Practice Sandbox', data.pCnt, 4, 'bg-emerald-400') +
+          progressBarHtml('Higher-Order Array Core', data.coreRight, 16, 'bg-sky-400') +
+          progressBarHtml('Object Review', data.objRight, 4, 'bg-indigo-300') +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-xs font-bold text-slate-100">Missed topic tags</span>' + notebookBtnHtml + '</div>' +
+          wrongHtml +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-xs font-bold text-slate-100">Step 4 code snapshot</span><span class="px-2 py-0.5 rounded-md text-xs font-semibold ' + (data.step4Passed ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/40' : 'bg-slate-700 text-slate-100 border border-slate-500') + '">' + (data.step4Passed ? 'Passed' : 'Pending') + '</span></div>' +
+          '<pre class="font-mono-code text-xs text-slate-100 bg-slate-950 border border-slate-600 rounded-lg p-2.5 whitespace-pre-wrap break-words">' + escHtml(data.step4Code || '(No code entered)') + '</pre>' +
+        '</div>' +
+        '<div class="flex flex-col sm:flex-row gap-2">' +
+          '<button id="btn-copy-summary" type="button" onclick="copySummary(this)" class="flex-1 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm">Copy Summary</button>' +
+          '<button id="btn-print-summary" type="button" onclick="window.print()" class="flex-1 py-2.5 min-h-[44px] rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white font-semibold text-sm">Print / Save</button>' +
+        '</div>' +
+        '<p class="text-xs text-slate-200 text-right">Generated ' + escHtml(data.stamp) + '</p>';
+
+      panel.classList.remove('hidden');
+
+      var chip = document.getElementById('result-status-chip');
+      chip.innerHTML = '<span aria-hidden="true">' + data.icon + '</span> ' + data.status;
+      chip.className = 'px-2.5 py-1 rounded-full text-xs font-bold shrink-0 ' + statusCls;
+      chip.classList.remove('hidden');
+
+      var btn = document.getElementById('btn-generate-result');
+      btn.textContent = 'Refresh Learning Summary';
+      btn.className = 'w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white font-semibold text-sm';
+
+      var live = document.getElementById('result-live');
+      live.textContent = 'Learning Summary updated. Status: ' + data.status + '. Exam score ' + data.right + ' of 20. ' + data.ansCnt + ' of 20 answered.';
+
+      if (shouldScroll) {
+        panel.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }
+
+    function copySummary(btn) {
+      if (!lastSummaryText) generateResult(false);
+      var text = lastSummaryText;
+      function markCopied() {
+        btn.textContent = 'Copied';
+        btn.className = 'flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white font-semibold text-sm';
+        window.setTimeout(function () {
+          if (!btn) return;
+          btn.textContent = 'Copy Summary';
+          btn.className = 'flex-1 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm';
+        }, 2000);
+      }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (e) {
+          btn.textContent = 'Copy failed — select the summary text';
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // ==================== 10. Centered Instant Study Assistant Modal ====================
+    function openAssistModal() {
+      document.getElementById('assist-modal').classList.remove('hidden');
+    }
+
+    function closeAssistModal() {
+      document.getElementById('assist-modal').classList.add('hidden');
+    }
+
+    function appendAssistMsg(role, text, imgUrl) {
+      var log = document.getElementById('assist-chat-log');
+      var div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        var imgHtml = imgUrl ? '<img src="' + imgUrl + '" alt="Error screenshot" class="max-h-40 rounded-lg mb-1.5 border border-blue-400/50" />' : '';
+        div.innerHTML = '<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] whitespace-pre-wrap break-words">' + imgHtml + escHtml(text) + '</div>';
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = '<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleAssistImage(inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var objUrl = URL.createObjectURL(file);
+      appendAssistMsg('user', 'Uploaded a code error screenshot—please help me spot the issue', objUrl);
+      appendAssistMsg('bot', 'Screenshot received! Here are the 3 most common causes of array-pipeline bugs:\n1. Curly braces {} without an explicit return;\n2. Using = instead of === inside .filter() or .find();\n3. Calling .map() before .filter(), so later steps lose object fields.\n\nCheck those three items, and feel free to paste the exact error message if you need more help!');
+      inputEl.value = '';
+    }
+
+    function quickAssist(btn, type) {
+      setPillClicked(btn);
+      var code = (document.getElementById('practice-code-area').value || '').trim();
+      if (type === 'inspect') {
+        appendAssistMsg('user', 'Inspect my current sandbox code');
+        if (!code) appendAssistMsg('bot', 'Your sandbox editor is currently empty! Switch to "2. Practice" to type your code, or click "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，：【】［］]/.test(code)) appendAssistMsg('bot', '🔍 Found [Full-Width / Non-ASCII Punctuation] (such as ： “” ； ， 【】). Replace them with standard ASCII symbols and run again!');
+        else if (/=>\s*\{[^}]*\}/.test(code) && code.indexOf('return') === -1) appendAssistMsg('bot', '⚠️ Your arrow function uses curly braces {} without return. Add return, or remove the braces to keep implicit return.');
+        else if (/\.(filter|find)\([^)]*[^=!<>]=[^=][^)]*\)/.test(code)) appendAssistMsg('bot', '⚠️ Found a single = inside .filter() or .find(). Use === when you mean to compare values.');
+        else appendAssistMsg('bot', '🔍 Your current sandbox code syntax looks clean:\n' + code + '\n\nClick "Close" and press the green "▶ Run Code & Auto-Grade" button!');
+      } else {
+        appendAssistMsg('user', '.filter() vs .find()?');
+        appendAssistMsg('bot', 'Use .filter() when you want ALL matching items inside a new array (returns [] if none match).\nUse .find() when you want only the FIRST matching element itself (returns undefined if none match).');
+      }
+    }
+
+    function sendAssistMsg() {
+      var inp = document.getElementById('assist-input');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendAssistMsg('user', txt);
+      var lower = txt.toLowerCase();
+      if (lower.indexOf('undefined') !== -1) {
+        appendAssistMsg('bot', 'Common reasons for undefined:\n1. An arrow function uses {} without return;\n2. .find() found no matching item;\n3. A property name typo or casing mismatch.');
+      } else if (lower.indexOf('map') !== -1 || lower.indexOf('filter') !== -1 || lower.indexOf('find') !== -1) {
+        appendAssistMsg('bot', 'Quick rule: .filter() selects a subset (array), .map() transforms 1-to-1 (same-length array), and .find() returns the first match (single element or undefined). Chain .filter() before .map().');
+      } else {
+        appendAssistMsg('bot', 'Got your question: "' + txt + '"! If you want a deeper walkthrough of any concept from Lesson 8, feel free to share your code snippet anytime.');
+      }
+    }
+
+    // ==================== 11. Immediate Startup Initialization ====================
+    loadSavedNotebook();
+    renderAccordions();
+    renderMicroscope();
+    renderSyntaxChips();
+    renderPipelineVisualizer();
+    selectPracticeStep(state.stepIdx || 0, true);
+    refreshQuizMetrics();
+    renderExam();
+    renderNotebook();
+    switchTab(state.tab || 'learn');
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
