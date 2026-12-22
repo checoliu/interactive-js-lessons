@@ -622,6 +622,7 @@ describe("public pages", () => {
       ["lessons/04-loops-and-batch-repetition/index.html", "../../assets/pageview.js"],
       ["lessons/07-objects-and-structured-data-modeling/index.html", "../../assets/pageview.js"],
       ["lessons/08-higher-order-array-methods-and-data-pipelines/index.html", "../../assets/pageview.js"],
+      ["lessons/09-json-data-conversion-local-storage-and-try-catch/index.html", "../../assets/pageview.js"],
     ];
     for (const [file, src] of pages) {
       const html = await readFile(join(root, file), "utf8");
@@ -654,6 +655,12 @@ describe("public pages", () => {
         assert.equal(html.includes("safeStorage"), false, file);
         assert.equal(html.includes("js_course_lesson8_en_v1"), false, file);
         assert.equal(html.includes("js_course_error_book_en_v1"), false, file);
+      } else if (file.startsWith("lessons/09-")) {
+        assert.match(html, /ijsl_lesson9_notebook_v1/);
+        assert.match(html, /hostname === 'checoliu\.github\.io'/);
+        assert.equal(html.includes("safeStorage"), false, file);
+        assert.equal(html.includes("js_course_lesson9_en_v1"), false, file);
+        assert.match(html, /new Function\('localStorage', 'console', 'window', 'globalThis'/);
       } else {
         assert.equal(html.includes("localStorage"), false, file);
       }
@@ -937,7 +944,8 @@ describe("public pages", () => {
     assert.match(home, /lessons\/06-function-encapsulation-and-modular-reuse\//);
     assert.match(home, /lessons\/07-objects-and-structured-data-modeling\//);
     assert.match(home, /lessons\/08-higher-order-array-methods-and-data-pipelines\//);
-    assert.match(home, /assets\/og-lesson-8\.png/);
+    assert.match(home, /lessons\/09-json-data-conversion-local-storage-and-try-catch\//);
+    assert.match(home, /assets\/og-lesson-9\.png/);
     assert.match(home, /saved in this browser only/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/04-loops-and-batch-repetition\//);
@@ -1197,7 +1205,7 @@ describe("public pages", () => {
 
     const home = await readFile(join(root, "index.html"), "utf8");
     assert.match(home, /lessons\/07-objects-and-structured-data-modeling\//);
-    assert.match(home, /assets\/og-lesson-8\.png/);
+    assert.match(home, /assets\/og-lesson-9\.png/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/07-objects-and-structured-data-modeling\//);
     assert.match(readme, /Lesson 7 does not import earlier misses/);
@@ -1356,11 +1364,170 @@ describe("public pages", () => {
 
     const home = await readFile(join(root, "index.html"), "utf8");
     assert.match(home, /lessons\/08-higher-order-array-methods-and-data-pipelines\//);
-    assert.match(home, /assets\/og-lesson-8\.png/);
+    assert.match(home, /assets\/og-lesson-9\.png/);
     const readme = await readFile(join(root, "README.md"), "utf8");
     assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/08-higher-order-array-methods-and-data-pipelines\//);
     assert.match(readme, /Lesson 8 does not import earlier misses/);
     const lessonPng = await readFile(join(root, "assets/og-lesson-8.png"));
+    assert.equal(lessonPng.readUInt32BE(16), 1200);
+    assert.equal(lessonPng.readUInt32BE(20), 630);
+  });
+
+  it("keeps lesson 9 practice and exam in memory, mocks sandbox localStorage, and stores only this lesson's notebook on the published host", async () => {
+    const html = await readFile(join(root, "lessons/09-json-data-conversion-local-storage-and-try-catch/index.html"), "utf8");
+    assert.equal(
+      /sessionStorage|indexedDB|document\.cookie|openDatabase|cookieStore|safeStorage|js_course_lesson9_en_v1/i.test(html),
+      false,
+    );
+    const loadFn = html.slice(html.indexOf("function loadSavedNotebook"), html.indexOf("function saveNotebook"));
+    const saveFn = html.slice(html.indexOf("function saveNotebook"), html.indexOf("/* end-notebook-store */"));
+    assert.ok(loadFn.indexOf("if (!persistNotebookEnabled()) return;") < loadFn.indexOf("localStorage.getItem"));
+    assert.ok(saveFn.indexOf("if (!persistNotebookEnabled()) return;") < saveFn.indexOf("localStorage.setItem"));
+    assert.match(html, /NOTEBOOK_STORAGE_KEY = 'ijsl_lesson9_notebook_v1'/);
+    assert.equal(html.includes("ijsl_lesson8_notebook_v1"), false);
+    assert.match(html, /mistakes: \[\]/);
+    assert.match(html, /const prefs = \{ theme: "dark", fontSize: 16 \};/);
+    assert.match(html, /selectPracticeStep\(state\.stepIdx \|\| 0, true\)/);
+    assert.match(html, /practice_step_pass/);
+    assert.match(html, /practice_complete/);
+    assert.match(html, /exam_complete/);
+    assert.match(html, /section_view/);
+    assert.match(html, /\.\.\/\.\.\/assets\/pageview\.js/);
+    assert.match(html, /og-lesson-9\.png/);
+    assert.match(html, /Lesson 9/);
+    assert.match(html, /Lesson 9 Learning Summary/);
+    assert.match(html, /aria-live="polite"/);
+    assert.match(html, /role="progressbar"/);
+    assert.match(html, /new Function\('localStorage', 'console', 'window', 'globalThis'/);
+    assert.match(html, /var mockStorage = \{/);
+    assert.equal(html.includes("/dashboard"), false);
+    assert.equal(html.includes("Interactive JS Tutor"), false);
+    assert.doesNotMatch(html, /mailto:|bit\.ly|tinyurl|is\.gd|t\.co\//i);
+    assert.doesNotMatch(html, /cloud sync|sign in|create an account|Progress auto-saved/i);
+
+    const store = html.slice(html.indexOf("/* notebook-store */"), html.indexOf("/* end-notebook-store */"));
+    const quiz = [{ id: 1, tag: "JSON Conversion", q: "What data type does JSON.stringify return?", opts: ["string", "Object", "Array", "undefined"], ans: 0, exp: "JSON.stringify() always returns a plain string." }];
+    const starter = ['const prefs = { theme: "dark", fontSize: 16 };\n'];
+    const preview = runNotebookStore(store, { hostname: "localhost", drafts: starter, storageKey: "ijsl_lesson9_notebook_v1" });
+    preview.state.mistakes = [{ uid: "L9_1", mastered: false }];
+    preview.retryPick.L9_1 = 0;
+    preview.state.drafts = ["changed draft"];
+    preview.state.answers = { 1: 0 };
+    preview.state.passed = [true, false, false, false];
+    preview.saveNotebook();
+    preview.loadSavedNotebook();
+    assert.deepEqual(preview.storage.writes, []);
+    assert.deepEqual(preview.storage.reads, []);
+    assert.deepEqual(preview.state.drafts, ["changed draft"]);
+    assert.deepEqual(preview.state.answers, { 1: 0 });
+
+    for (const hostname of ["127.0.0.1", "", "checoliu.github.io.evil.com", "www.checoliu.github.io", "other.github.io", "interactive-js-lessons.vercel.app"]) {
+      const blocked = runNotebookStore(store, { hostname, drafts: starter, storageKey: "ijsl_lesson9_notebook_v1" });
+      assert.equal(blocked.notebookPersistsHere(hostname), false);
+      blocked.saveNotebook();
+      blocked.loadSavedNotebook();
+      assert.deepEqual(blocked.storage.writes, []);
+    }
+
+    const published = runNotebookStore(store, { hostname: "checoliu.github.io", quiz, drafts: starter, storageKey: "ijsl_lesson9_notebook_v1" });
+    assert.equal(published.notebookPersistsHere("checoliu.github.io"), true);
+    published.loadSavedNotebook();
+    assert.deepEqual(published.state.mistakes, []);
+    assert.deepEqual(published.storage.writes, []);
+    published.state.mistakes = [{
+      uid: "L9_1",
+      lessonTag: "Lesson 9 · Q1",
+      tag: quiz[0].tag,
+      q: quiz[0].q,
+      opts: quiz[0].opts,
+      ans: quiz[0].ans,
+      exp: quiz[0].exp,
+      mastered: false,
+    }];
+    published.retryPick.L9_1 = 0;
+    published.state.drafts = ["changed draft"];
+    published.state.answers = { 1: 0 };
+    published.state.passed = [true, false, false, false];
+    published.state.tab = "quiz";
+    published.state.stepIdx = 2;
+    published.saveNotebook();
+    assert.deepEqual(Object.keys(published.storage.data), ["ijsl_lesson9_notebook_v1"]);
+    const saved = JSON.parse(published.storage.data.ijsl_lesson9_notebook_v1);
+    assert.deepEqual(saved, { items: [{ uid: "L9_1", done: false, retry: 0 }] });
+    assert.equal(JSON.stringify(saved).includes("changed draft"), false);
+    assert.equal(JSON.stringify(saved).includes("theme"), false);
+    assert.equal(JSON.stringify(saved).includes("Lesson 8"), false);
+
+    published.state.mistakes = [];
+    published.retryPick = {};
+    published.state.drafts = starter.slice();
+    published.state.answers = {};
+    published.state.passed = [false, false, false, false];
+    published.state.tab = "learn";
+    published.state.stepIdx = 0;
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes.length, 1);
+    assert.equal(published.state.mistakes[0].q, "What data type does JSON.stringify return?");
+    assert.equal(published.state.mistakes[0].mastered, false);
+    assert.equal(published.retryPick.L9_1, 0);
+    assert.deepEqual(published.state.answers, {});
+    assert.deepEqual(published.state.drafts, starter);
+    assert.deepEqual(published.state.passed, [false, false, false, false]);
+    assert.equal(published.state.stepIdx, 0);
+
+    published.state.mistakes[0].mastered = true;
+    published.saveNotebook();
+    published.state.mistakes = [];
+    delete published.retryPick.L9_1;
+    published.loadSavedNotebook();
+    assert.equal(published.state.mistakes[0].mastered, true);
+    assert.equal(published.retryPick.L9_1, 0);
+
+    const poisoned = runNotebookStore(store, {
+      hostname: "checoliu.github.io",
+      quiz,
+      drafts: starter,
+      storageKey: "ijsl_lesson9_notebook_v1",
+      raw: JSON.stringify({
+        items: [
+          { uid: "L8_1", done: false, q: "lesson 8 miss" },
+          { uid: "L2_3", done: false, q: "personal miss" },
+          { uid: "L9_1", done: false, q: "tampered question", retry: 0 },
+          { uid: "L9_99", done: false },
+        ],
+        drafts: ["stolen draft"],
+        answers: { 1: 0 },
+        passed: [true, true, true, true],
+      }),
+    });
+    poisoned.loadSavedNotebook();
+    assert.equal(poisoned.state.mistakes.length, 1);
+    assert.equal(poisoned.state.mistakes[0].uid, "L9_1");
+    assert.equal(poisoned.state.mistakes[0].q, "What data type does JSON.stringify return?");
+    assert.equal(JSON.stringify(poisoned.state.mistakes).includes("lesson 8 miss"), false);
+    assert.equal(JSON.stringify(poisoned.state.mistakes).includes("personal miss"), false);
+    assert.deepEqual(poisoned.state.answers, {});
+    assert.deepEqual(poisoned.state.drafts, starter);
+
+    for (const raw of [null, "", "not-json", "[]", "{}", "{\"mistakes\":[]}", "{\"items\":{}}"]) {
+      const invalid = runNotebookStore(store, {
+        hostname: "checoliu.github.io",
+        quiz,
+        drafts: starter,
+        storageKey: "ijsl_lesson9_notebook_v1",
+        raw,
+      });
+      invalid.loadSavedNotebook();
+      assert.deepEqual(invalid.state.mistakes, [], raw === null ? "missing" : String(raw));
+    }
+
+    const home = await readFile(join(root, "index.html"), "utf8");
+    assert.match(home, /lessons\/09-json-data-conversion-local-storage-and-try-catch\//);
+    assert.match(home, /assets\/og-lesson-9\.png/);
+    const readme = await readFile(join(root, "README.md"), "utf8");
+    assert.match(readme, /https:\/\/checoliu\.github\.io\/interactive-js-lessons\/lessons\/09-json-data-conversion-local-storage-and-try-catch\//);
+    assert.match(readme, /Lesson 9 does not import earlier misses/);
+    const lessonPng = await readFile(join(root, "assets/og-lesson-9.png"));
     assert.equal(lessonPng.readUInt32BE(16), 1200);
     assert.equal(lessonPng.readUInt32BE(20), 630);
   });
@@ -1431,6 +1598,18 @@ describe("dev server", () => {
       assert.equal(lessonEightHtml.includes("safeStorage"), false);
       assert.equal(lessonEightHtml.includes("js_course_lesson8_en_v1"), false);
       assert.equal(lessonEightHtml.includes("/dashboard"), false);
+
+      const lessonNine = await fetch(`${server.url}/lessons/09-json-data-conversion-local-storage-and-try-catch/`);
+      assert.equal(lessonNine.status, 200);
+      const lessonNineHtml = await lessonNine.text();
+      assert.match(lessonNineHtml, /\.\.\/\.\.\/assets\/pageview\.js/);
+      assert.match(lessonNineHtml, /hostname === 'checoliu\.github\.io'/);
+      assert.match(lessonNineHtml, /ijsl_lesson9_notebook_v1/);
+      assert.match(lessonNineHtml, /new Function\('localStorage', 'console', 'window', 'globalThis'/);
+      assert.equal(lessonNineHtml.includes("sessionStorage"), false);
+      assert.equal(lessonNineHtml.includes("safeStorage"), false);
+      assert.equal(lessonNineHtml.includes("js_course_lesson9_en_v1"), false);
+      assert.equal(lessonNineHtml.includes("/dashboard"), false);
 
       const hidden = await fetch(`${server.url}/lib/handlers.js`);
       assert.equal(hidden.status, 404);
