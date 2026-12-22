@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive JS Lessons · Lesson 9: JSON Data Conversion, Local Storage &amp; try/catch Error Handling</title>
+  <meta name="description" content="Lesson 9: JSON Data Conversion, Local Storage &amp; try/catch Error Handling — lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser. No install." />
+  <link rel="canonical" href="https://checoliu.github.io/interactive-js-lessons/lessons/09-json-data-conversion-local-storage-and-try-catch/" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Interactive JS Lessons" />
+  <meta property="og:title" content="Interactive JS Lessons · Lesson 9: JSON Data Conversion, Local Storage &amp; try/catch Error Handling" />
+  <meta property="og:description" content="A single-file beginner JavaScript lesson on JSON data conversion, local storage, and try/catch error handling: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta property="og:url" content="https://checoliu.github.io/interactive-js-lessons/lessons/09-json-data-conversion-local-storage-and-try-catch/" />
+  <meta property="og:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-9.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interactive JS Lessons · Lesson 9 — JSON Data Conversion, Local Storage &amp; try/catch Error Handling" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Interactive JS Lessons · Lesson 9: JSON Data Conversion, Local Storage &amp; try/catch Error Handling" />
+  <meta name="twitter:description" content="A single-file beginner JavaScript lesson on JSON data conversion, local storage, and try/catch error handling: lecture, 4 practice steps, a 20-question exam, and a Mistake Notebook saved in this browser on the published site. Open in your browser — no install." />
+  <meta name="twitter:image" content="https://checoliu.github.io/interactive-js-lessons/assets/og-lesson-9.png" />
+  <meta name="twitter:image:alt" content="Interactive JS Lessons · Lesson 9 — JSON Data Conversion, Local Storage &amp; try/catch Error Handling" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #F4F6FA;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    code, pre, textarea, .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
+    }
+    .premium-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.04), 0 1px 3px -1px rgba(15, 23, 42, 0.02);
+    }
+    .pill-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px -1px rgba(37, 99, 235, 0.35);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-blue:hover {
+      background-color: #1D4ED8;
+    }
+    .pill-gray {
+      background-color: #E2E8F0;
+      color: #475569;
+      box-shadow: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media print {
+      body { background: #fff !important; color: #0F172A !important; padding: 0 !important; }
+      #top-nav-header,
+      #fab-notebook-btn,
+      #fab-assist-btn,
+      #assist-modal,
+      #view-learn,
+      #view-practice,
+      #quiz-list-container,
+      #btn-generate-result,
+      #btn-copy-summary,
+      #btn-print-summary,
+      .no-print { display: none !important; }
+      #view-quiz { display: block !important; }
+      #learning-summary-card {
+        background: #fff !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      #learning-summary-card * { color: inherit; }
+      #result-panel .report-muted { color: #334155 !important; }
+      #result-panel pre { background: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] text-slate-800 pb-20 overflow-x-hidden antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <header id="top-nav-header" class="sticky top-2.5 z-30 mx-auto max-w-2xl px-3.5 w-full">
+    <nav class="h-12 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-slate-700/70 shadow-lg p-1 grid grid-cols-3 gap-1" role="tablist" aria-label="Lesson sections">
+      <button id="tab-btn-learn" type="button" role="tab" aria-selected="true" aria-controls="view-learn" onclick="switchTab('learn')" class="rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center px-1">
+        1. Lecture
+      </button>
+      <button id="tab-btn-practice" type="button" role="tab" aria-selected="false" aria-controls="view-practice" onclick="switchTab('practice')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1">
+        2. Practice (<span id="top-practice-count">0</span>/4)
+      </button>
+      <button id="tab-btn-quiz" type="button" role="tab" aria-selected="false" aria-controls="view-quiz" onclick="switchTab('quiz')" class="rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1">
+        3. Exam (<span id="top-quiz-count">0</span>/20)
+      </button>
+    </nav>
+  </header>
+
+  <main id="main-classroom-view" class="mx-auto max-w-2xl px-3.5 pt-3.5 space-y-4 w-full">
+
+    <section id="view-learn" class="space-y-4" role="tabpanel">
+      <div class="premium-card p-3.5 bg-gradient-to-br from-white via-white to-blue-50/60">
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+          👋 <strong class="text-slate-900">Welcome, Learner!</strong> In Lesson 9 you will learn how <code class="px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 font-mono-code text-xs font-semibold">JSON.stringify()</code>, <code class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 font-mono-code text-xs font-semibold">JSON.parse()</code>, <code class="px-1.5 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100 font-mono-code text-xs font-semibold">localStorage</code>, and <code class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-100 font-mono-code text-xs font-semibold">try/catch</code> work together to persist application state—such as theme preferences (<code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono-code text-xs font-semibold">prefs</code>), todo lists (<code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono-code text-xs font-semibold">todos</code>), shopping carts (<code class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-mono-code text-xs font-semibold">cartCount</code>), and reading lists—safely across page refreshes.
+        </p>
+      </div>
+
+      <div id="lecture-foundations" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1 gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">I. Four Core Foundations of JSON &amp; Persistence</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to expand</span>
+        </div>
+        <div id="accordion-list" class="space-y-2.5"></div>
+      </div>
+
+      <div id="lecture-microscope" class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">II. Line-by-Line + Token-by-Token Code Microscope</h2>
+          <button id="btn-bug-toggle" type="button" onclick="toggleBugMode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            🔍 Compare Common Bugs
+          </button>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <div class="rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200 rounded-t-xl gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="code-title-label" class="ml-1.5 text-xs font-mono-code font-bold text-slate-800 truncate">storageDemo.js</span>
+              </div>
+              <span class="text-[11px] text-blue-600 font-medium shrink-0">👆 Click any line to explain</span>
+            </div>
+            <div id="microscope-lines" class="p-2.5 space-y-1 font-mono-code text-xs sm:text-sm bg-white rounded-b-xl"></div>
+          </div>
+
+          <div id="line-explain-box" class="rounded-xl bg-blue-50/75 border border-blue-200/80 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-800">🧩 Token-by-Token Breakdown (Click a token to inspect)</span>
+              <span class="text-[11px] text-slate-400 shrink-0">7 Tokens</span>
+            </div>
+            <div id="syntax-chips-box" class="flex flex-wrap gap-1.5"></div>
+            <div id="syntax-detail-box" class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-xs text-slate-600 leading-relaxed break-words">
+              Click any syntax token above (such as <code class="font-mono-code text-blue-700 font-bold">JSON.stringify()</code>, <code class="font-mono-code text-emerald-700 font-bold">JSON.parse()</code>, or <code class="font-mono-code text-amber-700 font-bold">try / catch</code>) to see its role and common pitfalls.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lecture-reference" class="space-y-2.5">
+        <div class="flex items-center justify-between px-1 gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">III. Core Syntax Quick Reference</h2>
+          <span class="text-[11px] text-slate-400 shrink-0">Mobile-friendly layout</span>
+        </div>
+
+        <div class="premium-card p-3.5 space-y-3">
+          <div class="sm:hidden space-y-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+              <div class="text-xs font-bold text-blue-700">Serialize</div>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><span class="font-semibold text-slate-800">Code:</span> <code class="font-mono-code">JSON.stringify(prefs)</code></p>
+              <p class="text-xs text-slate-600 leading-relaxed break-words">Converts an object/array into a JSON string; drops functions &amp; <code class="font-mono-code">undefined</code></p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+              <div class="text-xs font-bold text-emerald-700">Deserialize</div>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><span class="font-semibold text-slate-800">Code:</span> <code class="font-mono-code">JSON.parse(raw)</code></p>
+              <p class="text-xs text-slate-600 leading-relaxed break-words">Restores a valid JSON string back into a live JS object or array</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+              <div class="text-xs font-bold text-purple-700">Save / Load</div>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><code class="font-mono-code">localStorage.setItem("k", JSON.stringify(obj))</code></p>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><code class="font-mono-code">JSON.parse(localStorage.getItem("k") || "{}")</code></p>
+              <p class="text-xs text-slate-600 leading-relaxed break-words">Always stringify before saving; default to <code class="font-mono-code">"{}"</code> or <code class="font-mono-code">"[]"</code> before parsing</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
+              <div class="text-xs font-bold text-amber-800">Safe Fallback</div>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><code class="font-mono-code">try { JSON.parse(bad); } catch (e) { ... }</code></p>
+              <p class="text-xs text-slate-600 leading-relaxed break-words">Intercepts <code class="font-mono-code">SyntaxError</code> on corrupted data so the page stays alive</p>
+            </div>
+            <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3 space-y-1.5">
+              <div class="text-xs font-bold text-rose-700">Common bug: invalid JSON</div>
+              <p class="text-xs text-slate-700 leading-relaxed break-words"><code class="font-mono-code text-rose-700">JSON.parse("{a:1,}")</code></p>
+              <p class="text-xs text-rose-800 leading-relaxed break-words">Throws <code class="font-mono-code">SyntaxError</code>! JSON requires double-quoted keys, no trailing commas, and no comments</p>
+            </div>
+          </div>
+          <div class="hidden sm:block rounded-xl border border-slate-200 overflow-hidden">
+            <table class="table-fixed w-full border-collapse text-xs">
+              <thead class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                <tr>
+                  <th class="w-[22%] px-2 py-2 font-bold text-left">Syntax Category</th>
+                  <th class="w-[38%] px-2 py-2 font-bold text-left">Code Example</th>
+                  <th class="w-[40%] px-2 py-2 font-bold text-left">How JS Handles It</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 bg-white">
+                <tr>
+                  <td class="px-2 py-2.5 font-semibold text-blue-700 align-top">Serialize</td>
+                  <td class="px-2 py-2.5 font-mono-code text-slate-800 align-top break-words">JSON.stringify(prefs)</td>
+                  <td class="px-2 py-2.5 text-slate-600 align-top">Converts an object/array into a JSON string; drops functions &amp; <code class="font-mono-code">undefined</code></td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-2.5 font-semibold text-emerald-700 align-top">Deserialize</td>
+                  <td class="px-2 py-2.5 font-mono-code text-slate-800 align-top break-words">JSON.parse(raw)</td>
+                  <td class="px-2 py-2.5 text-slate-600 align-top">Restores a valid JSON string back into a live JS object or array</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-2.5 font-semibold text-purple-700 align-top">Save / Load</td>
+                  <td class="px-2 py-2.5 font-mono-code text-slate-800 align-top break-words">localStorage.setItem("k", JSON.stringify(obj))<br>JSON.parse(localStorage.getItem("k") || "{}")</td>
+                  <td class="px-2 py-2.5 text-slate-600 align-top">Always stringify before saving; default to <code class="font-mono-code">"{}"</code> or <code class="font-mono-code">"[]"</code> before parsing</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-2.5 font-semibold text-amber-800 align-top">Safe Fallback</td>
+                  <td class="px-2 py-2.5 font-mono-code text-slate-800 align-top break-words">try { JSON.parse(bad); } catch (e) { ... }</td>
+                  <td class="px-2 py-2.5 text-slate-600 align-top">Intercepts <code class="font-mono-code">SyntaxError</code> on corrupted data so the page stays alive</td>
+                </tr>
+                <tr>
+                  <td class="px-2 py-2.5 font-semibold text-rose-700 align-top">Common bug: invalid JSON</td>
+                  <td class="px-2 py-2.5 font-mono-code text-rose-700 align-top break-words">JSON.parse("{a:1,}")</td>
+                  <td class="px-2 py-2.5 text-rose-800 align-top">Throws <code class="font-mono-code">SyntaxError</code>! JSON requires double-quoted keys, no trailing commas, and no comments</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 px-3 py-2 text-xs text-amber-900 leading-relaxed break-words">
+            <strong>Golden Rule:</strong> Always call <code class="font-mono-code font-bold">JSON.stringify()</code> before saving objects, and wrap <code class="font-mono-code font-bold">JSON.parse()</code> in <code class="font-mono-code font-bold">try/catch</code> with a safe default.
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <button type="button" onclick="switchTab('practice')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20">
+          Got it! Enter "2. Practice" Sandbox →
+        </button>
+      </div>
+    </section>
+
+    <section id="view-practice" class="hidden space-y-3.5" role="tabpanel">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold text-slate-900">Progressive Practice Tasks (Complete all 4 steps):</span>
+          <span class="text-[11px] text-slate-400 shrink-0">Tap to switch steps</span>
+        </div>
+        <div id="practice-step-tabs" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <div class="premium-card p-3.5 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <span id="practice-step-badge" class="inline-block px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-xs font-semibold">
+            Step 1 of 4 · Serialize to JSON
+          </span>
+          <button id="btn-fill-answer" type="button" onclick="fillRefCode(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            💡 Fill Reference Answer
+          </button>
+        </div>
+
+        <h2 id="practice-step-title" class="text-base font-bold text-slate-900 leading-snug break-words"></h2>
+        <div id="practice-step-guide" class="rounded-xl bg-slate-50 border border-slate-200/70 p-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed break-words"></div>
+      </div>
+
+      <div class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-lg">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 rounded-t-2xl gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span id="editor-filename" class="ml-1.5 text-xs font-mono-code text-slate-300 truncate">step1_stringify.js</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="resetStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Reset Step
+            </button>
+            <button type="button" onclick="clearStepCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 border border-slate-700">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="px-3 py-2 bg-slate-900/70 border-b border-slate-800/80 flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-slate-400">Quick Tokens:</span>
+          <button type="button" onclick="insertToken('JSON.stringify()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono-code text-xs border border-slate-700">JSON.stringify()</button>
+          <button type="button" onclick="insertToken('JSON.parse()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-300 font-mono-code text-xs border border-slate-700">JSON.parse()</button>
+          <button type="button" onclick="insertToken('localStorage.setItem()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-purple-300 font-mono-code text-xs border border-slate-700">localStorage.setItem()</button>
+          <button type="button" onclick="insertToken('localStorage.getItem()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-violet-300 font-mono-code text-xs border border-slate-700">localStorage.getItem()</button>
+          <button type="button" onclick="insertToken('try {}')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-mono-code text-xs border border-slate-700">try {}</button>
+          <button type="button" onclick="insertToken('catch (e) {}')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-orange-300 font-mono-code text-xs border border-slate-700">catch (e) {}</button>
+          <button type="button" onclick="insertToken('console.log()')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-xs border border-slate-700">console.log()</button>
+          <button type="button" onclick="insertToken('&quot;&quot;')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-xs border border-slate-700">""</button>
+          <button type="button" onclick="insertToken(';')" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono-code text-xs border border-slate-700">;</button>
+        </div>
+
+        <div class="p-3.5 flex items-start gap-2.5">
+          <div id="editor-gutter" class="font-mono-code text-sm text-slate-600 select-none text-right leading-relaxed pt-[1px] w-5 shrink-0">1</div>
+          <textarea
+            id="practice-code-area"
+            rows="8"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            oninput="onEditorInput()"
+            placeholder="// Write your JavaScript code here..."
+            class="flex-1 min-w-0 bg-transparent text-slate-100 font-mono-code text-sm leading-relaxed focus:outline-none resize-none placeholder:text-slate-500"
+          ></textarea>
+        </div>
+
+        <div class="px-3.5 pb-3.5">
+          <button type="button" onclick="runAndGrade()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-md shadow-emerald-500/20">
+            ▶ Run Code &amp; Auto-Grade
+          </button>
+        </div>
+
+        <div class="bg-slate-950 border-t border-slate-800 p-3.5 space-y-1 rounded-b-2xl">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span class="font-mono-code">TERMINAL OUTPUT</span>
+            <span id="terminal-badge">Ready</span>
+          </div>
+          <pre id="terminal-output" class="font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed">Click Run to execute your code...</pre>
+        </div>
+      </div>
+
+      <div id="practice-feedback" class="hidden premium-card p-3.5 space-y-2.5"></div>
+    </section>
+
+    <section id="view-quiz" class="hidden space-y-3.5" role="tabpanel">
+      <div class="premium-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lesson 9 Practice Exam</h2>
+            <p class="text-xs text-slate-500 mt-0.5">14 Multiple Choice + 6 True/False · <span id="quiz-completed-num">0</span> of 20 answered</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-bold text-blue-600 tabular-nums"><span id="quiz-score-num">0</span><span class="text-xs font-normal text-slate-500"> / 20</span></div>
+            <div class="text-xs text-slate-600">Exam score <span id="quiz-acc-num" class="font-semibold text-slate-800 tabular-nums">0%</span></div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs text-slate-600">5 Core Dimensions · 4 Questions Each</span>
+          <button id="btn-only-mistakes" type="button" onclick="toggleWrongFilter(this)" class="pill-blue rounded-full px-3 py-1 text-xs font-semibold shrink-0">
+            📕 Mistakes Only (<span id="mistake-filter-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-list-container" class="space-y-3"></div>
+
+      <div id="learning-summary-card" class="premium-card p-4 bg-[#0F172A] text-white border-slate-800 space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold">Lesson 9 Learning Summary</h3>
+            <p class="text-xs text-slate-200 mt-1 leading-relaxed break-words">See your practice progress, exam score out of 20, missed topics, and Step 4 code in one report card.</p>
+          </div>
+          <span id="result-status-chip" class="hidden px-2.5 py-1 rounded-full text-xs font-bold shrink-0"></span>
+        </div>
+        <button id="btn-generate-result" type="button" onclick="generateResult(true)" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md">
+          Generate Learning Summary
+        </button>
+        <div id="result-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+        <div id="result-panel" class="hidden space-y-3 pt-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <section id="view-mistakes" class="hidden mx-auto max-w-2xl px-3.5 pt-3.5 pb-16 space-y-3.5 w-full">
+    <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl shadow-xs border border-slate-200 sticky top-2.5 z-30">
+      <button type="button" onclick="closeNotebookView()" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0">
+        ← Back
+      </button>
+      <h2 class="text-sm font-bold text-slate-900 whitespace-nowrap shrink-0">📕 Mistake Notebook</h2>
+      <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold whitespace-nowrap shrink-0">
+        Pending <span id="nb-pending-count">0</span>
+      </span>
+    </div>
+
+    <div id="notebook-items-container" class="space-y-3"></div>
+  </section>
+
+  <button
+    id="fab-notebook-btn"
+    type="button"
+    onclick="openNotebookView()"
+    aria-label="Open Mistake Notebook"
+    class="fixed bottom-4 left-4 z-40 w-12 h-12 rounded-full bg-white border-2 border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:bg-slate-50"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    </svg>
+    <span id="fab-notebook-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold border-2 border-white flex items-center justify-center">0</span>
+  </button>
+
+  <button
+    id="fab-assist-btn"
+    type="button"
+    onclick="openAssistModal()"
+    aria-label="Open Study Assistant"
+    class="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full bg-blue-600 border-2 border-white text-white shadow-lg flex items-center justify-center hover:bg-blue-500"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+  </button>
+
+  <div id="assist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 p-4 flex items-center justify-center" onclick="if(event.target===this) closeAssistModal()">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col max-h-[82vh] overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="assist-title">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0">AI</div>
+          <h3 id="assist-title" class="text-sm font-bold text-slate-900 leading-snug break-words">Study Assistant · Screenshot &amp; Code Diagnostics</h3>
+        </div>
+        <button type="button" onclick="closeAssistModal()" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">
+          Close
+        </button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" onclick="quickAssist(this, 'inspect')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          🔍 Inspect my current sandbox code
+        </button>
+        <button type="button" onclick="quickAssist(this, 'filter_vs_find')" class="pill-blue rounded-full px-3 py-1 text-xs font-medium">
+          ❓ Why do stringify/parse or localStorage fail?
+        </button>
+        <label class="pill-blue rounded-full px-3 py-1 text-xs font-medium cursor-pointer inline-flex items-center gap-1">
+          <span>🖼️ Upload error screenshot</span>
+          <input type="file" accept="image/*" class="hidden" onchange="handleAssistImage(this)" />
+        </label>
+      </div>
+
+      <div id="assist-chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] break-words">
+            Hello! If you hit a <code class="font-mono-code text-rose-600 font-semibold">SyntaxError</code> in <code class="font-mono-code">JSON.parse()</code>, accidentally save <code class="font-mono-code text-rose-600 font-semibold">"[object Object]"</code> to localStorage, or need help with try/catch error handling, tap a <strong>blue diagnostic button</strong> above or upload an error screenshot.
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+        <input
+          id="assist-input"
+          type="text"
+          placeholder="Ask about JSON.stringify(), JSON.parse(), localStorage, or try/catch..."
+          onkeydown="if(event.key==='Enter') sendAssistMsg()"
+          class="flex-1 min-w-0 bg-slate-100 rounded-full px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+        <button type="button" onclick="sendAssistMsg()" class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shrink-0">
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Practice and exam stay in memory on every host. The Mistake Notebook is
+    // saved only in this browser when the page is served from checoliu.github.io.
+    /* notebook-store */
+    var NOTEBOOK_STORAGE_KEY = 'ijsl_lesson9_notebook_v1';
+
+    function notebookPersistsHere(hostname) {
+      return hostname === 'checoliu.github.io';
+    }
+
+    function persistNotebookEnabled() {
+      try {
+        return notebookPersistsHere(location.hostname);
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function notebookRecord(mistakes, retries) {
+      return {
+        items: mistakes.map(function (m) {
+          var item = { uid: m.uid, done: m.mastered === true };
+          if (Number.isInteger(retries[m.uid])) item.retry = retries[m.uid];
+          return item;
+        })
+      };
+    }
+
+    function readNotebookRecord(raw, questions) {
+      if (typeof raw !== 'string' || !raw) return null;
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.items)) return null;
+      var mistakes = [];
+      var retries = {};
+      var seen = {};
+      data.items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var match = typeof item.uid === 'string' && /^L9_([1-9]|1\d|20)$/.exec(item.uid);
+        if (!match || seen[item.uid]) return;
+        var id = Number(match[1]);
+        var q = questions.find(function (question) { return question.id === id; });
+        if (!q) return;
+        var uid = 'L9_' + q.id;
+        seen[uid] = true;
+        mistakes.push({
+          uid: uid,
+          lessonTag: 'Lesson 9 · Q' + q.id,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts.slice(),
+          ans: q.ans,
+          exp: q.exp,
+          mastered: item.done === true
+        });
+        if (Number.isInteger(item.retry) && item.retry >= 0 && item.retry < q.opts.length) retries[uid] = item.retry;
+      });
+      return { mistakes: mistakes, retries: retries };
+    }
+
+    function loadSavedNotebook() {
+      if (!persistNotebookEnabled()) return;
+      var raw = null;
+      try {
+        raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+      } catch (err) {
+        return;
+      }
+      if (raw == null || raw === '') return;
+      var parsed = readNotebookRecord(raw, examQuestions);
+      if (!parsed) return;
+      state.mistakes = parsed.mistakes;
+      Object.keys(parsed.retries).forEach(function (uid) { retryPick[uid] = parsed.retries[uid]; });
+    }
+
+    function saveNotebook() {
+      if (!persistNotebookEnabled()) return;
+      try {
+        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notebookRecord(state.mistakes, retryPick)));
+      } catch (err) {}
+    }
+    /* end-notebook-store */
+
+    function reportLesson(detail) {
+      try {
+        if (window.ijslTrack) window.ijslTrack(detail);
+      } catch (err) {}
+    }
+
+    function setPillClicked(btn, label) {
+      if (!btn) return;
+      btn.classList.remove('pill-blue');
+      btn.classList.add('pill-gray');
+      if (label) btn.textContent = label;
+    }
+
+    function escHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ==================== 2. Lesson 9 Core Concept Data ====================
+    var foundationItems = [
+      {
+        id: 'f1',
+        title: '① What is JSON? Why Can\'t We Store JS Objects Directly?',
+        html: '<p>Browser local storage accepts <strong class="text-slate-900">plain strings only</strong>. Saving an object directly coerces it into <code class="font-mono-code text-rose-600 font-bold">"[object Object]"</code>, permanently losing all your fields.</p><p>Standard JSON rules: every key and string value must use <strong class="text-slate-900">double quotes ""</strong>. Single quotes, trailing commas, and comments are strictly forbidden.</p>'
+      },
+      {
+        id: 'f2',
+        title: '② Two-Way Conversion: JSON.stringify() &amp; JSON.parse()',
+        html: '<p><strong class="text-slate-900">stringify(obj):</strong> Serialization (pack) converts an object or array into a JSON string, automatically dropping functions and <code class="font-mono-code">undefined</code>.</p><p><strong class="text-slate-900">parse(str):</strong> Deserialization (unpack) restores a valid JSON string back into a live JS object or array.</p>'
+      },
+      {
+        id: 'f3',
+        title: '③ localStorage Features, Methods &amp; Boundaries',
+        html: '<p>Core methods: <code class="font-mono-code font-semibold">setItem(key, val)</code>, <code class="font-mono-code font-semibold">getItem(key)</code>, <code class="font-mono-code font-semibold">removeItem(key)</code>, and <code class="font-mono-code font-semibold">clear()</code>.</p><p>Persists across refreshes within the same origin (~5 MB limit), returns <code class="font-mono-code">null</code> if a key is missing, stores strings only, and should <strong class="text-slate-900">never</strong> hold plaintext passwords or private API keys.</p>'
+      },
+      {
+        id: 'f4',
+        title: '④ Why Parsing External / Cached Data Requires try/catch',
+        html: '<p>If cached data is corrupted or malformed, calling <code class="font-mono-code">JSON.parse()</code> directly throws a <code class="font-mono-code text-rose-600 font-bold">SyntaxError</code> and can trigger a white screen crash.</p><p>Wrapping <code class="font-mono-code">JSON.parse()</code> inside <code class="font-mono-code">try { ... } catch (e) { ... }</code> intercepts the error and safely falls back to default settings.</p>'
+      }
+    ];
+
+    var normalLines = [
+      { num: 1, html: '<span class="text-blue-700 font-semibold">const</span> raw = localStorage.<span class="text-amber-700 font-semibold">getItem</span>(<span class="text-emerald-700">"prefs"</span>);', exp: '<strong>Line 1:</strong> Reads the stored settings string from localStorage; returns <code class="font-mono-code">null</code> if the key does not exist.', tip: 'The result is always a string or null—never read properties directly on raw.' },
+      { num: 2, html: '<span class="text-blue-700 font-semibold">let</span> prefs = { theme: <span class="text-emerald-700">"light"</span>, fontSize: <span class="text-amber-700 font-semibold">14</span> };', exp: '<strong>Line 2:</strong> Prepares a default preferences object up front as a safe fallback.', tip: 'Defining defaults early keeps your UI stable on first visits.' },
+      { num: 3, html: '<span class="text-blue-700 font-semibold">try</span> {', exp: '<strong>Line 3:</strong> Opens a protected execution block around the risky JSON parsing step.', tip: 'If no error occurs inside try, the catch block is skipped completely.' },
+      { num: 4, html: '&nbsp;&nbsp;<span class="text-blue-700 font-semibold">if</span> (raw) prefs = JSON.<span class="text-amber-700 font-semibold">parse</span>(raw);', exp: '<strong>Line 4:</strong> Unpacks and overrides defaults only when <code class="font-mono-code">raw</code> contains data.', tip: 'Prevents null from overwriting your default object on a fresh session.' },
+      { num: 5, html: '} <span class="text-blue-700 font-semibold">catch</span> (e) {', exp: '<strong>Line 5:</strong> Intercepts any <code class="font-mono-code">SyntaxError</code> if the cached JSON string is corrupted.', tip: 'e.message holds the readable explanation of what went wrong.' },
+      { num: 6, html: '&nbsp;&nbsp;console.log(<span class="text-emerald-700">"Using default settings"</span>, e.message);', exp: '<strong>Line 6:</strong> Logs the error reason and keeps the default <code class="font-mono-code">prefs</code> object intact.', tip: 'In real apps, you can also reset the bad key or show a gentle notice here.' },
+      { num: 7, html: '}', exp: '<strong>Line 7:</strong> Closes the try/catch block; <code class="font-mono-code">prefs</code> is now guaranteed to be a valid object.', tip: 'Code below can safely read prefs.theme and prefs.fontSize.' },
+      { num: 8, html: 'prefs.theme = <span class="text-emerald-700">"dark"</span>;', exp: '<strong>Line 8:</strong> Updates a property on the in-memory preferences object.', tip: 'Changing memory alone does not persist anything until you call setItem.' },
+      { num: 9, html: 'localStorage.<span class="text-amber-700 font-semibold">setItem</span>(<span class="text-emerald-700">"prefs"</span>, JSON.<span class="text-amber-700 font-semibold">stringify</span>(prefs));', exp: '<strong>Line 9:</strong> Serializes the object to a JSON string first, then saves it back to localStorage.', tip: 'Always call JSON.stringify() before storing objects or arrays.' }
+    ];
+
+    var bugLines = [
+      { num: 1, html: 'localStorage.<span class="text-amber-700 font-semibold">setItem</span>(<span class="text-emerald-700">"prefs"</span>, <span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">{ theme: "dark" }</span>); <span class="text-slate-400">// missing stringify -&gt; "[object Object]"</span>', exp: '<strong>❌ Bug 1 (Missing JSON.stringify):</strong> Passing an object directly to <code class="font-mono-code">setItem()</code> converts it to <code class="font-mono-code">"[object Object]"</code>, losing every property.', tip: 'Fix: wrap the object in JSON.stringify({ theme: "dark" }).' },
+      { num: 2, html: 'JSON.<span class="text-amber-700 font-semibold">parse</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">"{ \'theme\': \'dark\', }"</span>); <span class="text-slate-400">// single quotes &amp; trailing comma -&gt; SyntaxError</span>', exp: '<strong>❌ Bug 2 (Invalid JSON syntax):</strong> Standard JSON forbids single quotes and trailing commas, throwing a <code class="font-mono-code">SyntaxError</code>.', tip: 'Fix: use double quotes only and remove the trailing comma.' },
+      { num: 3, html: '<span class="text-blue-700 font-semibold">const</span> items = JSON.<span class="text-amber-700 font-semibold">parse</span>(<span class="text-rose-700 font-bold bg-rose-50 px-1 rounded">localStorage.getItem("missing")</span>); <span class="text-slate-400">// null parsed without fallback</span>', exp: '<strong>❌ Bug 3 (Parsing null without fallback):</strong> Missing keys return <code class="font-mono-code">null</code>, so <code class="font-mono-code">items</code> becomes <code class="font-mono-code">null</code> instead of an array.', tip: 'Fix: use JSON.parse(localStorage.getItem("missing") || "[]") inside try/catch.' }
+    ];
+
+    var syntaxParts = [
+      { sym: 'JSON.stringify()', cls: 'bg-blue-50 text-blue-700 border-blue-200', title: 'JSON.stringify(value)', desc: 'Serializes a JS object or array into a standard JSON string. Automatically omits functions and undefined properties.' },
+      { sym: 'JSON.parse()', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', title: 'JSON.parse(text)', desc: 'Deserializes a valid JSON string back into a live JS object, array, number, boolean, or null.' },
+      { sym: 'localStorage', cls: 'bg-purple-50 text-purple-700 border-purple-200', title: 'localStorage', desc: 'Synchronous browser key-value storage (~5 MB per origin) that persists across reloads and stores strings only.' },
+      { sym: 'setItem / getItem', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', title: 'setItem(k, v) / getItem(k)', desc: 'Writes a string under key k and reads it back. getItem returns null when the key does not exist.' },
+      { sym: 'try / catch', cls: 'bg-amber-50 text-amber-800 border-amber-200', title: 'try { ... } catch (e) { ... }', desc: 'Intercepts runtime errors (such as SyntaxError from bad JSON) so your app falls back to safe defaults instead of crashing.' },
+      { sym: 'null', cls: 'bg-slate-100 text-slate-800 border-slate-300', title: 'null', desc: 'Returned by localStorage.getItem() when a key is absent. Always provide a fallback like raw || "[]" before parsing.' },
+      { sym: 'SyntaxError', cls: 'bg-rose-50 text-rose-700 border-rose-200', title: 'SyntaxError', desc: 'Thrown by JSON.parse() on malformed JSON (single quotes, unquoted keys, trailing commas, or comments).' }
+    ];
+
+    // ==================== 3. Practice Steps ====================
+    var practiceSteps = [
+      {
+        file: 'step1_stringify.js',
+        badge: 'Step 1 of 4 · Serialize to JSON',
+        title: 'Convert prefs using JSON.stringify() into prefsStr and log it',
+        init: 'const prefs = { theme: "dark", fontSize: 16 };\n// 1. Define prefsStr = JSON.stringify(prefs);\n// 2. Call console.log(prefsStr);\n',
+        ref: 'const prefs = { theme: "dark", fontSize: 16 };\nconst prefsStr = JSON.stringify(prefs);\nconsole.log(prefsStr);',
+        guide: [
+          '<p>1️⃣ Call <code class="font-mono-code font-bold text-blue-700">JSON.stringify(prefs)</code> and store the result in <code class="font-mono-code">prefsStr</code>.</p>',
+          '<p>2️⃣ Call <code class="font-mono-code font-bold text-emerald-700">console.log(prefsStr);</code> to output <code class="font-mono-code">{"theme":"dark","fontSize":16}</code>.</p>'
+        ],
+        check: function (code, logs) {
+          var s = logs.join(' ');
+          if (code.indexOf('JSON.stringify') === -1) return { pass: false, msg: 'Use JSON.stringify(prefs) to serialize the object.' };
+          if (s.indexOf('{"theme":"dark","fontSize":16}') !== -1) return { pass: true, msg: 'Correctly serialized and logged the standard JSON string.' };
+          return { pass: false, msg: 'Expected console output {"theme":"dark","fontSize":16} was not found.' };
+        }
+      },
+      {
+        file: 'step2_parse.js',
+        badge: 'Step 2 of 4 · Parse JSON Array',
+        title: 'Restore the JSON string into array todos and log todos[0].title ("Buy milk")',
+        init: 'const raw = \'[{"id":1,"title":"Buy milk"}]\';\n// 1. const todos = JSON.parse(raw);\n// 2. console.log(todos[0].title);\n',
+        ref: 'const raw = \'[{"id":1,"title":"Buy milk"}]\';\nconst todos = JSON.parse(raw);\nconsole.log(todos[0].title);',
+        guide: [
+          '<p>1️⃣ Use <code class="font-mono-code font-bold text-blue-700">JSON.parse(raw)</code> to restore the string into an array named <code class="font-mono-code">todos</code>.</p>',
+          '<p>2️⃣ Call <code class="font-mono-code font-bold text-emerald-700">console.log(todos[0].title);</code> to print <code class="font-mono-code">Buy milk</code>.</p>'
+        ],
+        check: function (code, logs) {
+          var s = logs.join(' ');
+          if (code.indexOf('JSON.parse') === -1) return { pass: false, msg: 'Use JSON.parse(raw) to deserialize the string.' };
+          if (s.indexOf('Buy milk') !== -1 && s.indexOf('"title"') === -1) return { pass: true, msg: 'Successfully parsed the array and logged "Buy milk".' };
+          return { pass: false, msg: 'Make sure to log todos[0].title (expected: Buy milk).' };
+        }
+      },
+      {
+        file: 'step3_storage.js',
+        badge: 'Step 3 of 4 · localStorage Round Trip',
+        title: 'Save { items: 3 } under "cartCount" in localStorage, read back, parse, and log 3',
+        init: 'localStorage.setItem("cartCount", JSON.stringify({ items: 3 }));\n// Read it back, parse with JSON.parse(), and log cart.items (3)\n',
+        ref: 'localStorage.setItem("cartCount", JSON.stringify({ items: 3 }));\nconst cart = JSON.parse(localStorage.getItem("cartCount"));\nconsole.log(cart.items);',
+        guide: [
+          '<p>1️⃣ Save the serialized object under <code class="font-mono-code">"cartCount"</code> with <code class="font-mono-code">localStorage.setItem()</code>.</p>',
+          '<p>2️⃣ Read it back with <code class="font-mono-code">localStorage.getItem("cartCount")</code>, parse it with <code class="font-mono-code">JSON.parse()</code>, and log <code class="font-mono-code">cart.items</code> (3).</p>'
+        ],
+        check: function (code, logs) {
+          var s = logs.join(' ').trim();
+          if (code.indexOf('localStorage.getItem') === -1 || code.indexOf('JSON.parse') === -1) return { pass: false, msg: 'Use localStorage.getItem and JSON.parse to read and parse the stored value.' };
+          if (s.indexOf('3') !== -1 && s.indexOf('"items"') === -1) return { pass: true, msg: 'Completed the mock localStorage write/read round trip!' };
+          return { pass: false, msg: 'Make sure the console logs the numeric value 3.' };
+        }
+      },
+      {
+        file: 'step4_trycatch.js',
+        badge: 'Step 4 of 4 · try/catch Recovery',
+        title: 'Wrap JSON.parse("{bad json") in try/catch and log "Parse failed, using default settings"',
+        init: 'try {\n  JSON.parse("{bad json");\n} catch (e) {\n  // Log: Parse failed, using default settings\n}\n',
+        ref: 'try {\n  JSON.parse("{bad json");\n} catch (e) {\n  console.log("Parse failed, using default settings");\n}',
+        guide: [
+          '<p>1️⃣ Keep <code class="font-mono-code">JSON.parse("{bad json");</code> inside the <code class="font-mono-code">try</code> block.</p>',
+          '<p>2️⃣ Inside <code class="font-mono-code">catch (e)</code>, log the exact fallback message: <code class="font-mono-code">Parse failed, using default settings</code></p>'
+        ],
+        check: function (code, logs) {
+          var s = logs.join(' ');
+          if (code.indexOf('try') === -1 || code.indexOf('catch') === -1) return { pass: false, msg: 'Wrap the parse call inside a try/catch block.' };
+          if (s.indexOf('Parse failed, using default settings') !== -1) return { pass: true, msg: 'All 4 practice steps passed! Head to "3. Exam" next.' };
+          return { pass: false, msg: 'Log this exact fallback message inside catch: Parse failed, using default settings' };
+        }
+      }
+    ];
+
+    // ==================== 4. 20 Exam Questions ====================
+    var examQuestions = [
+      { id: 1, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'JSON Conversion', q: 'What data type does JSON.stringify({ theme: "dark" }) return?', opts: ['string (plain text)', 'Object', 'Array', 'undefined'], ans: 0, exp: 'JSON.stringify() always returns a plain string.' },
+      { id: 2, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'JSON Conversion', q: 'What is the result of JSON.stringify({ name: "Alex", fn: () => {} })?', opts: ['{"name":"Alex"}', 'Throws a SyntaxError', 'Keeps the function text', 'null'], ans: 0, exp: 'JSON serialization automatically drops functions and undefined properties.' },
+      { id: 3, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'JSON Conversion', q: 'In JSON.stringify(obj, null, 2), what does the number 2 control?', opts: ['Pretty-prints with 2 spaces of indentation per level', 'Keeps only the first 2 keys', 'Converts twice', 'Limits max nesting depth to 2'], ans: 0, exp: 'The third argument controls indentation spaces for formatted, human-readable JSON output.' },
+      { id: 4, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'JSON Syntax', q: 'Which text snippet is valid standard JSON?', opts: ['{"id":1,"title":"Buy milk"}', '{id:1,"title":"Buy milk"}', "{'id':1,'title':'Buy milk'}", '{"id":1,"title":"Buy milk",}'], ans: 0, exp: 'Standard JSON requires double quotes for keys/strings and forbids trailing commas.' },
+      { id: 5, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'JSON Syntax', q: 'Which error is thrown when parsing a JSON string that has a trailing comma?', opts: ['SyntaxError', 'ReferenceError', 'TypeError', 'RangeError'], ans: 0, exp: 'Malformed JSON strings throw a SyntaxError.' },
+      { id: 6, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'JSON Syntax', q: 'Which of the following is strictly forbidden in standard JSON?', opts: ['Single-line // and multi-line comments', 'The number 0', 'Boolean true', 'Nested arrays []'], ans: 0, exp: 'JSON is a pure data interchange format and does not support comments.' },
+      { id: 7, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'localStorage', q: 'What gets stored if you run localStorage.setItem("prefs", { theme: "dark" }) directly?', opts: ['"[object Object]"', '{"theme":"dark"}', '"dark"', 'null'], ans: 0, exp: 'localStorage stores strings only; passing an object stores "[object Object]".' },
+      { id: 8, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'localStorage', q: 'What does localStorage.getItem("missingKey") return when the key does not exist?', opts: ['null', '""', 'undefined', 'false'], ans: 0, exp: 'Missing keys in localStorage always return null.' },
+      { id: 9, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'localStorage', q: 'After saving the number 99, what is typeof localStorage.getItem("count")?', opts: ['"string"', '"number"', '"object"', '"boolean"'], ans: 0, exp: 'Every value retrieved from localStorage is returned as a string.' },
+      { id: 10, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'try/catch Handling', q: 'Inside catch (e), what does e.message store?', opts: ['A readable description of the error reason', 'The current page URL', 'Remaining storage quota', 'An array of line numbers'], ans: 0, exp: 'e.message holds the readable explanation text for debugging and fallback notices.' },
+      { id: 11, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'try/catch Handling', q: 'What is the primary purpose of wrapping JSON.parse() in try/catch when reading cached data?', opts: ['Prevents corrupted data from throwing and crashing the page', 'Speeds up parsing', 'Automatically compresses strings', 'Converts objects to arrays'], ans: 0, exp: 'try/catch intercepts SyntaxError so your app safely falls back to defaults.' },
+      { id: 12, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Real-World Patterns', q: 'On a user\'s first visit to a todo app (raw is null), which parsing pattern is safest?', opts: ['JSON.parse(raw || "[]")', 'JSON.parse(raw)', 'raw.push("New task")', 'JSON.stringify(raw)'], ans: 0, exp: 'Using raw || "[]" guarantees you get an empty array when nothing is saved yet.' },
+      { id: 13, weight: 'Foundational Concept', type: 'Multiple Choice', tag: 'Real-World Patterns', q: 'Which type of data is best suited for localStorage?', opts: ['Theme preferences, todo lists, and reading lists', 'Plaintext user passwords', 'Payment API private keys', 'Large video files'], ans: 0, exp: 'localStorage is plaintext and ~5 MB max—use it only for lightweight non-sensitive data.' },
+      { id: 14, weight: 'Core High-Frequency', type: 'Multiple Choice', tag: 'Real-World Patterns', q: 'Which workflow keeps shopping cart items intact across page refreshes?', opts: ['After edits: stringify + setItem; on load: try/catch + getItem + parse', 'Keep only in a variable', 'Pass the object directly to setItem', 'Save data only inside catch'], ans: 0, exp: 'Serializing on write and safely deserializing on load is the standard persistence loop.' },
+      { id: 15, weight: 'Foundational Concept', type: 'True/False', tag: 'JSON Conversion', q: 'typeof JSON.parse("123") evaluates to "number".', opts: ['True', 'False'], ans: 0, exp: 'True! JSON.parse() converts numeric JSON strings back into actual JS numbers.' },
+      { id: 16, weight: 'Core High-Frequency', type: 'True/False', tag: 'JSON Syntax', q: 'Wrapping property keys in single quotes is completely valid in standard JSON.', opts: ['True', 'False'], ans: 1, exp: 'False! Standard JSON strictly requires double quotes "".' },
+      { id: 17, weight: 'Foundational Concept', type: 'True/False', tag: 'localStorage', q: 'Calling localStorage.removeItem("cart") deletes every key stored for the current origin.', opts: ['True', 'False'], ans: 1, exp: 'False! removeItem deletes only the specified key; clear() removes every key.' },
+      { id: 18, weight: 'Foundational Concept', type: 'True/False', tag: 'try/catch Handling', q: 'When the code inside try runs with no errors, the catch block is automatically skipped.', opts: ['True', 'False'], ans: 0, exp: 'True! The catch block runs only when an exception is thrown inside try.' },
+      { id: 19, weight: 'Core High-Frequency', type: 'True/False', tag: 'try/catch Handling', q: 'In restricted sandboxes or private browsing modes, accessing localStorage should also be wrapped in try/catch with a fallback.', opts: ['True', 'False'], ans: 0, exp: 'True! Guarding localStorage with try/catch and an in-memory fallback keeps the app crash-free.' },
+      { id: 20, weight: 'Core High-Frequency', type: 'True/False', tag: 'Real-World Patterns', q: 'localStorage is asynchronous, so writing megabytes of data frequently never blocks the UI.', opts: ['True', 'False'], ans: 1, exp: 'False! localStorage is synchronous and blocking—large frequent writes can freeze the UI.' }
+    ];
+
+    // ==================== 5. State Management (Mistake Notebook Starts Empty at 0) ====================
+    var state = {
+      tab: 'learn',
+      stepIdx: 0,
+      passed: [false, false, false, false],
+      drafts: practiceSteps.map(function (s) { return s.init; }),
+      answers: {},
+      onlyWrong: false,
+      mistakes: []
+    };
+    var bugMode = false;
+    var activeLineIdx = 0;
+    var retryPick = {};
+    var resultGenerated = false;
+    var lastSummaryText = '';
+
+    function saveState() {
+      saveNotebook();
+    }
+
+    function prefersReducedMotion() {
+      try {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // ==================== 6. View Rendering & Interactions ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      saveState();
+
+      var section = tab === 'learn' ? 'lecture' : tab === 'practice' ? 'practice' : tab === 'quiz' ? 'exam' : '';
+      if (section) reportLesson({ event: 'section_view', section: section });
+      if (tab === 'quiz') reportLesson({ event: 'exam_start' });
+      if (tab === 'practice') reportLesson({ event: 'practice_step_open', step: state.stepIdx + 1 });
+
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+
+      ['learn', 'practice', 'quiz'].forEach(function (name) {
+        var v = document.getElementById('view-' + name);
+        var b = document.getElementById('tab-btn-' + name);
+        var selected = name === tab;
+        b.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected) {
+          v.classList.remove('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-600 text-white shadow-xs flex items-center justify-center px-1';
+        } else {
+          v.classList.add('hidden');
+          b.className = 'rounded-full text-xs sm:text-sm font-medium whitespace-nowrap text-slate-300 hover:text-white flex items-center justify-center px-1';
+        }
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function renderAccordions() {
+      document.getElementById('accordion-list').innerHTML = foundationItems.map(function (item) {
+        return '<div class="premium-card">' +
+          '<button type="button" onclick="toggleAcc(\'' + item.id + '\')" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-slate-50 rounded-2xl">' +
+            '<span class="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">' + item.title + '</span>' +
+            '<span id="acc-arrow-' + item.id + '" class="text-blue-600 text-xs shrink-0 inline-block select-none transition-transform duration-150">▼</span>' +
+          '</button>' +
+          '<div id="acc-body-' + item.id + '" class="hidden px-4 pb-3.5 pt-2.5 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed break-words">' +
+            item.html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function toggleAcc(id) {
+      var body = document.getElementById('acc-body-' + id);
+      var arrow = document.getElementById('acc-arrow-' + id);
+      var isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+      } else {
+        body.classList.add('hidden');
+        arrow.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function renderMicroscope() {
+      var list = bugMode ? bugLines : normalLines;
+      document.getElementById('microscope-lines').innerHTML = list.map(function (line, idx) {
+        var cls = idx === activeLineIdx ? 'bg-blue-50 ring-1 ring-blue-400' : 'hover:bg-slate-50';
+        return '<div onclick="pickCodeLine(' + idx + ')" class="flex items-start gap-2.5 px-2.5 py-2 rounded-lg cursor-pointer ' + cls + '">' +
+          '<span class="text-slate-400 select-none w-4 text-right shrink-0">' + line.num + '</span>' +
+          '<div class="break-words whitespace-normal leading-relaxed min-w-0 flex-1">' + line.html + '</div>' +
+        '</div>';
+      }).join('');
+      var current = list[activeLineIdx];
+      document.getElementById('line-explain-box').innerHTML =
+        '<div>' + current.exp + '</div>' +
+        (current.tip ? '<div class="mt-2 text-xs text-slate-600"><strong>Pitfall Tip: </strong>' + escHtml(current.tip) + '</div>' : '');
+    }
+
+    function pickCodeLine(idx) {
+      activeLineIdx = idx;
+      renderMicroscope();
+    }
+
+    function toggleBugMode(btn) {
+      bugMode = !bugMode;
+      activeLineIdx = 0;
+      document.getElementById('code-title-label').textContent = bugMode ? 'common_errors.js' : 'storageDemo.js';
+      setPillClicked(btn, bugMode ? '✨ Back to Valid Code (Clicked)' : '🔍 Compare Common Bugs (Clicked)');
+      renderMicroscope();
+    }
+
+    function renderSyntaxChips() {
+      document.getElementById('syntax-chips-box').innerHTML = syntaxParts.map(function (item, idx) {
+        return '<button type="button" onclick="pickSyntaxChip(' + idx + ')" class="font-mono-code text-xs font-bold px-3 py-1.5 rounded-xl border ' + item.cls + '">' +
+          escHtml(item.sym) +
+        '</button>';
+      }).join('');
+    }
+
+    function pickSyntaxChip(idx) {
+      var item = syntaxParts[idx];
+      document.getElementById('syntax-detail-box').innerHTML =
+        '<div class="font-bold text-slate-900 mb-0.5">' + escHtml(item.title) + '</div>' +
+        '<p class="text-slate-600 leading-relaxed break-words">' + escHtml(item.desc) + '</p>';
+    }
+
+    // ==================== 7. Practice Sandbox ====================
+    function updateGutter() {
+      var ta = document.getElementById('practice-code-area');
+      var lines = Math.max(1, ta.value.split('\n').length);
+      var arr = [];
+      for (var i = 1; i <= lines; i++) arr.push(i);
+      document.getElementById('editor-gutter').innerHTML = arr.join('<br>');
+    }
+
+    function onEditorInput() {
+      state.drafts[state.stepIdx] = document.getElementById('practice-code-area').value;
+      saveState();
+      updateGutter();
+      if (state.stepIdx === 3) refreshResultIfOpen();
+    }
+
+    function renderPracticeTabs() {
+      document.getElementById('practice-step-tabs').innerHTML = practiceSteps.map(function (_, idx) {
+        var cur = idx === state.stepIdx;
+        var ok = state.passed[idx];
+        var cls = 'whitespace-nowrap px-1 py-2 text-[11px] sm:text-xs font-semibold rounded-xl border flex items-center justify-center gap-0.5 ';
+        if (cur) cls += 'bg-white text-blue-600 border-blue-500 ring-2 ring-blue-500/20';
+        else if (ok) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return '<button type="button" onclick="selectPracticeStep(' + idx + ')" class="' + cls + '"><span class="whitespace-nowrap">Step ' + (idx + 1) + '</span><span class="shrink-0">' + (ok ? '✅' : '⏳') + '</span></button>';
+      }).join('');
+      document.getElementById('top-practice-count').textContent = state.passed.filter(Boolean).length;
+    }
+
+    function selectPracticeStep(idx, skipSave) {
+      var ta = document.getElementById('practice-code-area');
+      if (!skipSave && ta) {
+        state.drafts[state.stepIdx] = ta.value;
+      }
+      state.stepIdx = idx;
+      saveState();
+
+      var practiceView = document.getElementById('view-practice');
+      if (practiceView && !practiceView.classList.contains('hidden')) {
+        reportLesson({ event: 'practice_step_open', step: idx + 1 });
+      }
+
+      var task = practiceSteps[idx];
+      document.getElementById('practice-step-badge').textContent = task.badge;
+      document.getElementById('practice-step-title').textContent = task.title;
+      document.getElementById('practice-step-guide').innerHTML = task.guide.join('');
+      var fileLabel = document.getElementById('editor-filename');
+      if (fileLabel) fileLabel.textContent = task.file || 'storagePractice.js';
+      ta.value = state.drafts[idx] !== undefined ? state.drafts[idx] : task.init;
+      updateGutter();
+
+      var hintBtn = document.getElementById('btn-fill-answer');
+      hintBtn.classList.remove('pill-gray');
+      hintBtn.classList.add('pill-blue');
+      hintBtn.textContent = '💡 Fill Reference Answer';
+
+      document.getElementById('terminal-output').textContent = 'Click Run to execute your code...';
+      document.getElementById('terminal-output').className = 'font-mono-code text-xs text-slate-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+      document.getElementById('terminal-badge').textContent = 'Ready';
+      document.getElementById('terminal-badge').className = 'text-slate-400';
+      document.getElementById('practice-feedback').classList.add('hidden');
+      renderPracticeTabs();
+    }
+
+    function fillRefCode(btn) {
+      var ref = practiceSteps[state.stepIdx].ref;
+      document.getElementById('practice-code-area').value = ref;
+      state.drafts[state.stepIdx] = ref;
+      saveState();
+      updateGutter();
+      setPillClicked(btn, '✓ Reference Answer Filled');
+      refreshResultIfOpen();
+    }
+
+    function resetStepCode() {
+      var init = practiceSteps[state.stepIdx].init;
+      document.getElementById('practice-code-area').value = init;
+      state.drafts[state.stepIdx] = init;
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+      refreshResultIfOpen();
+    }
+
+    function clearStepCode() {
+      document.getElementById('practice-code-area').value = '';
+      state.drafts[state.stepIdx] = '';
+      saveState();
+      updateGutter();
+      document.getElementById('practice-feedback').classList.add('hidden');
+      refreshResultIfOpen();
+    }
+
+    function insertToken(tok) {
+      var ta = document.getElementById('practice-code-area');
+      var start = ta.selectionStart || 0;
+      var end = ta.selectionEnd || 0;
+      ta.value = ta.value.slice(0, start) + tok + ta.value.slice(end);
+      var pos = start + tok.length;
+      if (tok.slice(-2) === '()' || tok === '""') pos = start + tok.length - 1;
+      else if (tok === 'try {}' || tok === 'catch (e) {}') pos = start + tok.length - 1;
+      ta.focus();
+      ta.setSelectionRange(pos, pos);
+      onEditorInput();
+    }
+
+    function guardInfiniteLoops(rawCode) {
+      var head = 'var __loopGuard = 0; function __tick() { if (++__loopGuard > 600) { throw new Error("INFINITE_LOOP_DETECTED"); } }\n';
+      return head + rawCode.replace(/\b(for|while)\s*\(([^)]*)\)\s*\{/g, function (_, kw, cond) {
+        return kw + ' (' + cond + ') { __tick();';
+      });
+    }
+
+    function explainError(err, code) {
+      var msg = String(err.message || err);
+      if (msg.indexOf('INFINITE_LOOP_DETECTED') !== -1) {
+        return 'Infinite loop detected! The circuit breaker stopped execution after 600 iterations.';
+      }
+      if (/[\u201c\u201d\u2018\u2019\uff08\uff09\uff1b\uff0c\uff1a\u3010\u3011\uff3b\uff3d]/.test(code)) {
+        return 'Full-width or curly punctuation detected. Replace it with standard ASCII punctuation and run again.';
+      }
+      if (msg.indexOf('Unexpected token') !== -1 || msg.indexOf('JSON') !== -1 || msg.indexOf('SyntaxError') !== -1) {
+        return 'Syntax or JSON error: verify double quotes "", balanced braces {}, and no trailing commas.';
+      }
+      if (/setItem\s*\([^,]+,\s*\{/.test(code)) {
+        return 'You passed an object directly to localStorage.setItem(). Call JSON.stringify() first so the stored value is a JSON string.';
+      }
+      return 'Runtime issue: ' + msg + '. Review the step instructions above and check your syntax.';
+    }
+
+    function runAndGrade() {
+      var code = document.getElementById('practice-code-area').value;
+      state.drafts[state.stepIdx] = code;
+      saveState();
+
+      var outEl = document.getElementById('terminal-output');
+      var badgeEl = document.getElementById('terminal-badge');
+      var fbEl = document.getElementById('practice-feedback');
+      var logs = [];
+      var memStore = {};
+      var mockStorage = {
+        setItem: function (k, v) { memStore[String(k)] = String(v); },
+        getItem: function (k) {
+          k = String(k);
+          return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+        },
+        removeItem: function (k) { delete memStore[String(k)]; },
+        clear: function () { memStore = {}; },
+        key: function (i) { return Object.keys(memStore)[i] || null; }
+      };
+      Object.defineProperty(mockStorage, 'length', {
+        get: function () { return Object.keys(memStore).length; }
+      });
+      var sandboxWindow = { localStorage: mockStorage };
+      var sandboxGlobal = { localStorage: mockStorage };
+
+      var fakeConsole = {
+        log: function () {
+          var parts = [];
+          for (var i = 0; i < arguments.length; i++) {
+            var v = arguments[i];
+            parts.push(typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+          }
+          logs.push(parts.join(' '));
+        }
+      };
+
+      try {
+        var fn = new Function('localStorage', 'console', 'window', 'globalThis', guardInfiniteLoops(code));
+        fn(mockStorage, fakeConsole, sandboxWindow, sandboxGlobal);
+
+        badgeEl.textContent = 'Run Succeeded';
+        badgeEl.className = 'text-emerald-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = logs.length > 0 ? logs.join('\n') : '(Code ran cleanly with no console output)';
+
+        var res = practiceSteps[state.stepIdx].check(code, logs);
+        fbEl.classList.remove('hidden');
+
+        if (res.pass) {
+          state.passed[state.stepIdx] = true;
+          saveState();
+          renderPracticeTabs();
+          refreshResultIfOpen();
+          reportLesson({ event: 'practice_step_pass', step: state.stepIdx + 1 });
+          if (state.passed.every(function (ok) { return ok; })) reportLesson({ event: 'practice_complete' });
+
+          var hasNext = state.stepIdx < practiceSteps.length - 1;
+          fbEl.className = 'premium-card p-3.5 border-emerald-200 bg-emerald-50/60 space-y-2.5';
+          fbEl.innerHTML = '<div class="text-emerald-800 font-bold text-sm">🎉 Auto-Grade Passed!</div>' +
+            '<p class="text-xs sm:text-sm text-emerald-900 leading-relaxed break-words">' + escHtml(res.msg) + '</p>' +
+            (hasNext
+              ? '<button type="button" onclick="selectPracticeStep(' + (state.stepIdx + 1) + ')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Continue to Step ' + (state.stepIdx + 2) + ' →</button>'
+              : '<button type="button" onclick="switchTab(\'quiz\')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Go to "3. Exam" →</button>');
+        } else {
+          fbEl.className = 'premium-card p-3.5 border-amber-200 bg-amber-50/70 space-y-1.5';
+          fbEl.innerHTML = '<div class="text-amber-800 font-bold text-sm">💡 Almost There!</div>' +
+            '<p class="text-xs sm:text-sm text-amber-900 leading-relaxed break-words">' + escHtml(res.msg) + '</p>';
+        }
+      } catch (err) {
+        badgeEl.textContent = 'Syntax / Runtime Error';
+        badgeEl.className = 'text-rose-400 font-semibold';
+        outEl.className = 'font-mono-code text-xs text-rose-400 whitespace-pre-wrap break-words min-h-[34px] leading-relaxed';
+        outEl.textContent = String(err.message).indexOf('INFINITE_LOOP_DETECTED') !== -1
+          ? '🛑 Infinite loop protection triggered (automatically stopped loop exceeding 600 iterations)'
+          : '❌ Error: ' + err.message;
+
+        fbEl.classList.remove('hidden');
+        fbEl.className = 'premium-card p-3.5 border-rose-200 bg-rose-50/70 space-y-1.5';
+        fbEl.innerHTML = '<div class="text-rose-800 font-bold text-sm">🛠️ Debugging Diagnosis:</div>' +
+          '<p class="text-xs sm:text-sm text-rose-900 leading-relaxed break-words">' + escHtml(explainError(err, code)) + '</p>';
+      }
+    }
+
+    // ==================== 8. Exam & Standalone Mistake Notebook Sync ====================
+    function toggleWrongFilter(btn) {
+      state.onlyWrong = !state.onlyWrong;
+      saveState();
+      setPillClicked(btn);
+      renderExam();
+    }
+
+    function renderExam() {
+      var list = state.onlyWrong
+        ? examQuestions.filter(function (q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans; })
+        : examQuestions;
+
+      var box = document.getElementById('quiz-list-container');
+      if (state.onlyWrong && list.length === 0) {
+        box.innerHTML = '<div class="premium-card p-6 text-center text-xs sm:text-sm text-slate-500">No mistakes recorded yet! Click the filter button above to view all 20 questions.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (q) {
+        var chosen = state.answers[q.id];
+        var done = chosen !== undefined;
+        var isRight = chosen === q.ans;
+        var wCls = q.weight === 'Core High-Frequency'
+          ? 'bg-amber-50 text-amber-700 border border-amber-200/80'
+          : 'bg-slate-100 text-slate-600 border border-slate-200/80';
+
+        var optsHtml = q.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) {
+            cls += 'bg-slate-50/80 hover:bg-blue-50/70 hover:border-blue-300 border-slate-200 text-slate-700 cursor-pointer';
+          } else if (idx === q.ans) {
+            cls += 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>';
+          } else if (idx === chosen) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            tag = '<span class="text-rose-600 font-bold shrink-0">✕ Your Pick</span>';
+          } else {
+            cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          }
+          return '<button type="button" onclick="pickExamOption(' + q.id + ', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700">Q' + q.id + ' · ' + q.type + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium ' + wCls + '">' + q.weight + '</span>' +
+            '</div>' +
+            '<span class="text-[11px] text-slate-500">' + q.tag + '</span>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug whitespace-pre-line break-words">' + escHtml(q.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          (done ? '<div class="rounded-xl p-3 text-xs leading-relaxed break-words ' + (isRight ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200/80' : 'bg-rose-50/80 text-rose-900 border border-rose-200/80') + '"><strong>' + (isRight ? '✅ Explanation: ' : '💡 Mistake Explanation (Saved to Mistake Notebook): ') + '</strong>' + escHtml(q.exp) + '</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function pickExamOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+
+      var q = examQuestions.find(function (item) { return item.id === qId; });
+      if (q && optIdx !== q.ans) {
+        var uid = 'L9_' + qId;
+        var existIdx = state.mistakes.findIndex(function (m) { return m.uid === uid; });
+        var rec = {
+          uid: uid,
+          lessonTag: 'Lesson 9 · Q' + qId,
+          tag: q.tag,
+          q: q.q,
+          opts: q.opts,
+          ans: q.ans,
+          exp: q.exp,
+          mastered: false
+        };
+        if (existIdx === -1) state.mistakes.unshift(rec);
+        else state.mistakes[existIdx] = rec;
+      }
+
+      saveState();
+      refreshQuizMetrics();
+      renderExam();
+      renderNotebook();
+      refreshResultIfOpen();
+    }
+
+    function refreshQuizMetrics() {
+      var keys = Object.keys(state.answers);
+      var right = 0;
+      var wrong = 0;
+      examQuestions.forEach(function (q) {
+        var u = state.answers[q.id];
+        if (u !== undefined) {
+          if (u === q.ans) right++;
+          else wrong++;
+        }
+      });
+      document.getElementById('top-quiz-count').textContent = keys.length;
+      document.getElementById('quiz-completed-num').textContent = keys.length;
+      document.getElementById('quiz-score-num').textContent = right;
+      document.getElementById('mistake-filter-count').textContent = wrong;
+      document.getElementById('quiz-acc-num').textContent = Math.round((right / examQuestions.length) * 100) + '%';
+      if (keys.length === examQuestions.length && examQuestions.length > 0) {
+        reportLesson({ event: 'exam_complete', correct: right, total: examQuestions.length });
+      }
+    }
+
+    function openNotebookView() {
+      document.getElementById('top-nav-header').classList.add('hidden');
+      document.getElementById('main-classroom-view').classList.add('hidden');
+      document.getElementById('fab-notebook-btn').classList.add('hidden');
+      document.getElementById('view-mistakes').classList.remove('hidden');
+      renderNotebook();
+      window.scrollTo(0, 0);
+    }
+
+    function closeNotebookView() {
+      document.getElementById('view-mistakes').classList.add('hidden');
+      document.getElementById('top-nav-header').classList.remove('hidden');
+      document.getElementById('main-classroom-view').classList.remove('hidden');
+      document.getElementById('fab-notebook-btn').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMistakeMastered(uid) {
+      var m = state.mistakes.find(function (item) { return item.uid === uid; });
+      if (m) {
+        m.mastered = !m.mastered;
+        saveState();
+        renderNotebook();
+        refreshResultIfOpen();
+      }
+    }
+
+    function pickNotebookRetry(uid, idx) {
+      retryPick[uid] = idx;
+      saveNotebook();
+      renderNotebook();
+    }
+
+    function renderNotebook() {
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      document.getElementById('nb-pending-count').textContent = remain;
+      var badge = document.getElementById('fab-notebook-badge');
+      badge.textContent = remain;
+      badge.classList.toggle('hidden', remain === 0);
+
+      var box = document.getElementById('notebook-items-container');
+      if (state.mistakes.length === 0) {
+        box.innerHTML = '<div class="premium-card p-8 text-center space-y-2">' +
+          '<div class="w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto text-lg font-bold">✓</div>' +
+          '<p class="text-xs sm:text-sm font-semibold text-slate-700">Mistake Notebook is empty — no pending mistakes to review</p>' +
+        '</div>';
+        return;
+      }
+
+      box.innerHTML = state.mistakes.map(function (m) {
+        var chosen = retryPick[m.uid];
+        var done = chosen !== undefined;
+        var optsHtml = m.opts.map(function (opt, idx) {
+          var cls = 'w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ';
+          var tag = '';
+          if (!done) cls += 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800 cursor-pointer';
+          else if (idx === m.ans) { cls += 'bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold'; tag = '<span class="text-emerald-600 font-bold shrink-0">✓ Correct</span>'; }
+          else if (idx === chosen) { cls += 'bg-rose-50 border-rose-400 text-rose-950 font-semibold'; tag = '<span class="text-rose-600 font-bold shrink-0">✕ Missed</span>'; }
+          else cls += 'bg-slate-50/40 border-slate-100 text-slate-400';
+          return '<button type="button" onclick="pickNotebookRetry(\'' + m.uid + '\', ' + idx + ')" ' + (done ? 'disabled' : '') + ' class="' + cls + '"><span class="break-words whitespace-normal">' + escHtml(opt) + '</span>' + tag + '</button>';
+        }).join('');
+
+        return '<div class="premium-card p-3.5 space-y-2.5 ' + (m.mastered ? 'border-emerald-200 opacity-85' : 'border-rose-200') + '">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-50 text-purple-700">' + m.lessonTag + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 text-slate-600">' + m.tag + '</span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleMistakeMastered(\'' + m.uid + '\')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ' + (m.mastered ? 'pill-gray' : 'pill-blue') + '">' + (m.mastered ? 'Mastered' : 'Mark Mastered') + '</button>' +
+          '</div>' +
+          '<h3 class="text-xs sm:text-sm font-bold text-slate-900 whitespace-pre-line break-words">' + escHtml(m.q) + '</h3>' +
+          '<div class="space-y-1.5">' + optsHtml + '</div>' +
+          '<div class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 text-xs text-slate-700 break-words"><strong>💡 Explanation: </strong>' + escHtml(m.exp) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ==================== 9. Lesson 9 Learning Summary ====================
+    function formatTimestamp() {
+      try {
+        return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
+      } catch (err) {
+        return new Date().toLocaleString();
+      }
+    }
+
+    function lectureHintFor(tag, weight) {
+      var t = String(tag || '').toLowerCase();
+      if (t.indexOf('json conversion') !== -1) {
+        return { section: 'I. Four Core Foundations of JSON & Persistence', target: 'lecture-foundations', hint: 'Open Lecture section I and review JSON.stringify() and JSON.parse().' };
+      }
+      if (t.indexOf('json syntax') !== -1) {
+        return { section: 'II. Line-by-Line + Token-by-Token Code Microscope', target: 'lecture-microscope', hint: 'Open Lecture section II, switch on Compare Common Bugs, and review valid JSON: double quotes, no trailing commas, no comments.' };
+      }
+      if (t.indexOf('localstorage') !== -1) {
+        return { section: 'I. Four Core Foundations of JSON & Persistence', target: 'lecture-foundations', hint: 'Open Lecture section I and review localStorage: it stores strings only, and missing keys return null.' };
+      }
+      if (t.indexOf('try/catch') !== -1) {
+        return { section: 'I. Four Core Foundations of JSON & Persistence', target: 'lecture-foundations', hint: 'Open Lecture section I and review wrapping JSON.parse() in try/catch with a safe default.' };
+      }
+      if (t.indexOf('real-world') !== -1) {
+        return { section: 'III. Core Syntax Quick Reference', target: 'lecture-reference', hint: 'Open Lecture section III and re-read the Golden Rule: stringify before saving, and parse with a fallback inside try/catch.' };
+      }
+      return { section: 'I. Four Core Foundations of JSON & Persistence', target: 'lecture-foundations', hint: 'Re-read the matching Lecture section, then retry this topic in the Mistake Notebook.' };
+    }
+
+    function jumpToLecture(targetId) {
+      switchTab('learn');
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function progressBarHtml(label, value, max, colorClass) {
+      var pct = max === 0 ? 0 : Math.round((value / max) * 100);
+      return '<div class="space-y-1.5">' +
+        '<div class="flex justify-between gap-2 text-xs text-slate-200"><span>' + label + '</span><span class="font-mono-code tabular-nums">' + value + '/' + max + ' (' + pct + '%)</span></div>' +
+        '<div class="h-2 rounded-full bg-slate-700 overflow-hidden" role="progressbar" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + value + '">' +
+          '<div class="h-full rounded-full ' + colorClass + '" style="width:' + pct + '%"></div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function collectSummary() {
+      var pCnt = state.passed.filter(Boolean).length;
+      var ansCnt = Object.keys(state.answers).length;
+      var dimRight = {
+        'JSON Conversion': 0,
+        'JSON Syntax': 0,
+        'localStorage': 0,
+        'try/catch Handling': 0,
+        'Real-World Patterns': 0
+      };
+      var wrongs = [];
+      examQuestions.forEach(function (q) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) {
+            if (Object.prototype.hasOwnProperty.call(dimRight, q.tag)) dimRight[q.tag]++;
+          } else {
+            wrongs.push({ id: q.id, tag: q.tag, weight: q.weight });
+          }
+        }
+      });
+      var right = dimRight['JSON Conversion'] + dimRight['JSON Syntax'] + dimRight['localStorage'] + dimRight['try/catch Handling'] + dimRight['Real-World Patterns'];
+      var complete = ansCnt === examQuestions.length;
+      var overallPct = Math.round((right / examQuestions.length) * 100);
+      var remain = state.mistakes.filter(function (m) { return !m.mastered; }).length;
+      var status = 'In Progress';
+      var icon = '⏳';
+      var guidance = ansCnt + ' of 20 answered. Finish the exam to receive a final Passed or Needs Review result. The score shown is out of 20, not out of the questions answered so far.';
+      if (complete && right >= 12) {
+        status = 'Passed';
+        icon = '✓';
+        guidance = right === 20
+          ? 'You answered every exam question correctly. Review any remaining practice steps if needed.'
+          : 'You reached a passing exam score. Review any missed topics below, then retry them in the Mistake Notebook.';
+      } else if (complete) {
+        status = 'Needs Review';
+        icon = '!';
+        guidance = 'Your exam score is below 12 / 20. Re-read the Lecture sections named below and retry each miss in the Mistake Notebook.';
+      }
+      return {
+        pCnt: pCnt,
+        ansCnt: ansCnt,
+        dimRight: dimRight,
+        right: right,
+        complete: complete,
+        overallPct: overallPct,
+        remain: remain,
+        wrongs: wrongs,
+        status: status,
+        icon: icon,
+        guidance: guidance,
+        step4Code: (state.drafts[3] || '').trim(),
+        step4Passed: !!state.passed[3],
+        stamp: formatTimestamp()
+      };
+    }
+
+    function buildSummaryText(data) {
+      var missed = data.wrongs.length
+        ? data.wrongs.map(function (w) { return 'Q' + w.id + ' (' + w.tag + ')'; }).join(', ')
+        : (data.ansCnt === 0 ? 'None yet' : 'None so far');
+      return [
+        'Interactive JS Lessons · Lesson 9 Learning Summary',
+        'Course: Lesson 9: JSON Data Conversion, Local Storage & try/catch Error Handling',
+        'Status: ' + data.status,
+        'Exam score: ' + data.right + ' / 20 (' + data.overallPct + '%)',
+        'Answered: ' + data.ansCnt + ' of 20',
+        'Practice Sandbox: ' + data.pCnt + ' / 4',
+        'JSON Conversion: ' + data.dimRight['JSON Conversion'] + ' / 4',
+        'JSON Syntax: ' + data.dimRight['JSON Syntax'] + ' / 4',
+        'localStorage: ' + data.dimRight['localStorage'] + ' / 4',
+        'try/catch Handling: ' + data.dimRight['try/catch Handling'] + ' / 4',
+        'Real-World Patterns: ' + data.dimRight['Real-World Patterns'] + ' / 4',
+        'Missed topics: ' + missed,
+        'Mistake Notebook pending: ' + data.remain,
+        'Step 4 code:',
+        data.step4Code || '(Not filled yet)',
+        'Generated: ' + data.stamp
+      ].join('\n');
+    }
+
+    function refreshResultIfOpen() {
+      if (resultGenerated) generateResult(false);
+    }
+
+    function generateResult(shouldScroll) {
+      resultGenerated = true;
+      var data = collectSummary();
+      lastSummaryText = buildSummaryText(data);
+
+      var statusCls = data.status === 'Passed'
+        ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/50'
+        : data.status === 'Needs Review'
+          ? 'bg-rose-500/20 text-rose-100 border border-rose-300/50'
+          : 'bg-sky-500/20 text-sky-100 border border-sky-300/50';
+
+      var wrongHtml;
+      if (data.ansCnt === 0) {
+        wrongHtml = '<p class="text-xs text-slate-200">No exam answers recorded yet.</p>';
+      } else if (data.wrongs.length === 0) {
+        wrongHtml = '<p class="text-xs text-emerald-200">No missed questions so far.</p>';
+      } else {
+        wrongHtml = '<ul class="space-y-2">' + data.wrongs.map(function (w) {
+          var hint = lectureHintFor(w.tag, w.weight);
+          return '<li class="rounded-xl border border-rose-300/40 bg-rose-500/10 p-2.5 space-y-1.5">' +
+            '<div class="flex flex-wrap gap-1.5">' +
+              '<span class="px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-300/40 text-rose-100 text-xs font-medium break-words">Q' + w.id + ' · ' + escHtml(w.tag) + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-200 leading-relaxed break-words">' + escHtml(hint.hint) + '</p>' +
+            '<button type="button" onclick="jumpToLecture(\'' + hint.target + '\')" class="inline-flex items-center min-h-[40px] px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-xs font-semibold text-sky-100">Open ' + escHtml(hint.section) + '</button>' +
+          '</li>';
+        }).join('') + '</ul>';
+      }
+
+      var notebookBtnHtml = '<button type="button" onclick="openNotebookView()" class="px-3 py-2 min-h-[40px] rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/50 text-rose-100 text-xs font-semibold">Open Mistake Notebook' + (data.remain ? ' (' + data.remain + ')' : '') + '</button>';
+
+      var panel = document.getElementById('result-panel');
+      panel.innerHTML =
+        '<div class="rounded-2xl border border-slate-600 bg-slate-900/80 p-4 text-center space-y-2">' +
+          '<p class="text-xs font-semibold tracking-wide text-slate-200">Exam score</p>' +
+          '<p class="text-4xl sm:text-5xl font-bold tabular-nums leading-none">' + data.right + '<span class="text-xl text-slate-200 font-semibold"> / 20</span></p>' +
+          '<p class="text-lg font-semibold tabular-nums text-slate-100">' + data.overallPct + '%</p>' +
+          '<p class="text-xs text-slate-200">' + data.ansCnt + ' of 20 answered</p>' +
+          '<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold ' + statusCls + '"><span aria-hidden="true">' + data.icon + '</span><span>' + data.status + '</span></div>' +
+          '<p class="text-xs text-slate-200 leading-relaxed break-words">' + escHtml(data.guidance) + '</p>' +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-3">' +
+          progressBarHtml('Practice Sandbox', data.pCnt, 4, 'bg-emerald-400') +
+          progressBarHtml('JSON Conversion', data.dimRight['JSON Conversion'], 4, 'bg-sky-400') +
+          progressBarHtml('JSON Syntax', data.dimRight['JSON Syntax'], 4, 'bg-indigo-300') +
+          progressBarHtml('localStorage', data.dimRight['localStorage'], 4, 'bg-purple-300') +
+          progressBarHtml('try/catch Handling', data.dimRight['try/catch Handling'], 4, 'bg-amber-300') +
+          progressBarHtml('Real-World Patterns', data.dimRight['Real-World Patterns'], 4, 'bg-cyan-300') +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-xs font-bold text-slate-100">Missed topic tags</span>' + notebookBtnHtml + '</div>' +
+          wrongHtml +
+        '</div>' +
+        '<div class="rounded-xl bg-slate-900 border border-slate-600 p-3 space-y-2">' +
+          '<div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-xs font-bold text-slate-100">Step 4 code snapshot</span><span class="px-2 py-0.5 rounded-md text-xs font-semibold ' + (data.step4Passed ? 'bg-emerald-500/20 text-emerald-100 border border-emerald-300/40' : 'bg-slate-700 text-slate-100 border border-slate-500') + '">' + (data.step4Passed ? 'Passed' : 'Pending') + '</span></div>' +
+          '<pre class="font-mono-code text-xs text-slate-100 bg-slate-950 border border-slate-600 rounded-lg p-2.5 whitespace-pre-wrap break-words">' + escHtml(data.step4Code || '(No code entered)') + '</pre>' +
+        '</div>' +
+        '<div class="flex flex-col sm:flex-row gap-2">' +
+          '<button id="btn-copy-summary" type="button" onclick="copySummary(this)" class="flex-1 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm">Copy Summary</button>' +
+          '<button id="btn-print-summary" type="button" onclick="window.print()" class="flex-1 py-2.5 min-h-[44px] rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white font-semibold text-sm">Print / Save</button>' +
+        '</div>' +
+        '<p class="text-xs text-slate-200 text-right">Generated ' + escHtml(data.stamp) + '</p>';
+
+      panel.classList.remove('hidden');
+
+      var chip = document.getElementById('result-status-chip');
+      chip.innerHTML = '<span aria-hidden="true">' + data.icon + '</span> ' + data.status;
+      chip.className = 'px-2.5 py-1 rounded-full text-xs font-bold shrink-0 ' + statusCls;
+      chip.classList.remove('hidden');
+
+      var btn = document.getElementById('btn-generate-result');
+      btn.textContent = 'Refresh Learning Summary';
+      btn.className = 'w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white font-semibold text-sm';
+
+      var live = document.getElementById('result-live');
+      live.textContent = 'Learning Summary updated. Status: ' + data.status + '. Exam score ' + data.right + ' of 20. ' + data.ansCnt + ' of 20 answered.';
+
+      if (shouldScroll) {
+        panel.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    }
+
+    function copySummary(btn) {
+      if (!lastSummaryText) generateResult(false);
+      var text = lastSummaryText;
+      function markCopied() {
+        btn.textContent = 'Copied';
+        btn.className = 'flex-1 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white font-semibold text-sm';
+        window.setTimeout(function () {
+          if (!btn) return;
+          btn.textContent = 'Copy Summary';
+          btn.className = 'flex-1 py-2.5 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm';
+        }, 2000);
+      }
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (e) {
+          btn.textContent = 'Copy failed — select the summary text';
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // ==================== 10. Centered Instant Study Assistant Modal ====================
+    function openAssistModal() {
+      document.getElementById('assist-modal').classList.remove('hidden');
+    }
+
+    function closeAssistModal() {
+      document.getElementById('assist-modal').classList.add('hidden');
+    }
+
+    function appendAssistMsg(role, text, imgUrl) {
+      var log = document.getElementById('assist-chat-log');
+      var div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        var imgHtml = imgUrl ? '<img src="' + imgUrl + '" alt="Error screenshot" class="max-h-40 rounded-lg mb-1.5 border border-blue-400/50" />' : '';
+        div.innerHTML = '<div class="rounded-2xl rounded-br-sm bg-blue-600 text-white px-3.5 py-2.5 leading-relaxed max-w-[85%] whitespace-pre-wrap break-words">' + imgHtml + escHtml(text) + '</div>';
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = '<div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div><div class="rounded-2xl rounded-tl-sm bg-slate-100 text-slate-800 px-3.5 py-2.5 leading-relaxed max-w-[86%] whitespace-pre-wrap break-words">' + escHtml(text) + '</div>';
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function handleAssistImage(inputEl) {
+      var file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      var objUrl = URL.createObjectURL(file);
+      appendAssistMsg('user', 'Uploaded a code error screenshot—please help me spot the issue', objUrl);
+      appendAssistMsg('bot', 'Screenshot received! Check these 3 most common Lesson 9 issues:\n1. Saving an object to localStorage without JSON.stringify() (stores "[object Object]");\n2. Malformed JSON in JSON.parse() (single quotes, unquoted keys, or trailing commas);\n3. Parsing cached storage without a try/catch block and null fallback.');
+      inputEl.value = '';
+    }
+
+    function quickAssist(btn, type) {
+      setPillClicked(btn);
+      var code = (document.getElementById('practice-code-area').value || '').trim();
+      if (type === 'inspect') {
+        appendAssistMsg('user', 'Inspect my current sandbox code');
+        if (!code) appendAssistMsg('bot', 'Your sandbox editor is currently empty! Switch to "2. Practice" to type your code, or click "💡 Fill Reference Answer".');
+        else if (/[“”‘’（）；，：【】［］]/.test(code)) appendAssistMsg('bot', '🔍 Found [Full-Width / Non-ASCII Punctuation] (such as ： “” ； ， 【】). Replace them with standard ASCII symbols and run again!');
+        else if (/setItem\s*\([^,]+,\s*\{/.test(code)) appendAssistMsg('bot', '⚠️ You passed an object literal directly to localStorage.setItem() without JSON.stringify()!');
+        else if (code.indexOf('JSON.parse') !== -1 && code.indexOf('try') === -1 && state.stepIdx === 3) appendAssistMsg('bot', '⚠️ Step 4 requires wrapping JSON.parse() inside a try/catch block.');
+        else appendAssistMsg('bot', '🔍 Your current sandbox code syntax looks clean:\n' + code + '\n\nClick "Close" and press the green "▶ Run Code & Auto-Grade" button!');
+      } else {
+        appendAssistMsg('user', 'Why do stringify/parse or localStorage fail?');
+        appendAssistMsg('bot', 'Three golden rules:\n1. localStorage only stores strings—always call JSON.stringify() before setItem();\n2. Standard JSON requires double quotes "" and forbids trailing commas and comments;\n3. Always guard JSON.parse(raw || "{}") inside try/catch when reading cached data.');
+      }
+    }
+
+    function sendAssistMsg() {
+      var inp = document.getElementById('assist-input');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendAssistMsg('user', txt);
+      var lower = txt.toLowerCase();
+      if (lower.indexOf('syntaxerror') !== -1 || lower.indexOf('parse') !== -1) {
+        appendAssistMsg('bot', 'If JSON.parse() throws SyntaxError, check for single quotes, unquoted keys, or trailing commas—and wrap the call inside try/catch.');
+      } else if (lower.indexOf('stringify') !== -1 || lower.indexOf('localstorage') !== -1 || lower.indexOf('storage') !== -1) {
+        appendAssistMsg('bot', 'localStorage stores strings only. Call JSON.stringify() before setItem(), and use getItem() plus JSON.parse() with a fallback such as raw || "[]" when reading.');
+      } else {
+        appendAssistMsg('bot', 'Got your question: "' + txt + '"! If you want a deeper walkthrough of any concept from Lesson 9, feel free to share your code snippet anytime.');
+      }
+    }
+
+    // ==================== 11. Immediate Startup Initialization ====================
+    loadSavedNotebook();
+    renderAccordions();
+    renderMicroscope();
+    renderSyntaxChips();
+    selectPracticeStep(state.stepIdx || 0, true);
+    refreshQuizMetrics();
+    renderExam();
+    renderNotebook();
+    switchTab(state.tab || 'learn');
+  </script>
+  <script src="../../assets/pageview.js" defer></script>
+</body>
+</html>
